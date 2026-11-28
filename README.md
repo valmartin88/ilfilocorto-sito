@@ -15,8 +15,14 @@ Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime itali
   `site/invia.php` riceve i moduli.
 - `docs/` – come lavora da solo il sito (`automazione.md`), cosa scrivere (`scaletta.md`), cosa è uscito (`registro.md`).
 
-Sul server restano alcuni file che non sono in questo archivio: cinque guide storiche (elenco `STORICHE` in `build.py`),
-i caratteri (`fonts/`), `.htaccess`, `robots.txt`. Usano lo stesso `style.css`: le classi vecchie vanno lasciate.
+Sul server restano alcuni file che non sono in questo archivio: i caratteri (`fonts/`), `.htaccess`, `robots.txt`.
+Le cinque guide del 25/11, che prima stavano solo sul server, dal 28/11 sono in `src/guide/` come le altre.
+
+Stile (dal 28/11/2026, «versione essenziale»): fondo bianco, un solo colore di marca (il verde), titoli in minuscolo,
+linee sottili, niente ombre. In home: una frase, due bottoni, due foto. Le classi vecchie di `style.css` restano, più sobrie.
+
+Anteprima per Val: `python3 strumenti/anteprima.py apri <cartella site di un ramo di prova>` mette la versione nuova in
+/anteprima/ (noindex); dopo l'ok si unisce il ramo e `python3 strumenti/anteprima.py chiudi` trasforma l'anteprima in rimandi.
 
 ## Per pubblicare
 

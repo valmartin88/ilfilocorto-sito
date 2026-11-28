@@ -57,6 +57,5 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 ## Lavori che richiedono il computer di Val (browser con accesso già fatto)
 
 - Leggere Search Console e annotare le ricerche nel registro.
-- Portare in `src/guide/` le cinque guide storiche che oggi stanno solo sul server (elenco `STORICHE` in `build.py`).
 - Inviare le email approvate dalla casella di Filo Corto.
 - Accorciare l'intervallo con cui il server scarica l'archivio.

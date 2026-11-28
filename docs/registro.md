@@ -5,6 +5,7 @@ Serve a chi arriva dopo: ogni giro parte da zero e legge qui cosa è già succes
 
 | data | cosa | indirizzo | fonti principali | note |
 |------|------|-----------|------------------|------|
+| 2026-11-28 | Versione essenziale del sito, approvata da Val: fondo bianco, un solo verde, titoli in minuscolo; home con frase «Piccoli produttori italiani, scelti da esperti del gusto.», due bottoni e due foto; menu a 5 voci (Come funziona e Check-up nel piede); le 5 guide del 25/11 portate in src/guide | / | Studio Google–Università di Basilea sulla prima impressione; Nielsen Norman Group sul minimalismo | Foto della pagina Produttori cambiata: le cassette avevano cartellini francesi («France»). Anteprima mostrata a Val su /anteprima/ e poi chiusa. |
 | 2026-11-28 | Intelligenza artificiale dichiarata sul sito (sezione «L'IA lavora in ufficio», domanda, firma delle guide, privacy); dieci foto sul server | /come-funziona.html#ia | – | Decisione di Val del 28/11: l'IA si nomina per quello che fa |
 | 2026-11-28 | Sito rifinito (testata, foto, prova, riga per il menu, QR dei produttori, pagina per i territori) e prima pagina «Per le cucine»: olio extravergine del Lazio | /per-le-cucine/olio-extravergine-del-lazio.html | Regione Lazio (produzioni di qualità), ARSIAL | Foto: il server non poteva scaricarle da Unsplash; il 28/11 alle 9 le ha scaricate il browser di Val (con il suo ok) e le ha mandate al server: elenco in strumenti/foto-sul-server.txt. |
 | 2026-11-27 | Territorio: Tuscia | /territori/produttori-tuscia.html | ARSIAL, Regione Lazio, disciplinari | – |

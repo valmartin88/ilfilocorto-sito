@@ -44,14 +44,14 @@ I titoli sono di lavoro. Denominazioni, norme e numeri si scrivono solo dopo ave
 
 ## Già pubblicate
 
-- guide: vendere-olio-ai-ristoranti, vendere-miele-a-ristoranti-e-hotel, haccp-piccoli-produttori (26/11/2026), più le cinque guide storiche elencate in `build.py`;
+- guide: vendere-ai-ristoranti, documenti-per-vendere-ai-ristoranti, cosa-chiede-uno-chef, listino-per-ristoranti, filiera-corta-km-0 (25/11/2026); vendere-olio-ai-ristoranti, vendere-miele-a-ristoranti-e-hotel, haccp-piccoli-produttori (26/11/2026);
 - territori: produttori-tuscia (27/11/2026);
 - cucine: olio-extravergine-del-lazio (28/11/2026).
 
 ## Come scegliere le nuove
 
 1. Parti da cosa cerca la gente: le ricerche annotate nel `registro.md` dopo il resoconto mensile (Search Console) e una ricerca sul web delle domande più frequenti di produttori e chef.
-2. Una pagina, una ricerca principale. Niente doppioni: controlla le cartelle `src/` e l'elenco `STORICHE` in `build.py`.
+2. Una pagina, una ricerca principale. Niente doppioni: controlla le cartelle `src/`.
 3. Preferisci gli argomenti dove possiamo dire qualcosa di utile e controllabile: prodotti che viaggiano bene, obblighi veri, zone del Lazio.
 4. Scrivi la riga con: tipo, slug, titolo di lavoro, chi la cerca.
 
