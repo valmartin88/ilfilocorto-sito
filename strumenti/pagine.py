@@ -277,7 +277,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
            ('Vendete ai privati?', 'La vetrina dei produttori è aperta a tutti. Gli ordini sono per chi compra per mestiere: ristoranti, hotel, catering, bar e aziende del food.'))
        + '<div class="etichette"><a href="riga-menu.html">La riga per il menu →</a><!--CUCINE--></div>', occhiello='Domande', h2='In breve'))
 scrivi('cucine', 'Prodotti italiani per ristoranti, hotel e aziende | Filo Corto',
-       'Formaggi, olio, conserve, legumi e miele da piccoli produttori, con materie prime italiane, per ristoranti, hotel, catering e aziende. Campione gratis, prezzi e consegne per iscritto.', cuc, menu='cucine.html')
+       'Formaggi, olio, conserve, legumi e miele di piccoli produttori italiani per ristoranti, hotel e aziende. Campione gratis, prezzi e consegne per iscritto.', cuc, menu='cucine.html')
 
 # ---------------- CHECK-UP ----------------
 chk = (capo('Check-up', 'Sei pronto <em>per le cucine?</em>',
@@ -305,7 +305,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Niente in mezzo.</em>'
  + sez(FILI, occhiello='La differenza', h2='Meno passaggi, più valore')
  + IA + CTA)
 scrivi('come-funziona', 'Come funziona Filo Corto | Filo Corto',
-       'Il produttore si candida, manda un campione e fa il check-up; chi compra assaggia e ordina, il produttore consegna e fattura. Regole uguali per tutti, solo materie prime italiane.', cf, menu='come-funziona.html')
+       'Il produttore si candida, manda un campione e fa il check-up. Chi compra assaggia e ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
 
 # ---------------- CHI SIAMO ----------------
 cs = (capo('Chi siamo', 'Appassionati <em>del cibo vero.</em>',

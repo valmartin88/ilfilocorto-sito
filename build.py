@@ -40,7 +40,7 @@ PAGINE_FISSE = ['', 'produttori.html', 'cucine.html', 'come-funziona.html', 'che
 LOGO = '<svg width="46" height="46" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="38" r="16.85" fill="#F2F4F0" stroke="#E8692C" stroke-width="6.3"/><circle cx="30" cy="38" r="5.85" fill="#12302B"/><path d="M30 21 C 30 11, 37 5, 48 5 C 48 15, 41 21, 30 21 Z" fill="#2f5d3a"/></svg>'
 ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Filo Corto', 'url': URL, 'logo': URL + 'icona.png', 'email': 'info@ilfilocorto.it', 'areaServed': 'Lazio',
        'slogan': 'Dal produttore alla cucina',
-       'description': 'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane. Rete in costruzione: si parte dal Lazio.',
+       'description': 'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane. Si parte dal Lazio.',
        'founder': {'@type': 'Person', 'name': 'Valerio Semeraro'}}
 # Comparsa allo scorrimento e menu a scomparsa sui telefoni.
 SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.querySelector(".apri");if(b){var chiudi=function(){t.classList.remove("aperto");b.setAttribute("aria-expanded","false")};'
