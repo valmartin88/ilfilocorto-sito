@@ -129,7 +129,7 @@ def gettoni(*voci):
 
 PATTI = gettoni('Adesione gratuita', 'Fatturi tu', 'Margine dichiarato', 'Nessuna vendita promessa', 'Solo materie prime italiane')
 
-CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Partiamo dal Lazio.</h2>'
+CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Parliamone.</h2>'
        '<div class="btns">' + btn('produttori.html#candidati', 'Candidati', 'miele') + btn('cucine.html#richiesta', 'Cerca produttori', '') + '</div></div></section>')
 
 NASTRO = ('<div class="nastro" aria-hidden="true"><div>' + ''.join(f'<span>{x}</span><i></i>' for x in
@@ -198,7 +198,7 @@ def fili_oro(n, grande=False):
 # ---------------- HOME ----------------
 # Poche cose, nell'ordine in cui servono: cosa facciamo, per chi, perché, come, cosa ci distingue.
 home = (
- '<div class="wrap"><div class="eroe-m"><p class="occhiello">Si parte dal Lazio</p>'
+ '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
  '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
  '<p class="grande">Li assaggiamo, li visitiamo e li presentiamo a ristoranti, hotel e aziende del food. Si ordina direttamente al produttore.</p>'
  '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div></div>'
@@ -214,8 +214,8 @@ home = (
    '<p><a href="filo-doro.html">Come si entra →</a></p></div></div></div></section>'
  + sez('<div class="elenco-guide"><!--ULTIME--></div>', cls='bianca', occhiello='Gratis', h2='Da leggere')
  + CTA)
-scrivi('index', 'Filo Corto | Piccoli produttori italiani per ristoranti, bar e hotel',
-       'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane. Si parte dal Lazio.', home,
+scrivi('index', 'Filo Corto | Produttori italiani scelti da esperti del gusto',
+       'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane.', home,
        extra='schema: ' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Filo Corto', 'url': SITO, 'inLanguage': 'it'}, ensure_ascii=False) + '\n')
 
 # ---------------- PRODUTTORI ----------------
@@ -245,7 +245,7 @@ prod = (capo('Produttori', 'Fai un prodotto vero? <em>Fatti trovare.</em>',
            ('Il check-up è una certificazione?', 'No. È una valutazione per la rete. Non sostituisce i controlli ufficiali.')) +
        '<div class="etichette"><a href="filo-doro.html">Il filo d\'oro →</a><a href="domande.html">Tutte le domande →</a><a href="guide/">Le guide →</a></div>', occhiello='Domande', h2='In breve'))
 scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Filo Corto',
-       'Sei un piccolo produttore? Con Filo Corto ti fai trovare da ristoranti, bar e hotel: una pagina tua con il tuo QR, check-up gratuito per i primi. Si parte dal Lazio.', prod, menu='produttori.html')
+       'Sei un piccolo produttore? Con Filo Corto ti fai trovare da ristoranti, bar e hotel: una pagina tua con il tuo QR, check-up gratuito per i primi.', prod, menu='produttori.html')
 
 # ---------------- CUCINE ----------------
 cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
@@ -331,7 +331,7 @@ enti = (capo('Per i territori', 'Portiamo i vostri produttori <em>nelle cucine.<
        '</div><div class="riquadro m"><h3>Cosa chiediamo</h3>' + punti('Far conoscere la rete ai vostri produttori', 'Dirci quali prodotti raccontano il territorio', 'Nessun contributo economico') + '</div></div>'
        + gettoni('Nessun costo', 'Fattura diretta del produttore', 'Nessuna vendita promessa', 'Solo materie prime italiane')
        + '<p class="piccolo" style="margin-top:18px">Come lavoriamo: le visite le fa una persona, nel lavoro d\'ufficio ci aiuta l\'intelligenza artificiale. <a href="come-funziona.html#ia">Ecco come</a>.</p>', cls='bianca')
- + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>Raccogliamo le adesioni nel Lazio</span></div><div><b>Cerchiamo</b><span>Un primo territorio con cui partire</span></div><div><b>Poi</b><span>Check-up, pagine dei produttori, cucine</span></div></div>'
+ + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>Raccogliamo le prime adesioni</span></div><div><b>Cerchiamo</b><span>Un primo territorio con cui partire</span></div><div><b>Poi</b><span>Check-up, pagine dei produttori, cucine</span></div></div>'
        '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo. Nessun prodotto è ancora in vendita.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
  + sez('<div class="fascia"><h2>Parliamone.</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))
 scrivi('enti', 'Per consorzi, GAL e territori del Lazio | Filo Corto',
@@ -348,7 +348,7 @@ FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Usate l\'intelligenza artificiale?', 'Sì, per il lavoro d\'ufficio: scrivere le guide partendo da fonti ufficiali, preparare le bozze delle pagine, tenere in ordine ricerche e resoconti. Il check-up lo fa una persona, e la pagina di un produttore esce solo se lui la approva.'),
       ('Cos\'è la pagina con il QR?', 'Ogni produttore della rete può avere una pagina sul sito e un QR che porta lì: si mette su etichette, cassette e menu. Esce dopo campione e check-up, e solo se la approvi.'),
       ('Materie prime estere?', 'No. Solo materie prime coltivate o allevate in Italia, niente import UE o extra UE. Lo guardiamo al check-up.'),
-      ('Produco fuori dal Lazio.', 'Partiamo dal Lazio. Scrivici lo stesso: ti ricontattiamo quando la rete si allarga.'),
+      ('Produco fuori dal Lazio.', 'Va bene: la rete è aperta ai produttori di tutta Italia, purché le materie prime siano italiane.'),
       ('Quali prodotti cercate?', 'Per iniziare, quelli che si conservano: formaggi stagionati, olio, conserve, legumi, miele, vino e birra, farine, pasta, salumi.')]
 FC = [('Posso già ordinare?', 'Non ancora: chiedi un campione e ti scriviamo quando c\'è un produttore pronto.'),
       ('Da dove vengono i prodotti?', 'Da piccoli produttori, con materie prime italiane. Su ogni prodotto: chi e dove.'),
@@ -497,6 +497,6 @@ filo = (capo('Il filo d\'oro', 'Il filo <em>d\'oro.</em>',
        occhiello='Cosa valutiamo', h2='Quattro cose, per tutti uguali')
  + '<section class="sez verde-b"><div class="wrap fascia"><h2>Fai un prodotto vero? Mandaci il campione.</h2>' + btn('produttori.html#candidati', 'Candidati', 'miele') + '</div></section>')
 scrivi('filo-doro', 'Il filo d\'oro: la guida dei piccoli produttori | Filo Corto',
-       'Il filo d\'oro è la guida di Filo Corto ai piccoli produttori italiani: assaggio, visita in azienda, uno o due fili d\'oro. Si parte dal Lazio.', filo, menu='filo-doro.html')
+       'Il filo d\'oro è la guida di Filo Corto ai piccoli produttori italiani: assaggio, visita in azienda, uno o due fili d\'oro.', filo, menu='filo-doro.html')
 
 print('pagine scritte')

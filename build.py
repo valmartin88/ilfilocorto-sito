@@ -20,7 +20,7 @@ sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '19'
+CSS_V = '20'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -32,9 +32,9 @@ SOLO_SERVER = {'guide/' + s + '.html' for s, _, _ in STORICHE} | {'fonts/archivo
 PAGINE_FISSE = ['', 'produttori.html', 'cucine.html', 'come-funziona.html', 'check-up.html', 'prova.html', 'riga-menu.html', 'guide/', 'domande.html', 'chi-siamo.html', 'filo-doro.html', 'enti.html', 'privacy.html']
 
 LOGO = '<svg width="46" height="46" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="38" r="16.85" fill="#F2F4F0" stroke="#E8692C" stroke-width="6.3"/><circle cx="30" cy="38" r="5.85" fill="#12302B"/><path d="M30 21 C 30 11, 37 5, 48 5 C 48 15, 41 21, 30 21 Z" fill="#2f5d3a"/></svg>'
-ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Filo Corto', 'url': URL, 'logo': URL + 'icona.png', 'email': 'info@ilfilocorto.it', 'areaServed': 'Lazio',
+ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Filo Corto', 'url': URL, 'logo': URL + 'icona.png', 'email': 'info@ilfilocorto.it', 'areaServed': 'Italia',
        'slogan': 'Dal produttore alla cucina',
-       'description': 'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane. Si parte dal Lazio.',
+       'description': 'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane.',
        'founder': {'@type': 'Person', 'name': 'Valerio Semeraro'}}
 # Comparsa allo scorrimento e menu a scomparsa sui telefoni.
 SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.querySelector(".apri");if(b){var chiudi=function(){t.classList.remove("aperto");b.setAttribute("aria-expanded","false")};'
@@ -71,7 +71,7 @@ def mese(data):
 
 
 def cta(r):
-    return ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci in Italia? Partiamo dal Lazio.</h2>'
+    return ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci in Italia? Fatti trovare.</h2>'
             f'<a class="btn miele" href="{r}produttori.html#candidati">Candidati in 2 minuti →</a></div></section>')
 
 
@@ -136,7 +136,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
     cucine = f'<a href="{r}per-le-cucine/">Prodotti del Lazio per le cucine</a>' if STATO['cucine'] else ''
     h += [f'<a class="btn verde" href="{r}produttori.html#candidati">Candidati</a>', '</nav>', '</div></header>', '<main id="contenuto">', corpo, '</main>',
           '<footer class="piede"><div class="wrap">', '<div class="col">',
-          '<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.<br>Si parte dal Lazio.</p></div>',
+          '<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.</p></div>',
           f'<div><h3>Produttori</h3><a href="{r}produttori.html">Entra nella rete</a>{rete}<a href="{r}check-up.html">Il check-up</a><a href="{r}filo-doro.html">Il filo d’oro</a><a href="{r}prova.html">Sei pronto? Fai la prova</a><a href="{r}guide/">Guide per vendere ai ristoranti</a><a href="{r}territori/">I territori del Lazio</a></div>',
           f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
           f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
@@ -247,8 +247,8 @@ def produttori(elenco):
         lista = [x.strip() for x in d.get('prodotti', '').split(';') if x.strip()]
         foto = [x.strip() for x in d.get('foto', '').split(';') if x.strip()]
         schemi = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': d['nome'], 'description': d['desc'], 'url': url,
-                   'address': {'@type': 'PostalAddress', 'addressLocality': d.get('comune', ''), 'addressRegion': 'Lazio', 'addressCountry': 'IT'},
-                   'areaServed': 'Lazio', 'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': x}} for x in lista],
+                   'address': {'@type': 'PostalAddress', 'addressLocality': d.get('comune', ''), 'addressRegion': (d.get('zona', '').split(',')[-1].strip() if ',' in d.get('zona', '') else ''), 'addressCountry': 'IT'},
+                   'areaServed': 'Italia', 'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': x}} for x in lista],
                    **({'image': [URL + 'produttori/foto/' + f for f in foto]} if foto else {})},
                   briciole_schema(('Filo Corto', URL), ('I produttori della rete', URL + 'produttori/'), (d['nome'], url))]
         fatti = [('Zona', d.get('zona', '')), ('Prodotti', ', '.join(lista)), ('Stagione', d.get('stagione', '')), ('Consegne', d.get('consegne', '')), ('Certificazioni', d.get('certificazioni', ''))]
@@ -265,11 +265,11 @@ def produttori(elenco):
                  f'<a class="btn miele" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
                  f'<div class="wrap">{galleria}<div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
-        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} dal Lazio per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi), encoding='utf-8')
+        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi), encoding='utf-8')
     voci = ''.join(voce(d['slug'] + '.html', d['nome'], f'{d.get("categoria", "")} · {d.get("zona", "")}. {d["breve"]}') for d in elenco)
-    indice('produttori/', 'I produttori della rete', 'I produttori della rete: piccoli produttori del Lazio per ristoranti | Filo Corto',
-           'I piccoli produttori del Lazio che hanno aderito a Filo Corto: chi sono, cosa producono, dove si trovano. Per ristoranti, bar e hotel del Lazio.',
-           'I produttori <em>della rete.</em>', 'Piccoli produttori del Lazio che hanno aderito a Filo Corto. Ogni pagina è scritta con il produttore e pubblicata con il suo consenso.',
+    indice('produttori/', 'I produttori della rete', 'I produttori della rete: produttori italiani per ristoranti | Filo Corto',
+           'I produttori italiani che hanno aderito a Filo Corto: chi sono, cosa producono, dove si trovano. Per ristoranti, bar e hotel.',
+           'I produttori <em>della rete.</em>', 'Produttori italiani che hanno aderito a Filo Corto. Ogni pagina è scritta con il produttore e pubblicata con il suo consenso.',
            voci, cta('../'), menu='produttori/')
 
 
@@ -326,10 +326,10 @@ def costruisci():
     produttori(rete)
 
     # In home: le ultime uscite (si aggiornano da sole) e, quando ci sono, i produttori della rete.
-    uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: t[1].get('data', ''), reverse=True)[:2]
+    uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: t[1].get('data', ''), reverse=True)
+    uscite = [u for u in uscite if u[1]['slug'] != 'vendere-ai-ristoranti'][:3]
     ultime = (voce('guide/vendere-ai-ristoranti.html', 'Come vendere ai ristoranti', 'La guida da cui partire.')
-              + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite)
-              + voce('prova.html', 'Sei pronto? Fai la prova', 'Dieci domande, due minuti.'))
+              + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
     in_rete = ''
     if rete:
         in_rete = ('<section class="sez bianca"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I produttori che puoi già conoscere</h2></div><div class="elenco-guide">'
