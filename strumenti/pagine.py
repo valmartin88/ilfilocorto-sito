@@ -180,26 +180,19 @@ def stagione():
 # ---------------- IL FILO D'ORO ----------------
 # La guida dei produttori della rete: un giudizio firmato, non una certificazione. Due livelli, contati in fili.
 def fili_oro(n, grande=False):
-    """Il segno del filo d'oro: un anello cucito con filo dorato, legato in basso, con la foglia del marchio al centro.
-    Un filo: un anello e la cucitura. Due fili: due anelli e quattro capi del nodo."""
+    """Il segno del filo d'oro (scelto da Val il 28/11): un filo d'oro con un nodo (un filo) o due nodi (due fili)."""
     g = f'go{n}{"g" if grande else ""}'
-    oro = f'url(#{g})'
-    anelli = (f'<circle cx="60" cy="56" r="40" fill="none" stroke="{oro}" stroke-width="6"/>'
-              + (f'<circle cx="60" cy="56" r="31" fill="none" stroke="{oro}" stroke-width="5"/>'
-                 '<circle cx="60" cy="56" r="24.5" fill="none" stroke="#d9a441" stroke-width="1.4" stroke-dasharray="2.6 3.4"/>' if n == 2 else
-                 '<circle cx="60" cy="56" r="32" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="3 3.8"/>'))
-    capi = ['M56.5 100 C 52 110, 46 117, 39 124', 'M63.5 100 C 68 110, 74 117, 81 124']
-    if n == 2:
-        capi += ['M58 101 C 56 113, 53 121, 50 128', 'M62 101 C 64 113, 67 121, 70 128']
-    foglia = (f'<path d="M47 68 C 47 51, 58 40, 75 40 C 75 57, 64 68, 47 68 Z" fill="{oro}"/>'
-              '<path d="M50 65 L 70 45" stroke="#7a5414" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>')
+    if n == 1:
+        d = 'M10 62 C 50 62, 70 62, 92 62 C 128 62, 132 18, 104 18 C 76 18, 84 62, 118 62 C 150 62, 170 62, 210 62'
+    else:
+        d = ('M6 62 C 30 62, 42 62, 58 62 C 90 62, 94 22, 70 22 C 46 22, 54 62, 84 62 C 110 62, 122 62, 138 62 '
+             'C 170 62, 174 22, 150 22 C 126 22, 134 62, 164 62 C 184 62, 196 62, 214 62')
     cls = 'segno grande' if grande else 'segno'
-    return (f'<svg class="{cls}" viewBox="0 0 120 132" role="img" aria-label="{"Un filo" if n == 1 else "Due fili"} d\'oro">'
+    return (f'<svg class="{cls}" viewBox="0 0 220 90" role="img" aria-label="{"Un filo" if n == 1 else "Due fili"} d\'oro">'
             f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7de94"/>'
             '<stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a8721c"/></linearGradient></defs>'
-            + anelli + foglia
-            + ''.join(f'<path d="{c}" fill="none" stroke="{oro}" stroke-width="{5 if k < 2 else 3.6}" stroke-linecap="round"/>' for k, c in enumerate(capi))
-            + f'<circle cx="60" cy="97" r="7" fill="{oro}" stroke="#a8721c" stroke-width="1"/></svg>')
+            f'<path d="{d}" fill="none" stroke="#7a5414" stroke-width="9" stroke-linecap="round" opacity=".3"/>'
+            f'<path d="{d}" fill="none" stroke="url(#{g})" stroke-width="6" stroke-linecap="round"/></svg>')
 
 
 # ---------------- HOME ----------------

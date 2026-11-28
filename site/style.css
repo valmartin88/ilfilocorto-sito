@@ -127,7 +127,7 @@ ul.fiducia{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6p
 .patti{margin-top:32px;font-size:15px;font-weight:500;color:var(--grigio)}
 /* il filo d'oro in home */
 .oro{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,88px);align-items:center}
-.oro .segno{width:clamp(150px,18vw,230px);margin:0}
+.oro .segno{width:clamp(200px,24vw,300px);margin:0}
 .oro h2{margin-bottom:16px}
 .oro .grande{margin-bottom:22px}
 /* blocchi usati nelle versioni precedenti: restano, più sobri */
@@ -249,7 +249,7 @@ details p{padding:0 0 20px;color:var(--testo);max-width:760px}
 .passaporto .dx{padding:44px 22px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:var(--tenue)}
 .passaporto .dx svg{width:min(190px,82%);height:auto;background:#fff;padding:8px;border-radius:10px}
 .passaporto .dx span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grigio)}
-.segno{width:84px;height:auto;display:block;margin-bottom:16px}.segno.grande{width:112px}
+.segno{width:150px;height:auto;display:block;margin-bottom:16px}.segno.grande{width:180px}
 
 /* ---------- 8. Moduli ---------- */
 .modulo{border:1px solid var(--linea);border-radius:var(--r);background:#fff;color:var(--ink);padding:32px;display:flex;flex-direction:column;gap:18px}
