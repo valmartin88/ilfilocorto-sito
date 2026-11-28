@@ -125,15 +125,6 @@ ul.fiducia{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6p
 .passi-h b{font-weight:650;font-size:21px;line-height:1.2;letter-spacing:-.015em}
 .passi-h span{color:var(--testo)}
 .patti{margin-top:32px;font-size:15px;font-weight:500;color:var(--grigio)}
-.vie{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.vie>div{padding:0 48px 0 0}.vie>div+div{padding:0 0 0 48px;border-left:1px solid var(--linea)}
-.vie h3{font-size:clamp(20px,2vw,24px);font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
-ol.strada{list-style:none;margin:0 0 22px;padding:0;counter-reset:t;border-top:1px solid var(--linea)}
-ol.strada li{counter-increment:t;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:18px 0;border-bottom:1px solid var(--linea)}
-ol.strada li:before{content:"0" counter(t);grid-row:span 2;color:var(--arancio);font-weight:650;font-size:15px;font-variant-numeric:tabular-nums;padding-top:2px}
-ol.strada b{font-weight:650;font-size:17px}
-ol.strada span{color:var(--testo);font-size:15.5px;margin-top:3px}
-@media (max-width:760px){.vie{grid-template-columns:1fr;gap:44px}.vie>div,.vie>div+div{padding:0;border:0}}
 /* il filo d'oro in home */
 .oro{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .oro .segno{width:clamp(200px,24vw,300px);margin:0}
