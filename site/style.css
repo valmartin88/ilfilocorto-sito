@@ -397,8 +397,11 @@ th{background:var(--tenue);color:var(--grigio);font-size:12.5px;font-weight:600;
   .js .t2.aperto .apri{background:var(--ink);border-color:var(--ink);color:#fff}
 }
 @media (max-width:520px){
-  .js .t2 .azioni .btn{display:none}
-  .js .t2 .menu a.btn{display:flex;margin:18px 0 10px;min-height:50px;border-bottom:1.5px solid var(--verde)}
+  /* sul telefono «Candidati» resta in vista; il bottone del menu diventa solo l'icona */
+  .js .t2 .azioni{gap:8px}
+  .js .t2 .azioni .btn{min-height:40px;padding:0 15px;font-size:14.5px}
+  .js .apri{min-height:40px;width:44px;padding:0;justify-content:center;font-size:0;gap:0}
+  .marchio{gap:9px}.marchio svg{width:38px;height:38px}
 }
 @media (max-width:860px){
   html{scroll-padding-top:80px}
