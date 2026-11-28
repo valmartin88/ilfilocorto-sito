@@ -26,13 +26,7 @@ AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Speci
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
 
 # Guide pubblicate prima di questo sistema: i file restano sul server, qui servono per indice e sitemap.
-STORICHE = [
-    ('vendere-ai-ristoranti', 'Come vendere ai ristoranti: la guida per piccoli produttori', 'I passi concreti: prodotti, listino, documenti, campione, consegne, pagamenti.'),
-    ('documenti-per-vendere-ai-ristoranti', 'Documenti e requisiti per vendere a ristoranti e hotel', 'Registrazione, autocontrollo, lotti, etichette, imballaggi, trasporto.'),
-    ('cosa-chiede-uno-chef', 'Cosa chiede uno chef a un fornitore', 'Le tre domande di ogni cucina, viste da dentro.'),
-    ('listino-per-ristoranti', 'Come preparare un listino per ristoranti', 'Cosa scriverci, in quale forma, con un esempio.'),
-    ('filiera-corta-km-0', 'Filiera corta e chilometro zero: cosa dice la legge', 'Le definizioni della legge 61/2022, in parole semplici.'),
-]
+STORICHE = []   # le 5 guide del 25/11 stavano solo sul server: dal 28/11 sono in src/guide come le altre
 # File che stanno solo sul server (non nel repository): il controllo dei collegamenti li considera presenti.
 SOLO_SERVER = {'guide/' + s + '.html' for s, _, _ in STORICHE} | {'fonts/archivo.woff2', 'fonts/manrope.woff2'}
 PAGINE_FISSE = ['', 'produttori.html', 'cucine.html', 'come-funziona.html', 'check-up.html', 'prova.html', 'riga-menu.html', 'guide/', 'domande.html', 'chi-siamo.html', 'filo-doro.html', 'enti.html', 'privacy.html']
@@ -316,7 +310,7 @@ def controlla():
 
 def costruisci():
     runpy.run_path(str(RADICE / 'strumenti/pagine.py'))   # riscrive src/pagine/ dalle pagine principali
-    nuove = carica('guide', lambda g: g.get('data', ''))[::-1]
+    nuove = carica('guide', lambda g: (g.get('data', ''), g['slug']))[::-1]   # stessa data: ordine fisso
     zone = carica('territori', lambda d: d['h1'])
     piatti = carica('cucine', lambda d: d['h1'])
     rete = carica('produttori', lambda d: d['nome'].lower())

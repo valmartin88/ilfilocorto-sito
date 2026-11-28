@@ -8,7 +8,7 @@ Uso (dalla cartella dell'archivio):
 L'anteprima:
 - non finisce su Google (noindex, fuori dalla mappa del sito) e porta in alto la scritta «Anteprima… non è ancora online»;
 - usa le foto e i caratteri del sito vero (un piccolo foto.php che passa le richieste a quello principale);
-- i moduli mandano al vero invia.php; le 5 guide storiche (solo sul server) si aprono dal sito vero.
+- i moduli mandano al vero invia.php.
 Il server non cancella mai i file: per questo «chiudi» non toglie le pagine, le trasforma in rimandi.
 """
 import pathlib
@@ -19,7 +19,7 @@ import sys
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 DEST = RADICE / 'site' / 'anteprima'
 SALTA = {'ricevi-foto.php', 'invia.php', 'sitemap.xml', 'foto.php', 'anteprima'}
-STORICHE = ['vendere-ai-ristoranti', 'documenti-per-vendere-ai-ristoranti', 'cosa-chiede-uno-chef', 'listino-per-ristoranti', 'filiera-corta-km-0']
+STORICHE = []   # guide che esistono solo sul server (dal 28/11 nessuna: sono tutte in src/guide)
 AVVISO = ('<div style="background:#eef3ef;color:#2f5d3a;text-align:center;font:600 13px/1.4 Archivo,Arial,sans-serif;padding:7px 12px">'
           'Anteprima della nuova versione · non è ancora online</div>')
 
