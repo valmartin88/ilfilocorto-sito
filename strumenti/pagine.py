@@ -207,12 +207,18 @@ home = (
  + '<!--RETE-->'
  + sez('<div class="manifesto"><p>Migliaia di piccoli produttori fanno cose straordinarie. <em>E chi compra non li trova.</em></p>'
        '<p>Filo Corto li rende visibili e pronti per la ristorazione. Solo materie prime italiane.</p></div>', cls='bianca')
- + sez('<ol class="percorso">'
-       '<li><b>Il campione</b><span>Il produttore ce lo manda. Lo assaggiamo: se ci convince, entra.</span></li>'
-       '<li><b>La visita</b><span>Andiamo in azienda, poi scriviamo insieme la sua pagina, con listino e QR.</span></li>'
-       '<li><b>L\'ordine</b><span>Chi compra ordina direttamente al produttore, che consegna e fattura.</span></li></ol>'
-       '<p class="patti"><a href="come-funziona.html">Come funziona nel dettaglio →</a></p>',
-       cls='bianca', occhiello='Come funziona', h2='Dal campione alla cucina.')
+ + sez('<div class="vie">'
+       '<div><h3>Se produci</h3><ol class="strada">'
+       '<li><b>Ti candidi</b><span>Due minuti, dal sito. L\'adesione è gratuita.</span></li>'
+       '<li><b>Ci mandi un campione</b><span>Lo assaggiamo. Se ci convince, veniamo a trovarti in azienda.</span></li>'
+       '<li><b>Esce la tua pagina</b><span>La scriviamo insieme, con listino e QR. Solo se la approvi.</span></li></ol>'
+       '<p><a href="produttori.html">Entra nella rete →</a></p></div>'
+       '<div><h3>Se compri</h3><ol class="strada">'
+       '<li><b>Scegli dalla rete</b><span>Per ogni produttore: prezzi, consegne e quantità per iscritto.</span></li>'
+       '<li><b>Chiedi un campione</b><span>Gratis. Lo provi in cucina prima di decidere.</span></li>'
+       '<li><b>Ordini direttamente</b><span>Il produttore consegna e ti fattura. Accanto al tuo distributore, non al posto suo.</span></li></ol>'
+       '<p><a href="cucine.html">Cerca produttori →</a></p></div></div>',
+       occhiello='Come funziona', h2='Due strade, regole chiare.')
  + '<section class="sez scura"><div class="wrap"><div class="oro">' + fili_oro(2, True)
  + '<div><p class="occhiello">La nostra guida</p><h2>Il filo d\'oro.</h2>'
    '<p class="grande">Entra solo chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.</p>'
