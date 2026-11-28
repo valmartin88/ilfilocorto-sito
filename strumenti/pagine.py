@@ -192,7 +192,7 @@ def fili_oro(n, grande=False):
 # Poche cose, nell'ordine in cui servono: cosa facciamo, per chi, perché, come, cosa ci distingue.
 home = (
  '<div class="wrap"><div class="eroe-m"><p class="occhiello">Si parte dal Lazio</p>'
- '<h1>Piccoli produttori italiani, <em>scelti da chi cucina.</em></h1>'
+ '<h1>Piccoli produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
  '<p class="grande">Li assaggiamo, li visitiamo e li presentiamo a ristoranti, hotel e aziende del food. Si ordina direttamente al produttore.</p>'
  '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
