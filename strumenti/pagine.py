@@ -129,7 +129,7 @@ def gettoni(*voci):
 
 PATTI = gettoni('Adesione gratuita', 'Fatturi tu', 'Margine dichiarato', 'Nessuna vendita promessa', 'Solo materie prime italiane')
 
-CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Parliamone.</h2>'
+CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Inizia da qui.</h2>'
        '<div class="btns">' + btn('produttori.html#candidati', 'Candidati', 'miele') + btn('cucine.html#richiesta', 'Cerca produttori', '') + '</div></div></section>')
 
 NASTRO = ('<div class="nastro" aria-hidden="true"><div>' + ''.join(f'<span>{x}</span><i></i>' for x in
