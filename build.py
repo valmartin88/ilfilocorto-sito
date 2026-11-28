@@ -20,7 +20,7 @@ sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '21'
+CSS_V = '22'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -41,7 +41,7 @@ SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.queryS
           'b.addEventListener("click",function(){b.setAttribute("aria-expanded",t.classList.toggle("aperto")?"true":"false")});'
           't.querySelectorAll(".menu a").forEach(function(a){a.addEventListener("click",chiudi)});document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudi()})}'
           'if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
-          'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.scheda-p,.oro");'
+          'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.carta-p,.copertina,.foto-p img,.oro");'
           'var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});'
           'el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();</script>')
 MENU = [('produttori.html', 'Produttori'), ('cucine.html', 'Per chi compra'), ('filo-doro.html', 'Il filo d’oro'), ('guide/', 'Guide'), ('chi-siamo.html', 'Chi siamo')]   # Come funziona e Check-up stanno nel piede
@@ -102,20 +102,45 @@ def voce(href, titolo, breve):
     return f'<a href="{href}"><b>{titolo}</b><span>{breve}</span><i>→</i></a>'
 
 
+def foto_di(d):
+    """Le foto di un produttore: «file | testo alternativo», separate da ; (i file stanno in site/produttori/foto/). La prima è la copertina."""
+    foto = []
+    for x in d.get('foto', '').split(';'):
+        n, _, a = x.partition('|')
+        if n.strip():
+            foto.append((n.strip(), a.strip() or f'{d["nome"]}: foto {len(foto) + 1}'))
+    return foto
+
+
+def carta_p(d, base=''):
+    """La scheda di un produttore, in home e nell'indice della rete: copertina (se c'è), zona, nome, prodotti."""
+    cat = d.get('categoria', '')
+    lista = [x.split(',')[0].strip() for x in d.get('prodotti', '').split(';') if x.strip()][:5]
+    if cat:   # «Riso Baldo bianco» nella categoria Riso diventa «Baldo bianco»
+        lista = [re.sub(r'^' + re.escape(cat) + r'\s+', '', x, flags=re.I) for x in lista]
+    lista = [x[:1].upper() + x[1:] for x in lista if x]
+    foto = foto_di(d)
+    im = f'<img src="{base}foto/{foto[0][0]}" alt="{foto[0][1]}" loading="lazy">' if foto else ''
+    return (f'<a class="carta-p{" foto" if im else ""}" href="{base}{d["slug"]}.html">{im}<div class="t"><p class="occhiello">{cat} · {d.get("zona", "")}</p>'
+            f'<b>{d["nome"]}</b><span>{d["breve"]}</span>'
+            + ('<ul>' + ''.join(f'<li>{x}</li>' for x in lista) + '</ul>' if lista else '') + '<i>Vai alla pagina →</i></div></a>')
+
+
 def briciole_schema(*passi):
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(passi)]}
 
 
-def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=False, noindex=False):
+def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=False, noindex=False, og=None):
     url = URL + percorso.replace('index.html', '')
     h = ['<!doctype html>', '<html lang="it">', '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
          f'<title>{titolo}</title>', f'<meta name="description" content="{desc}">']
     h.append('<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">')
     h += [f'<meta property="og:type" content="{"article" if articolo else "website"}">', '<meta property="og:site_name" content="Filo Corto">',
           f'<meta property="og:title" content="{titolo}">', f'<meta property="og:description" content="{desc}">', f'<meta property="og:url" content="{url}">',
-          f'<meta property="og:image" content="{URL}og.png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
-          '<meta property="og:locale" content="it_IT">', '<meta name="twitter:card" content="summary_large_image">',
+          *([f'<meta property="og:image" content="{og}">'] if og else
+            [f'<meta property="og:image" content="{URL}og.png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']),
+          '<meta property="og:locale" content="it_IT">', f'<meta name="twitter:card" content="{"summary" if og else "summary_large_image"}">',
           '<meta name="theme-color" content="#2f5d3a">', f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">', f'<link rel="apple-touch-icon" href="{r}icona.png">',
           f'<link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>',
           '<script>document.documentElement.className="js"</script>', f'<link rel="stylesheet" href="{r}style.css?v={CSS_V}">']
@@ -166,9 +191,9 @@ def articolo(d, nome_sezione, url_sezione, nota, coda, occhiello='', menu=None, 
     (RADICE / 'site' / percorso).write_text(pagina(percorso, d['titolo'], d['desc'], corpo, r='../', menu=menu, schemi=schemi, articolo=True), encoding='utf-8')
 
 
-def indice(url_sezione, nome, titolo, desc, h1, intro, voci, coda, menu=None, banda='', dopo=''):
+def indice(url_sezione, nome, titolo, desc, h1, intro, voci, coda, menu=None, banda='', dopo='', griglia=''):
     corpo = (f'<div class="wrap"><div class="capo"><p class="briciole"><a href="../">Filo Corto</a> / {nome}</p><h1>{h1}</h1><p class="grande">{intro}</p></div></div>' + banda
-             + f'<section class="sez bianca"><div class="wrap"><div class="elenco-guide">{voci}</div>{dopo}</div></section>' + coda)
+             + f'<section class="sez bianca"><div class="wrap">' + (griglia or f'<div class="elenco-guide">{voci}</div>') + f'{dopo}</div></section>' + coda)
     (RADICE / 'site' / url_sezione).mkdir(parents=True, exist_ok=True)
     (RADICE / 'site' / url_sezione / 'index.html').write_text(pagina(url_sezione + 'index.html', titolo, desc, corpo, r='../', menu=menu), encoding='utf-8')
 
@@ -235,7 +260,8 @@ def per_le_cucine(elenco):
 # Intestazione di src/produttori/<slug>.html (vedi esempi/produttore-modello.html):
 # nome, categoria (es. Olio extravergine), zona (es. Sabina, provincia di Rieti), comune,
 # prodotti (separati da ;), stagione, consegne, certificazioni (solo con certificato, altrimenti vuoto),
-# foto (nomi dei file in site/produttori/foto/, separati da ;), breve, desc, consenso (data del consenso scritto).
+# foto (file in site/produttori/foto/, separati da ; ognuno può avere «| testo alternativo»: la prima è la copertina, accanto al titolo
+# e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto).
 
 def produttori(elenco):
     if not elenco:
@@ -245,32 +271,34 @@ def produttori(elenco):
     for d in elenco:
         url = URL + 'produttori/' + d['slug'] + '.html'
         lista = [x.strip() for x in d.get('prodotti', '').split(';') if x.strip()]
-        foto = [x.strip() for x in d.get('foto', '').split(';') if x.strip()]
+        foto = foto_di(d)
         schemi = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': d['nome'], 'description': d['desc'], 'url': url,
                    'address': {'@type': 'PostalAddress', 'addressLocality': d.get('comune', ''), 'addressRegion': (d.get('zona', '').split(',')[-1].strip() if ',' in d.get('zona', '') else ''), 'addressCountry': 'IT'},
                    'areaServed': 'Italia', 'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': x}} for x in lista],
-                   **({'image': [URL + 'produttori/foto/' + f for f in foto]} if foto else {})},
+                   **({'image': [URL + 'produttori/foto/' + f for f, _ in foto]} if foto else {})},
                   briciole_schema(('Filo Corto', URL), ('I produttori della rete', URL + 'produttori/'), (d['nome'], url))]
         fatti = [('Zona', d.get('zona', '')), ('Prodotti', ', '.join(lista)), ('Stagione', d.get('stagione', '')), ('Consegne', d.get('consegne', '')), ('Certificazioni', d.get('certificazioni', ''))]
         scheda = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in fatti if v)
-        galleria = ('<div class="foto-p">' + ''.join(f'<img src="foto/{f}" alt="{d["nome"]}: foto {i + 1}" loading="lazy">' for i, f in enumerate(foto)) + '</div>') if foto else ''
+        copertina = f'<img class="copertina" src="foto/{foto[0][0]}" alt="{foto[0][1]}">' if foto else ''   # la prima foto sta accanto al titolo
+        galleria = ('<div class="foto-p">' + ''.join(f'<img src="foto/{f}" alt="{a}" loading="lazy">' for f, a in foto[1:]) + '</div>') if len(foto) > 1 else ''
         (cartella / 'qr' / (d['slug'] + '.svg')).write_text(qr.svg(url), encoding='utf-8')   # il QR porta a questa pagina
         codice = (f'<div class="qr-p"><img src="qr/{d["slug"]}.svg" alt="Codice QR della pagina di {d["nome"]}" width="112" height="112">'
                   f'<p><b>Il QR di questa pagina</b>Per etichette, cassette e menu: chi inquadra arriva qui. <a href="qr/{d["slug"]}.svg" download>Scarica il QR</a></p></div>')
-        corpo = (f'<div class="wrap"><div class="capo"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">I produttori della rete</a></p>'
-                 f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p></div></div><div class="filo"></div>'
-                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><article class="prosa">{d["corpo"]}</article>'
+        testa = (f'<p class="briciole"><a href="../">Filo Corto</a> / <a href="./">I produttori della rete</a></p>'
+                 f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p>')
+        corpo = ('<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
+                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
                  f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
-                 f'<div class="wrap">{galleria}<div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
+                 '<div class="wrap"><div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
-        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi), encoding='utf-8')
-    voci = ''.join(voce(d['slug'] + '.html', d['nome'], f'{d.get("categoria", "")} · {d.get("zona", "")}. {d["breve"]}') for d in elenco)
+        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,
+                                                               og=(URL + 'produttori/foto/' + foto[0][0]) if foto else None), encoding='utf-8')
     indice('produttori/', 'I produttori della rete', 'I produttori della rete: produttori italiani per ristoranti | Filo Corto',
            'I produttori italiani che hanno aderito a Filo Corto: chi sono, cosa producono, dove si trovano. Per ristoranti, bar e hotel.',
            'I produttori <em>della rete.</em>', 'Produttori italiani che hanno aderito a Filo Corto. Ogni pagina è scritta con il produttore e pubblicata con il suo consenso.',
-           voci, cta('../'), menu='produttori/')
+           '', cta('../'), menu='produttori/', griglia=f'<div class="carte-p n{min(len(elenco), 3)}">' + ''.join(carta_p(d) for d in elenco) + '</div>')
 
 
 # ---------- Controlli prima di pubblicare ----------
@@ -332,14 +360,8 @@ def costruisci():
               + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
     in_rete = ''
     if rete:
-        def scheda_p(d):
-            lista = [re.sub(r'^Riso ', '', x.split(',')[0].strip()) for x in d.get('prodotti', '').split(';') if x.strip()][:5]
-            lista = [x[:1].upper() + x[1:] for x in lista]
-            return (f'<a class="scheda-p" href="produttori/{d["slug"]}.html"><p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p>'
-                    f'<b>{d["nome"]}</b><span>{d["breve"]}</span>'
-                    + ('<ul>' + ''.join(f'<li>{x}</li>' for x in lista) + '</ul>' if lista else '') + '<i>Vai alla pagina →</i></a>')
         in_rete = ('<section class="sez"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I produttori che puoi già conoscere</h2></div>'
-                   f'<div class="schede-p n{min(len(rete), 3)}">' + ''.join(scheda_p(d) for d in rete[:6])
+                   f'<div class="carte-p n{min(len(rete), 3)}">' + ''.join(carta_p(d, 'produttori/') for d in rete[:6])
                    + '</div><p style="margin-top:26px"><a href="produttori/">Tutti i produttori della rete →</a></p></div></section>')
     for p in (RADICE / 'src/pagine').glob('*.html'):
         d = leggi(p)
