@@ -32,7 +32,11 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 
 ## Regole dei testi
 
-- Italiano semplice, frasi brevi. Si dice «Lazio». Nessuna data del piano.
+- Italiano semplice, frasi brevi. Nessuna data del piano.
+- La rete è aperta ai produttori di tutta Italia (deciso da Val il 28/11/2026): non si scrive più «si parte dal Lazio» né «rete in costruzione».
+  «Lazio» si usa solo quando è l'argomento della pagina (territori e prodotti del Lazio).
+- I primi produttori sono in rete: non si scrive più «nessun prodotto è ancora in vendita». Si ordina direttamente al produttore.
+- Frase del sito: «Produttori italiani, scelti da esperti del gusto». Filo Corto li assaggia, li visita e li presenta a chi compra per mestiere.
 - Nessuna vendita promessa. Il margine di Filo Corto è «sempre dichiarato», senza percentuali.
 - Check-up gratuito solo «per i primi produttori». Non è una certificazione.
 - Solo materie prime italiane: è una regola della rete, non una certificazione.

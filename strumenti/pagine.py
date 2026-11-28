@@ -201,7 +201,8 @@ home = (
  '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
  '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
  '<p class="grande">Li assaggiamo, li visitiamo e li presentiamo a ristoranti, hotel e aziende del food. Si ordina direttamente al produttore.</p>'
- '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div></div>'
+ '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
+ '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
  + foto('chef', 'Uno chef che impiatta', 'largo', '', 'alla cucina') + '</div></div>'
  + '<!--RETE-->'
@@ -261,7 +262,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
        '<p class="grande">Una riga con nome e luogo del produttore. Per i produttori della rete, anche il QR della loro pagina.</p>'
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
        '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Sabina (RI)</small></div></div>')
- + sez('<div class="due"><div>' + passi(('Dicci cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Nessun prodotto è ancora in vendita: raccogliamo le richieste e ti scriviamo quando c\'è un produttore pronto per te.</p></div>'
+ + sez('<div class="due"><div>' + passi(('Dicci cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
    '<div class="modulo"><form class="form" action="invia.php" method="post">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
    '<fieldset class="full radio"><legend>Vorrei</legend><label><input type="radio" name="tipo" value="campione" checked> un campione</label><label><input type="radio" name="tipo" value="ordine"> ordinare</label></fieldset>'
@@ -273,7 +274,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
    '<label class="full">Zona di consegna<input type="text" name="zona" required maxlength="160" placeholder="Es. Roma, Trastevere"></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
    '<button class="btn verde full" type="submit">Invia la richiesta →</button></form></div></div>', cls='verde-b', occhiello='Richiesta', h2='Dicci cosa ti serve', ident='richiesta')
- + sez(faq(('Posso già ordinare?', 'Non ancora: ti scriviamo quando c\'è un produttore pronto nella tua zona.'),
+ + sez(faq(('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
            ('Devo lasciare il mio distributore?', 'No. Ti diamo quello che lui non ha.'),
            ('Come si paga?', 'A fattura, al produttore.'),
            ('Vendete ai privati?', 'La vetrina dei produttori è aperta a tutti. Gli ordini sono per chi compra per mestiere: ristoranti, hotel, catering, bar e aziende del food.'))
@@ -314,7 +315,7 @@ cs = (capo('Chi siamo', 'Appassionati <em>del cibo vero.</em>',
            'Veniamo dalle cucine. Vogliamo che il prodotto delle nostre terre torni nei piatti.')
  + fascia_foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo')
  + sez('<div class="manifesto"><p>Da una parte ottimi piccoli produttori. Dall\'altra cucine che comprano solo dai grandi distributori.<br><em>Filo Corto accorcia questa distanza.</em></p>'
-       '<p>Tra chi produce e chi cucina, oggi, ci sono troppi passaggi. Noi ne lasciamo uno.</p></div>'
+       '<p style="margin-bottom:28px">Tra chi produce e chi cucina, oggi, ci sono troppi passaggi. Noi ne lasciamo uno.</p></div>'
        + tessere(('Si sa chi lo fa', 'Nome e indirizzo.', False), ('È italiano', 'Materie prime italiane.', True),
                  ('Si racconta', 'Una storia vera, per il menu.', False), ('È in regola', 'Documenti e lotti.', True)), cls='scura', occhiello='Cibo vero', h2='Cosa intendiamo')
  + sez('<p class="grande">Valerio Semeraro, Food Specialist e consulente HACCP, segue le adesioni e fa i check-up.</p><p style="margin-top:14px"><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p>', cls='bianca', occhiello='Chi cura il progetto', h2='Valerio Semeraro')
@@ -332,9 +333,9 @@ enti = (capo('Per i territori', 'Portiamo i vostri produttori <em>nelle cucine.<
        + gettoni('Nessun costo', 'Fattura diretta del produttore', 'Nessuna vendita promessa', 'Solo materie prime italiane')
        + '<p class="piccolo" style="margin-top:18px">Come lavoriamo: le visite le fa una persona, nel lavoro d\'ufficio ci aiuta l\'intelligenza artificiale. <a href="come-funziona.html#ia">Ecco come</a>.</p>', cls='bianca')
  + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>Raccogliamo le prime adesioni</span></div><div><b>Cerchiamo</b><span>Un primo territorio con cui partire</span></div><div><b>Poi</b><span>Check-up, pagine dei produttori, cucine</span></div></div>'
-       '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo. Nessun prodotto è ancora in vendita.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
- + sez('<div class="fascia"><h2>Parliamone.</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))
-scrivi('enti', 'Per consorzi, GAL e territori del Lazio | Filo Corto',
+       '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo: i primi produttori sono in rete.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
+ + sez('<div class="fascia"><h2>Lavoriamo insieme?</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))
+scrivi('enti', 'Per consorzi, GAL e territori | Filo Corto',
        'Consorzi, GAL, biodistretti, comuni e mercati contadini: Filo Corto porta i piccoli produttori del territorio nelle cucine di ristoranti, bar e hotel. Senza costi.', enti)
 
 # ---------------- DOMANDE ----------------
@@ -350,12 +351,12 @@ FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Materie prime estere?', 'No. Solo materie prime coltivate o allevate in Italia, niente import UE o extra UE. Lo guardiamo al check-up.'),
       ('Produco fuori dal Lazio.', 'Va bene: la rete è aperta ai produttori di tutta Italia, purché le materie prime siano italiane.'),
       ('Quali prodotti cercate?', 'Per iniziare, quelli che si conservano: formaggi stagionati, olio, conserve, legumi, miele, vino e birra, farine, pasta, salumi.')]
-FC = [('Posso già ordinare?', 'Non ancora: chiedi un campione e ti scriviamo quando c\'è un produttore pronto.'),
+FC = [('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
       ('Da dove vengono i prodotti?', 'Da piccoli produttori, con materie prime italiane. Su ogni prodotto: chi e dove.'),
       ('Devo lasciare il distributore?', 'No. Ti diamo quello che lui non ha.'),
       ('Come si paga?', 'A fattura, al produttore.'),
       ('Posso scrivere il produttore nel menu?', 'Sì: c\'è uno strumento gratuito per la riga del menu. Per i produttori della rete puoi aggiungere il QR della loro pagina.'),
-      ('Vendete ai privati?', 'La vetrina dei produttori è aperta a tutti. Gli ordini, per ora, sono per ristoranti, bar e hotel.')]
+      ('Vendete ai privati?', 'La vetrina dei produttori è aperta a tutti. Gli ordini sono per chi compra per mestiere: ristoranti, hotel, catering, bar e aziende del food.')]
 dom = (capo('Domande', 'Domande <em>frequenti.</em>', 'Risposte brevi.')
  + sez(faq(*FP), cls='bianca', occhiello='Se produci', h2='Produttori')
  + sez(faq(*FC), occhiello='Se compri', h2='Per chi compra') + CTA)
@@ -436,7 +437,7 @@ riga = (capo('<a href="cucine.html">Per chi compra</a> / La riga per il menu', '
    '</div></section>' + riga_js
  + sez(tessere(('Solo cose vere', 'Scrivi ciò che il produttore conferma.', False), ('DOP, IGP, bio', 'Solo per il prodotto certificato.', True), ('Tienila aggiornata', 'Cambi fornitore? Cambia la riga.', False), cls='tre'),
        occhiello='Tre regole', h2='Il menu è un\'informazione al cliente')
- + '<section class="sez miele-b"><div class="wrap fascia"><h2>Cerchi produttori da raccontare?</h2>' + btn('cucine.html#richiesta', 'Chiedi un campione', '') + '</div></section>')
+ + '<section class="sez verde-b"><div class="wrap fascia"><h2>Cerchi produttori da raccontare?</h2>' + btn('cucine.html#richiesta', 'Chiedi un campione', 'miele') + '</div></section>')
 scrivi('riga-menu', 'La riga per il menu: scrivi il nome del produttore | Filo Corto',
        'Strumento gratuito per ristoranti, bar e hotel: scrivi prodotto, produttore e luogo e copia la riga pronta per il menu.', riga, menu='cucine.html')
 

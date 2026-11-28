@@ -20,7 +20,7 @@ sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '20'
+CSS_V = '21'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -41,7 +41,7 @@ SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.queryS
           'b.addEventListener("click",function(){b.setAttribute("aria-expanded",t.classList.toggle("aperto")?"true":"false")});'
           't.querySelectorAll(".menu a").forEach(function(a){a.addEventListener("click",chiudi)});document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudi()})}'
           'if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
-          'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu");'
+          'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.scheda-p,.oro");'
           'var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});'
           'el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();</script>')
 MENU = [('produttori.html', 'Produttori'), ('cucine.html', 'Per chi compra'), ('filo-doro.html', 'Il filo d’oro'), ('guide/', 'Guide'), ('chi-siamo.html', 'Chi siamo')]   # Come funziona e Check-up stanno nel piede
@@ -262,7 +262,7 @@ def produttori(elenco):
                  f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><article class="prosa">{d["corpo"]}</article>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
-                 f'<a class="btn miele" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
+                 f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
                  f'<div class="wrap">{galleria}<div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
         (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi), encoding='utf-8')
@@ -332,9 +332,15 @@ def costruisci():
               + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
     in_rete = ''
     if rete:
-        in_rete = ('<section class="sez bianca"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I produttori che puoi già conoscere</h2></div><div class="elenco-guide">'
-                   + ''.join(voce('produttori/' + d['slug'] + '.html', d['nome'], f'{d.get("categoria", "")} · {d.get("zona", "")}') for d in rete[:6])
-                   + '</div><p style="margin-top:22px"><a href="produttori/">Tutti i produttori della rete →</a></p></div></section>')
+        def scheda_p(d):
+            lista = [re.sub(r'^Riso ', '', x.split(',')[0].strip()) for x in d.get('prodotti', '').split(';') if x.strip()][:5]
+            lista = [x[:1].upper() + x[1:] for x in lista]
+            return (f'<a class="scheda-p" href="produttori/{d["slug"]}.html"><p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p>'
+                    f'<b>{d["nome"]}</b><span>{d["breve"]}</span>'
+                    + ('<ul>' + ''.join(f'<li>{x}</li>' for x in lista) + '</ul>' if lista else '') + '<i>Vai alla pagina →</i></a>')
+        in_rete = ('<section class="sez"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I produttori che puoi già conoscere</h2></div>'
+                   f'<div class="schede-p n{min(len(rete), 3)}">' + ''.join(scheda_p(d) for d in rete[:6])
+                   + '</div><p style="margin-top:26px"><a href="produttori/">Tutti i produttori della rete →</a></p></div></section>')
     for p in (RADICE / 'src/pagine').glob('*.html'):
         d = leggi(p)
         schemi = [json.loads(d['schema'])] if d.get('schema') else []

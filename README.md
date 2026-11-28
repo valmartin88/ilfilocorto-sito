@@ -1,6 +1,6 @@
 # Sito di Filo Corto (ilfilocorto.it)
 
-Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime italiane. Si parte dal Lazio.
+Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime italiane.
 
 ## Come è fatto
 
@@ -34,7 +34,7 @@ Servono solo Python 3 e le sue librerie standard.
 
 ## Regole dei testi
 
-Italiano semplice, «Lazio», nessuna data del piano, nessuna vendita promessa, mai la parola «verificato»,
+Italiano semplice, nessuna data del piano, nessuna vendita promessa, mai la parola «verificato»,
 nessun telefono, nessun riferimento ad altri progetti, norme e denominazioni controllate sulle fonti.
 Il dettaglio è in `docs/automazione.md`.
 
@@ -70,5 +70,5 @@ Le foto dei produttori sono dei produttori.
 
 Filo Corto dà visibilità ai piccoli produttori e tutela il prodotto vero delle nostre terre: nella rete entrano solo
 prodotti fatti con materie prime coltivate o allevate in Italia, niente prodotti importati (né UE né extra UE).
-Visione italiana, si parte dal Lazio. È una regola della rete, guardata al check-up: non presentarla come certificazione.
+Rete aperta ai produttori di tutta Italia. È una regola della rete, guardata al check-up: non presentarla come certificazione.
 La vetrina dei produttori è aperta a tutti; gli ordini, per ora, sono per ristoranti, bar e hotel.
