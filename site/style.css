@@ -26,7 +26,8 @@ h1 em,h2 em{font-style:normal;color:var(--verde)}
 p{margin:0}
 .grande{font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:var(--testo);max-width:620px}
 .piccolo{font-size:14.5px;color:var(--grigio)}
-.occhiello{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grigio);margin:0 0 14px}
+.occhiello{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grigio);margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.occhiello:before{content:"";flex:none;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2.6px solid var(--arancio)}   /* il cerchio arancione del marchio */
 .briciole{font-size:14px;color:var(--grigio)}
 .briciole a{color:var(--grigio)}
 .salta{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:100}
@@ -120,7 +121,7 @@ ul.fiducia{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6p
 /* tre passi in riga */
 .passi-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
 .passi-h div{background:#fff;border-radius:var(--r);padding:28px 26px 30px;display:flex;flex-direction:column;gap:8px}
-.passi-h i{font-style:normal;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;font-weight:650;font-size:16px;margin-bottom:10px}
+.passi-h i{font-style:normal;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--arancio);color:#fff;font-weight:650;font-size:16px;margin-bottom:10px}
 .passi-h b{font-weight:650;font-size:21px;line-height:1.2;letter-spacing:-.015em}
 .passi-h span{color:var(--testo)}
 .patti{margin-top:32px;font-size:15px;font-weight:500;color:var(--grigio)}
@@ -195,11 +196,11 @@ ul.fiducia{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6p
 .tessera p.domanda{color:var(--ink);font-weight:650;font-size:21px;line-height:1.2;letter-spacing:-.015em}
 ul.punti{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 ul.punti li{position:relative;padding-left:24px;font-size:17.5px;line-height:1.4}
-ul.punti li:before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--verde)}
-.verde-b ul.punti li:before,.scura ul.punti li:before{background:var(--miele-chiaro)}
+ul.punti li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2.6px solid var(--arancio)}
+.verde-b ul.punti li:before,.scura ul.punti li:before{border-color:var(--miele-chiaro)}
 ol.passi{list-style:none;counter-reset:p;padding:0;margin:0;border-top:1px solid var(--linea)}
 ol.passi li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--linea)}
-ol.passi li:before{content:counter(p);font-weight:650;font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--verde);grid-row:span 2}
+ol.passi li:before{content:counter(p);font-weight:650;font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--arancio);grid-row:span 2}
 .verde-b ol.passi,.verde-b ol.passi li,.scura ol.passi,.scura ol.passi li{border-color:rgba(255,255,255,.22)}
 .verde-b ol.passi li:before,.scura ol.passi li:before{color:var(--miele-chiaro)}
 ol.passi b{font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
@@ -314,7 +315,7 @@ details p{padding:0 0 20px;color:var(--testo);max-width:760px}
 .prosa p{margin:0 0 16px;color:var(--testo);font-size:17.5px;line-height:1.7}
 .prosa ul,.prosa ol{margin:0 0 18px;padding-left:22px;color:var(--testo);font-size:17.5px;line-height:1.65}
 .prosa li{margin-bottom:8px}
-.prosa li::marker{color:var(--verde)}
+.prosa li::marker{color:var(--arancio)}
 .nota{background:var(--tenue);border-left:3px solid var(--verde);border-radius:0 12px 12px 0;padding:18px 22px;margin:28px 0;color:var(--ink)}
 .nota p{color:var(--ink);margin:0}
 .scorri-x{overflow-x:auto;margin:0 0 20px}
