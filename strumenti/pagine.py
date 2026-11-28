@@ -180,12 +180,26 @@ def stagione():
 # ---------------- IL FILO D'ORO ----------------
 # La guida dei produttori della rete: un giudizio firmato, non una certificazione. Due livelli, contati in fili.
 def fili_oro(n, grande=False):
-    """Il segno del filo d'oro: n nodi (1 o 2) su un filo dorato."""
-    w = 150 if n == 1 else 190
-    nodi = ''.join(f'<circle cx="{x}" cy="30" r="13" fill="#e9b565" stroke="#1f2420" stroke-width="3.5"/><circle cx="{x}" cy="30" r="4.5" fill="#1f2420"/>' for x in ([75] if n == 1 else [70, 120]))
+    """Il segno del filo d'oro: un anello cucito con filo dorato, legato in basso, con la foglia del marchio al centro.
+    Un filo: un anello e la cucitura. Due fili: due anelli e quattro capi del nodo."""
+    g = f'go{n}{"g" if grande else ""}'
+    oro = f'url(#{g})'
+    anelli = (f'<circle cx="60" cy="56" r="40" fill="none" stroke="{oro}" stroke-width="6"/>'
+              + (f'<circle cx="60" cy="56" r="31" fill="none" stroke="{oro}" stroke-width="5"/>'
+                 '<circle cx="60" cy="56" r="24.5" fill="none" stroke="#d9a441" stroke-width="1.4" stroke-dasharray="2.6 3.4"/>' if n == 2 else
+                 '<circle cx="60" cy="56" r="32" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="3 3.8"/>'))
+    capi = ['M56.5 100 C 52 110, 46 117, 39 124', 'M63.5 100 C 68 110, 74 117, 81 124']
+    if n == 2:
+        capi += ['M58 101 C 56 113, 53 121, 50 128', 'M62 101 C 64 113, 67 121, 70 128']
+    foglia = (f'<path d="M47 68 C 47 51, 58 40, 75 40 C 75 57, 64 68, 47 68 Z" fill="{oro}"/>'
+              '<path d="M50 65 L 70 45" stroke="#7a5414" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>')
     cls = 'segno grande' if grande else 'segno'
-    return (f'<svg class="{cls}" viewBox="0 0 {w} 60" role="img" aria-label="{"Un filo" if n == 1 else "Due fili"} d\'oro">'
-            f'<path d="M4 30 C 30 10, 50 50, {w/2} 30 S {w-30} 10, {w-4} 30" fill="none" stroke="#c9862b" stroke-width="5" stroke-linecap="round"/>{nodi}</svg>')
+    return (f'<svg class="{cls}" viewBox="0 0 120 132" role="img" aria-label="{"Un filo" if n == 1 else "Due fili"} d\'oro">'
+            f'<defs><linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7de94"/>'
+            '<stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a8721c"/></linearGradient></defs>'
+            + anelli + foglia
+            + ''.join(f'<path d="{c}" fill="none" stroke="{oro}" stroke-width="{5 if k < 2 else 3.6}" stroke-linecap="round"/>' for k, c in enumerate(capi))
+            + f'<circle cx="60" cy="97" r="7" fill="{oro}" stroke="#a8721c" stroke-width="1"/></svg>')
 
 
 # ---------------- HOME ----------------
@@ -315,7 +329,7 @@ cs = (capo('Chi siamo', 'Appassionati <em>del cibo vero.</em>',
        '<p>Tra chi produce e chi cucina, oggi, ci sono troppi passaggi. Noi ne lasciamo uno.</p></div>'
        + tessere(('Si sa chi lo fa', 'Nome e indirizzo.', False), ('È italiano', 'Materie prime italiane.', True),
                  ('Si racconta', 'Una storia vera, per il menu.', False), ('È in regola', 'Documenti e lotti.', True)), cls='scura', occhiello='Cibo vero', h2='Cosa intendiamo')
- + sez('<p class="grande">Valerio Semeraro, Food Specialist e consulente HACCP, segue le adesioni e fa i check-up. Nel lavoro d\'ufficio lo aiuta l\'intelligenza artificiale: <a href="come-funziona.html#ia">ecco come</a>.</p><p style="margin-top:14px"><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p>', cls='bianca', occhiello='Chi cura il progetto', h2='Valerio Semeraro')
+ + sez('<p class="grande">Valerio Semeraro, Food Specialist e consulente HACCP, segue le adesioni e fa i check-up.</p><p style="margin-top:14px"><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p>', cls='bianca', occhiello='Chi cura il progetto', h2='Valerio Semeraro')
  + CTA)
 scrivi('chi-siamo', 'Chi siamo: appassionati del cibo vero | Filo Corto',
        'Filo Corto nasce dalle cucine: appassionati del cibo vero che vogliono riportare il prodotto delle nostre terre in ristoranti, bar e hotel.', cs, menu='chi-siamo.html')
