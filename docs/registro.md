@@ -5,6 +5,7 @@ Serve a chi arriva dopo: ogni giro parte da zero e legge qui cosa è già succes
 
 | data | cosa | indirizzo | fonti principali | note |
 |------|------|-----------|------------------|------|
+| 2026-11-29 | Il filo d'oro: aggiunta la regola degli assaggiatori (anonimi, più persone per campione, nessun giudizio su produttori che conoscono). Gli assaggiatori li sceglie Val tra le persone che conosce; registro privato di chi assaggia cosa, non pubblico | /filo-doro.html | – | Decisione di Val |
 | 2026-11-29 | Nuova regola (ok di Val): in vetrina si entra con l'assaggio del campione; la visita in azienda (check-up) serve per il filo d'oro. Testi allineati in home, Produttori, Come funziona, Check-up, Domande, scheda di adesione, privacy, pagina per gli enti | / | – | Prima il sito diceva «li visitiamo» e «esce dopo campione e check-up» |
 | 2026-11-29 | Tolta da «Come funziona» la sezione «L'IA lavora in ufficio. In azienda viene una persona» (Val: «questo non lo mettere»); tolta la frase uguale dalla pagina per consorzi ed enti e il collegamento «Come lavoriamo» sotto il titolo delle guide | /come-funziona.html | – | L'IA resta dichiarata nella riga delle guide, in una domanda frequente e nella privacy |
 | 2026-11-28 | Foto de La Libellula (mandate da Val, dal sito del produttore): confezione di Carnaroli come copertina, due foto del riso sotto il testo; scheda con foto in home e in «La rete» | /produttori/la-libellula.html | – | Le foto dei produttori stanno in site/produttori/foto/; la prima del campo «foto» è la copertina |

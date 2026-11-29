@@ -479,7 +479,8 @@ filo = (capo('Il filo d\'oro', 'Il filo <em>d\'oro.</em>',
        cls='bianca', occhiello='Due livelli', h2='Uno o due fili')
  + sez(passi(('Il campione', 'Il produttore ce lo manda: lo assaggiamo e guardiamo etichetta e lotto.'),
              ('La visita', 'Il check-up in azienda, con la stessa lista per tutti.'),
-             ('Il giudizio', 'Uno o due fili d\'oro, scritti sulla pagina del produttore. Si rivede ogni anno.')),
+             ('Il giudizio', 'Uno o due fili d\'oro, scritti sulla pagina del produttore. Si rivede ogni anno.'))
+       + '<p style="margin-top:26px;max-width:62ch;opacity:.85">Chi assaggia resta anonimo, come gli ispettori delle grandi guide. Ogni campione lo giudicano più persone, mai una sola, e chi conosce un produttore non giudica il suo prodotto.</p>',
        cls='scura', occhiello='Come si entra', h2='Assaggio, visita, giudizio')
  + sez(tessere(('Il gusto', 'Il prodotto si assaggia, sempre.', False),
                ('La materia prima', 'Solo materie prime italiane.', True),
