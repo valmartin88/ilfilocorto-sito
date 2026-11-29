@@ -8,7 +8,7 @@ Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi co
 - src/territori/<slug>.html   -> site/territori/<slug>.html      le zone del Lazio
 - src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti del Lazio, per chi cucina
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
-  Si pubblica un produttore SOLO dopo scheda di adesione, check-up e consenso scritto (vedi README).
+  Si pubblica un produttore SOLO dopo l'assaggio del campione e il consenso scritto (vedi README). La visita in azienda serve per il filo d'oro.
 Ogni file in src/ comincia con righe "chiave: valore", poi una riga "---", poi il corpo HTML.
 Alla fine controlla collegamenti e parole vietate: se trova un errore si ferma (e non si pubblica).
 La cartella site/ viene copiata sopra public_html dal server (vedi README). Servono solo le librerie standard di Python.

@@ -15,7 +15,9 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 ## Cosa non succede mai senza Val
 
 - Nessuna email e nessun messaggio parte da solo: i contatti si preparano, li approva Val, si inviano uno per volta.
-- Nessuna pagina di un produttore esce senza scheda di adesione, check-up e testo approvato per iscritto (vedi README).
+- Nessuna pagina di un produttore esce senza campione assaggiato e testo approvato per iscritto dal produttore (vedi README).
+  Dal 29/11/2026 la visita in azienda (il check-up) non serve più per la pagina: serve per il filo d'oro. Sul sito non si scrive più «li visitiamo»
+  né «esce dopo campione e check-up».
 - Nessuna spesa, nessuna iscrizione, nessuna domanda a bandi.
 - Elenchi di contatti e bozze di email non stanno in questo archivio, che è pubblico.
 

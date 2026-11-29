@@ -40,11 +40,11 @@ Il dettaglio è in `docs/automazione.md`.
 
 ## Pagine dei produttori della rete
 
-Si pubblica la pagina di un produttore SOLO quando ci sono tutte e quattro le cose:
-1. scheda di adesione compilata, con la casella «Vorrei la pagina sul sito»;
+Si pubblica la pagina di un produttore SOLO quando ci sono tutte e tre le cose (deciso da Val il 29/11/2026: in vetrina si entra
+con l'assaggio; la visita in azienda, il check-up, non serve per la pagina ma per il filo d'oro):
+1. dati della pagina dati o confermati dal produttore (scheda di adesione, oppure una risposta scritta);
 2. campione arrivato a Val, assaggiato e approvato da lui (decisione di Val del 28/11/2026: decide lui chi entra): la data va nel campo `campione`;
-3. check-up in azienda fatto;
-4. testo approvato per iscritto dal produttore (anche una risposta email «va bene»): la data va nel campo `consenso`.
+3. testo approvato per iscritto dal produttore (anche una risposta email «va bene»): la data va nel campo `consenso`.
 
 Come si fa: copiare `esempi/produttore-modello.html` in `src/produttori/<nome-azienda>.html`, compilarlo,
 mettere le foto (JPG, larghe al massimo 1600 px) in `site/produttori/foto/`, eseguire `python3 build.py`, commit e push.
@@ -70,5 +70,5 @@ Le foto dei produttori sono dei produttori.
 
 Filo Corto dà visibilità ai piccoli produttori e tutela il prodotto vero delle nostre terre: nella rete entrano solo
 prodotti fatti con materie prime coltivate o allevate in Italia, niente prodotti importati (né UE né extra UE).
-Rete aperta ai produttori di tutta Italia. È una regola della rete, guardata al check-up: non presentarla come certificazione.
+Rete aperta ai produttori di tutta Italia. È una regola della rete, guardata sull'etichetta del campione e, per il filo d'oro, nella visita: non presentarla come certificazione.
 La vetrina dei produttori è aperta a tutti; gli ordini, per ora, sono per ristoranti, bar e hotel.
