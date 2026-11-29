@@ -241,7 +241,8 @@ scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Fi
 
 # ---------------- CUCINE ----------------
 cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
-            'Per chef, F&amp;B manager, direttori e buyer di ristoranti, hotel, catering e aziende del food. Piccoli produttori, materie prime italiane, regole chiare.',
+            'Per chef, F&amp;B manager, direttori e buyer di ristoranti, hotel, catering e aziende del food. Piccoli produttori, materie prime italiane, regole chiare.'
+            '<br><br>Soprattutto prodotti di dispensa: olio, riso, pasta, conserve, legumi. Si ordinano una volta e durano. Il fresco di ogni mattina resta al tuo fornitore.',
             '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Chiedi un campione') + '</div>')
  + fascia_foto('chef', 'Uno chef che impiatta')
  + sez(tessere(('Quando arriva?', 'Giorni e orari d\'ordine scritti.', False),

@@ -286,7 +286,8 @@ def produttori(elenco):
                   f'<p><b>Il QR di questa pagina</b>Per etichette, cassette e menu: chi inquadra arriva qui. <a href="qr/{d["slug"]}.svg" download>Scarica il QR</a></p></div>')
         testa = (f'<p class="briciole"><a href="../">Filo Corto</a> / <a href="./">I produttori della rete</a></p>'
                  f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p>')
-        corpo = ('<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
+        conta = f'<script>try{{navigator.sendBeacon("../conta.php?p={d["slug"]}")}}catch(e){{}}</script>'   # visite: senza cookie né dati personali
+        corpo = (conta + '<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
                  f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'

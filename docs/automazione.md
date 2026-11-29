@@ -67,3 +67,8 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 - Leggere Search Console e annotare le ricerche nel registro.
 - Inviare le email approvate dalla casella di Filo Corto.
 - Accorciare l'intervallo con cui il server scarica l'archivio.
+
+## Visite alle pagine dei produttori
+
+Ogni pagina in `produttori/` chiama `conta.php` all'apertura (senza cookie né IP). I numeri per mese sono in
+https://ilfilocorto.it/conta.php?stato=1 : il resoconto mensile li legge e li riporta a Val, che può girarli ai produttori.
