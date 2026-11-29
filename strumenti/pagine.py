@@ -145,19 +145,10 @@ PASSAPORTO = ('<div class="passaporto"><span class="es">Esempio</span><div class
               '<dt>Quando</dt><dd>Olio nuovo da novembre</dd><dt>Consegne</dt><dd>Martedì e venerdì</dd></dl></div>'
               '<div class="dx">' + qr.svg(SITO + 'produttori.html') + '<span>Inquadra: ecco chi lo fa</span></div></div>')
 
-DIVERSI = ('<div class="diversi quattro">'
+DIVERSI = ('<div class="diversi">'
            '<div class="diverso"><h3>Entriamo in azienda</h3><p>Un check-up vero: una visita, una lista uguale per tutti, un rapporto scritto.</p><a class="et" href="check-up.html">Il check-up →</a></div>'
            '<div class="diverso"><h3>Il prodotto ha un nome</h3><p>Ogni produttore ha la sua pagina e il suo QR. Dal campo al menu.</p><a class="et" href="#nome">La pagina del produttore →</a></div>'
-           '<div class="diverso"><h3>Parliamo da cucina</h3><p>Listino, lotti, allergeni, giorni di consegna: scritti come servono a chi ordina ogni giorno.</p><a class="et" href="cucine.html">Per le cucine →</a></div>'
-           '<div class="diverso"><h3>L\'IA lavora in ufficio</h3><p>Guide, bozze e ricerche le prepara l\'intelligenza artificiale. Le visite e le scelte restano a una persona.</p><a class="et" href="come-funziona.html#ia">Come la usiamo →</a></div></div>')
-
-# Dove usiamo l'intelligenza artificiale: detta per quello che fa. Le visite e le scelte restano a una persona.
-IA = ('<section class="sez bianca" id="ia"><div class="wrap"><div class="testa"><p class="occhiello">Intelligenza artificiale</p><h2>L\'IA lavora in ufficio. In azienda viene una persona.</h2></div>'
-      '<div class="due"><div class="riquadro"><h3>Cosa fa l\'IA</h3><ul class="punti"><li>Scrive le guide del sito, partendo da fonti ufficiali</li><li>Prepara la bozza della pagina di ogni produttore</li><li>Tiene in ordine ricerche, contatti e resoconti</li></ul></div>'
-      '<div class="riquadro m"><h3>Cosa fa una persona</h3><ul class="punti"><li>Il check-up in azienda</li><li>Decide chi entra nella rete</li><li>Dà l\'ok a ogni invito, prima che parta</li></ul></div></div>'
-      '<ul class="gettoni"><li>La pagina di un produttore esce solo se lui la approva</li><li>L\'IA non decide chi entra</li><li>Trovi un errore? Scrivici</li></ul>'
-      '<p class="piccolo" style="margin-top:18px">Delle guide risponde Valerio Semeraro: se trovi un errore scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a> e lo correggiamo.</p></div></section>')
-
+           '<div class="diverso"><h3>Parliamo da cucina</h3><p>Listino, lotti, allergeni, giorni di consegna: scritti come servono a chi ordina ogni giorno.</p><a class="et" href="cucine.html">Per le cucine →</a></div></div>')
 
 STAGIONI = [
  ('12,1,2', 'Inverno', [('Puntarelle', 'Il simbolo dell\'inverno romano.'), ('Broccolo romanesco', 'Cime verdi, sapore deciso.'), ('Olio nuovo', 'L\'olio dell\'ultima raccolta.'), ('Legumi secchi', 'Lenticchie, ceci, fagioli.')]),
@@ -306,7 +297,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Niente in mezzo.</em>'
        '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Dal listino.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le definiamo con i primi produttori, l\'obiettivo è una consegna unica in giorni fissi. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
  + sez(FILI, occhiello='La differenza', h2='Meno passaggi, più valore')
- + IA + CTA)
+ + CTA)
 scrivi('come-funziona', 'Come funziona Filo Corto | Filo Corto',
        'Il produttore si candida, manda un campione e fa il check-up. Chi compra assaggia e ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
 
@@ -330,8 +321,7 @@ enti = (capo('Per i territori', 'Portiamo i vostri produttori <em>nelle cucine.<
  + fascia_foto('civita', 'Civita di Bagnoregio, in provincia di Viterbo')
  + sez('<div class="due"><div class="riquadro"><h3>Cosa mettiamo noi</h3>' + punti('Una pagina per ogni produttore, con il suo QR', 'Il check-up in azienda, gratuito per i primi produttori', '<a href="territori/">Una pagina dedicata al territorio</a>', '<a href="guide/">Guide gratuite</a> per vendere alla ristorazione') +
        '</div><div class="riquadro m"><h3>Cosa chiediamo</h3>' + punti('Far conoscere la rete ai vostri produttori', 'Dirci quali prodotti raccontano il territorio', 'Nessun contributo economico') + '</div></div>'
-       + gettoni('Nessun costo', 'Fattura diretta del produttore', 'Nessuna vendita promessa', 'Solo materie prime italiane')
-       + '<p class="piccolo" style="margin-top:18px">Come lavoriamo: le visite le fa una persona, nel lavoro d\'ufficio ci aiuta l\'intelligenza artificiale. <a href="come-funziona.html#ia">Ecco come</a>.</p>', cls='bianca')
+       + gettoni('Nessun costo', 'Fattura diretta del produttore', 'Nessuna vendita promessa', 'Solo materie prime italiane'), cls='bianca')
  + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>Raccogliamo le prime adesioni</span></div><div><b>Cerchiamo</b><span>Un primo territorio con cui partire</span></div><div><b>Poi</b><span>Check-up, pagine dei produttori, cucine</span></div></div>'
        '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo: i primi produttori sono in rete.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
  + sez('<div class="fascia"><h2>Lavoriamo insieme?</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))

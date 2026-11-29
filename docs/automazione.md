@@ -45,6 +45,8 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 - L'intelligenza artificiale si nomina per quello che fa: scrive le guide su fonti ufficiali, prepara bozze, tiene in ordine
   ricerche e resoconti. Le visite e le scelte sulla rete restano a una persona: mai scrivere che l'IA controlla, certifica o decide.
 - Si nomina solo la tecnologia che usiamo davvero (il QR dei produttori, l'IA per il lavoro d'ufficio).
+- Dal 29/11/2026 (Val): niente sezioni o frasi che raccontano «l'IA lavora in ufficio» o «cosa fa l'IA». L'IA resta dichiarata solo
+  nella riga sotto il titolo delle guide («Scritta con l'aiuto dell'intelligenza artificiale, su fonti ufficiali»), in una domanda frequente e nell'informativa privacy.
 - Nessun nome di azienda privata nelle guide, nei territori e nelle pagine per le cucine.
 - Ogni norma, numero, obbligo e ogni DOP/IGP/DOC/PAT si scrive solo dopo averlo trovato su una fonte ufficiale o affidabile
   (Regione Lazio, ARSIAL, disciplinari, Gazzetta Ufficiale, ministeri, ISTAT). Se la conferma non c'è, non si scrive.
