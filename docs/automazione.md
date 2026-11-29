@@ -72,3 +72,4 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 
 Ogni pagina in `produttori/` chiama `conta.php` all'apertura (senza cookie né IP). I numeri per mese sono in
 https://ilfilocorto.it/conta.php?stato=1 : il resoconto mensile li legge e li riporta a Val, che può girarli ai produttori.
+- Dal 29/11/2026 (Val): sul sito non si scrive che gli assaggiatori sono anonimi né si fa il paragone con gli ispettori delle guide.
