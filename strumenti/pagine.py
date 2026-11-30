@@ -298,6 +298,13 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Niente in mezzo.</em>'
  + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi un campione', 'Lo assaggiamo noi: se convince, entri.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR.')) +
        '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Dal listino.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le definiamo con i primi produttori, l\'obiettivo è una consegna unica in giorni fissi. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
+ + sez(passi(('Prima di tutto, l\'assaggio.', 'Ogni prodotto, ogni volta, senza eccezioni.'),
+             ('Giudicano chef veri.', 'Più palati, mai uno solo, di chi cucina ogni giorno.'),
+             ('Un giudizio pulito.', 'Conta solo quello che c\'è nel piatto.'),
+             ('Buono, italiano, in regola.', 'Gusto pieno, materia prima italiana, etichetta e lotto a posto.'),
+             ('Qui trovi solo chi ha convinto.', 'Una selezione vera, non un elenco.'))
+       + '<p style="margin-top:26px;max-width:62ch;opacity:.85">Il <a href="filo-doro.html">filo d\'oro</a> va oltre: il produttore apre le porte della sua azienda e ci mostra come lavora.</p>',
+       cls='scura', occhiello='Il metodo', h2='Come scegliamo', ident='come-scegliamo')
  + sez(FILI, occhiello='La differenza', h2='Meno passaggi, più valore')
  + CTA)
 scrivi('come-funziona', 'Come funziona Filo Corto | Filo Corto',

@@ -5,6 +5,7 @@ Serve a chi arriva dopo: ogni giro parte da zero e legge qui cosa è già succes
 
 | data | cosa | indirizzo | fonti principali | note |
 |------|------|-----------|------------------|------|
+| 2026-11-30 | Nuova sezione «Come scegliamo» (il metodo in 5 punti) in «Come funziona», testo approvato da Val dopo quattro revisioni | /come-funziona.html#come-scegliamo | – | Tolta la frase «chi conosce il produttore non giudica» dai punti (resta nella pagina del filo d'oro) |
 | 2026-11-30 | Scaletta: 4 pagine «Cerchiamo produttori di…» (formaggi stagionati, miele, salumi, legumi e cereali) inserite fra le uscite di dicembre; regola della mail di benvenuto con la segnalazione di un altro produttore (Val) | docs | – | Calendario ricalcolato, sempre martedì e venerdì |
 | 2026-11-29 | Il filo d'oro: tolta la frase «Chi assaggia resta anonimo, come gli ispettori delle grandi guide» (Val: «non lo diciamo»). Sul sito non si parla dell'anonimato degli assaggiatori | /filo-doro.html | – | Decisione di Val |
 | 2026-11-29 | «Per chi compra»: riga sulla dispensa (il fresco resta al fornitore). Contatore delle visite alle pagine dei produttori (site/conta.php, senza cookie né IP; numeri in conta.php?stato=1), informativa privacy aggiornata | /cucine.html, /conta.php | – | Ok di Val |
