@@ -73,3 +73,17 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 Ogni pagina in `produttori/` chiama `conta.php` all'apertura (senza cookie né IP). I numeri per mese sono in
 https://ilfilocorto.it/conta.php?stato=1 : il resoconto mensile li legge e li riporta a Val, che può girarli ai produttori.
 - Dal 29/11/2026 (Val): sul sito non si scrive che gli assaggiatori sono anonimi né si fa il paragone con gli ispettori delle guide.
+
+## Pagine «Cerchiamo produttori di…» (decise da Val il 30/11/2026)
+
+Sono pagine di richiamo per i produttori (cartella src/guide/). Dicono in modo concreto:
+- che cosa cerchiamo in quella categoria (prodotti che si conservano e viaggiano, materie prime italiane, formati per la ristorazione);
+- che cosa chiede chi compra per mestiere in quella categoria (schede, lotti, formati, continuità), verificato su fonti ufficiali;
+- come si entra: candidatura gratuita, campione da assaggiare, pagina in vetrina solo se approvata dal produttore.
+Chiudono con l'invito a candidarsi (../produttori.html#candidati). Nessuna vendita promessa, nessun nome di azienda, nessun numero di produttori.
+
+## Mail di benvenuto ai produttori che entrano in vetrina (decisa da Val il 30/11/2026)
+
+Quando la pagina di un produttore esce, la mail che la annuncia chiude con una richiesta: «Se conoscete un altro produttore
+che stimate e che fa le cose come voi, segnalatecelo: gli scriviamo dicendo che ci avete parlato voi.» La segnalazione si
+annota nel foglio dei contatti (colonna Note: «segnalato da …»); l'invito al produttore segnalato lo approva Val.
