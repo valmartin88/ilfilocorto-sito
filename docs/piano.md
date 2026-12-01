@@ -17,7 +17,7 @@ Regola per tutto il piano: sul sito una funzione si nomina solo quando esiste; p
 
 ## Gennaio 2027
 - 10 produttori in vetrina.
-- 3–5 cucine della cerchia di Val che provano i prodotti.
+- Cucine: le contatta Val di persona; per il resto arrivano dal sito (modulo «Per chi compra»). Niente inviti scritti da Claude alle cucine.
 - Allerta richiami: mail alle cucine che comprano dalla rete se un prodotto della rete ha un richiamo (si appoggia alla sezione richiami di SicuroFood).
 
 ## Febbraio 2027
