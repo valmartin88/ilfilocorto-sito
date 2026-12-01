@@ -5,6 +5,7 @@ Serve a chi arriva dopo: ogni giro parte da zero e legge qui cosa è già succes
 
 | data | cosa | indirizzo | fonti principali | note |
 |------|------|-----------|------------------|------|
+| 2026-12-01 | Check totale con Val: 23 pagine online ok, Search Console 20 pagine indicizzate, 4 scansionate e non ancora indicizzate, sitemap letta il 01/12 (28 pagine), 2 clic e 3 impressioni in 28 giorni. Controllo di salute ora fatto sui file (non serve permesso); mail di benvenuto con richiesta di link alla pagina | – | Search Console | Prima ricerca vista: «olio extra-vergine lazio» (pos. 35) |
 | 2026-12-01 | Scheda di assaggio da stampare (docs/stampa/scheda-di-assaggio.html, una per assaggiatore, almeno due per campione, dichiarazione di nessun legame col produttore). Nel foglio contatti: nuovi fogli «Campioni» (registro di ogni campione) e «Cucine» (chi compra, da riempire con Val) | – | – | Le schede non si pubblicano; sulla pagina va solo la data dell'assaggio |
 | 2026-12-01 | Scheda di adesione: nuova sezione «Scheda tecnica» (allergeni, conservazione, durata, trasporto), dati dichiarati dal produttore. Email automatiche di conferma allineate alla regola dell'assaggio (tolti «check-up» come passo per la pagina, «rete in costruzione», «produttori del Lazio», «nessun prodotto in vendita»). Nuovi docs/piano.md e docs/marchi.md | /scheda.html | Tariffe UIBM e EUIPO | Le 12 mail ai produttori «grandi» inviate alle 9:51–9:54 |
 | 2026-12-01 | Guida: vendere formaggi a ristoranti e hotel (formati, scheda, etichetta, latte crudo, riconoscimento); collegamento aggiunto in «Vendere ai ristoranti» | /guide/vendere-formaggi-ai-ristoranti.html | ARSIAL, «I formaggi a latte crudo nel Lazio» (dicitura «fabbricato con latte crudo», Reg. CE 853/2004); CCIAA, guida alle etichette dei formaggi; Reg. UE 1169/2011 (allergeni) | Non citati: origine del latte (D.M. 9/12/2016, validità attuale non confermata) e «crosta non edibile» (nessuna fonte trovata). Controllo di salute non fatto: la lettura delle pagine del sito non è stata autorizzata in questo giro |
@@ -27,4 +28,4 @@ Serve a chi arriva dopo: ogni giro parte da zero e legge qui cosa è già succes
 
 (da aggiornare dopo ogni resoconto mensile: le ricerche che portano visite e quelle con molte impressioni e pochi clic)
 
-- ancora nessun dato annotato.
+- 01/12/2026: «olio extra-vergine lazio», 1 impressione, posizione 35 (pagina olio extravergine del Lazio). Totale 28 giorni: 2 clic, 3 impressioni.

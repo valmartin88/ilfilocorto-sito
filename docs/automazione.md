@@ -56,6 +56,13 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 
 ## Controllo di salute (a ogni giro)
 
+Prima parte, sempre (non serve nessun permesso, si fa sui file del repository):
+- `python3 build.py` finisce con «Controlli: collegamenti a posto, nessuna parola vietata».
+- La pagina uscita nel giro precedente esiste in `site/` ed è nella `site/sitemap.xml`; `git push` è riuscito
+  (il server copia `site/` online al minuto :17 di ogni ora, quindi una pagina spinta su GitHub va online da sola).
+- Nel registro si scrive «controllo di salute fatto sui file». Non è un'anomalia se la parte online non si può fare.
+
+Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se non lo è, si salta senza segnalarlo):
 - La pagina uscita nel giro precedente è online? (indirizzo nel registro)
 - `https://ilfilocorto.it/` risponde e mostra le ultime uscite?
 - `https://ilfilocorto.it/foto.php?stato=1` deve dire «ok» per le dieci foto elencate in `strumenti/foto-sul-server.txt`.
@@ -87,3 +94,7 @@ Chiudono con l'invito a candidarsi (../produttori.html#candidati). Nessuna vendi
 Quando la pagina di un produttore esce, la mail che la annuncia chiude con una richiesta: «Se conoscete un altro produttore
 che stimate e che fa le cose come voi, segnalatecelo: gli scriviamo dicendo che ci avete parlato voi.» La segnalazione si
 annota nel foglio dei contatti (colonna Note: «segnalato da …»); l'invito al produttore segnalato lo approva Val.
+
+Nella stessa mail, prima della richiesta di segnalazione (deciso da Val il 01/12/2026): «Se volete, mettete sul vostro sito
+un collegamento alla vostra pagina su Filo Corto: chi vi trova lì può vedere come vi presentiamo.» con l'indirizzo della pagina.
+Serve anche a Google: un link da un'azienda vera pesa più di un articolo in più. Nessun obbligo e nessun sollecito.
