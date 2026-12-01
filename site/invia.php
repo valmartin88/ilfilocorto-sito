@@ -69,6 +69,10 @@ if ($tipo === 'scheda') {
         'Prodotti, formati, prezzi' => "\n" . campo('prodotti', 3000, true),
         'Ordine minimo'            => campo('ordine_minimo', 120),
         'Validità dei prezzi'      => campo('validita', 120),
+        'Allergeni'                => campo('allergeni', 1500, true),
+        'Conservazione'            => campo('conservazione', 200),
+        'Durata (scadenza o TMC)'  => campo('durata', 200),
+        'Temperatura di trasporto' => campo('trasporto', 160),
         'Giorni di consegna'       => campo('giorni', 160),
         'Tempo ordine-consegna'    => campo('tempi', 120),
         'Come consegna oggi'       => campo('consegna', 120),
@@ -80,7 +84,7 @@ if ($tipo === 'scheda') {
         'Vuole la pagina sul sito' => campo('pubblicazione', 5) === 'si' ? 'sì (consenso da confermare sul testo finale)' : 'no',
         'Patti chiari accettati'   => 'sì',
     ];
-    $obbligatori = ['Azienda', 'Referente', 'Comune e provincia', 'Giorni di consegna', 'Quantità a settimana'];
+    $obbligatori = ['Azienda', 'Referente', 'Comune e provincia', 'Allergeni', 'Conservazione', 'Durata (scadenza o TMC)', 'Giorni di consegna', 'Quantità a settimana'];
     if (trim($righe['Prodotti, formati, prezzi']) === '') {
         torna('errore.html');
     }
@@ -124,16 +128,16 @@ $ok = spedisci(DESTINATARIO, 'Filo Corto – ' . $tipi[$tipo] . ' – ' . $nome,
 if ($ok) {
     $firma = "\n\nValerio Semeraro\nFilo Corto – dal produttore alla cucina\nhttps://ilfilocorto.it\n\nQuesta è un'email automatica di conferma. Per qualsiasi domanda puoi rispondere a questo messaggio.";
     if ($tipo === 'produttore') {
-        $conferma = "Buongiorno,\n\ngrazie per la candidatura a Filo Corto: l'abbiamo ricevuta.\n\nIl prossimo passo è la scheda di adesione. Servono circa dieci minuti: ci dici quali prodotti proponi, a che prezzo, in quali giorni puoi consegnare e quanta merce puoi garantire ogni settimana.\n\nLa trovi qui: https://ilfilocorto.it/scheda.html\n\nTi ricordiamo i patti chiari della rete: aderire è gratuito, non ti impegna e non promette vendite. Fatturi tu, direttamente alla cucina, e il margine di Filo Corto ti viene comunicato per iscritto prima di qualsiasi ordine.\n\nDopo la scheda ti chiederemo un campione dei tuoi prodotti: lo assaggiamo e decidiamo se inserirli nella rete. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico. Poi, se si va avanti, il check-up in azienda.\n\nSe intanto vuoi capire a che punto sei, c'è una prova di dieci domande: https://ilfilocorto.it/prova.html";
+        $conferma = "Buongiorno,\n\ngrazie per la candidatura a Filo Corto: l'abbiamo ricevuta.\n\nIl prossimo passo è la scheda di adesione. Servono circa dieci minuti: ci dici quali prodotti proponi, a che prezzo, con quali allergeni e come si conservano, in quali giorni puoi consegnare e quanta merce puoi garantire ogni settimana.\n\nLa trovi qui: https://ilfilocorto.it/scheda.html\n\nTi ricordiamo i patti chiari della rete: aderire è gratuito, non ti impegna e non promette vendite. Fatturi tu, direttamente alla cucina, e il margine di Filo Corto ti viene comunicato per iscritto prima di qualsiasi ordine.\n\nDopo la scheda ti chiederemo un campione dei tuoi prodotti: lo assaggiamo e, se ci convince, entri in vetrina con la tua pagina. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico. La visita in azienda (il check-up) viene dopo e serve per il filo d'oro.\n\nSe intanto vuoi capire a che punto sei, c'è una prova di dieci domande: https://ilfilocorto.it/prova.html";
         $oggettoConferma = 'Filo Corto – candidatura ricevuta: il prossimo passo';
     } elseif ($tipo === 'scheda') {
-        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua scheda di adesione a Filo Corto.\n\nIl prossimo passo è il campione: ti scriviamo noi per dirti dove mandarlo (la spedizione è a tuo carico). Lo assaggiamo e decidiamo se inserire i tuoi prodotti nella rete; se si va avanti, fissiamo il check-up in azienda.\n\nSe nel frattempo cambiano prodotti, prezzi o giorni di consegna, basta rispondere a questa email.";
+        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua scheda di adesione a Filo Corto.\n\nIl prossimo passo è il campione: ti scriviamo noi per dirti dove mandarlo (la spedizione è a tuo carico). Lo assaggiamo: se ci convince, entri in vetrina con la tua pagina. La visita in azienda (il check-up) viene dopo e serve per il filo d'oro.\n\nSe nel frattempo cambiano prodotti, prezzi, scheda tecnica o giorni di consegna, basta rispondere a questa email.";
         if (campo('pubblicazione', 5) === 'si') {
-            $conferma .= "\n\nHai chiesto anche la tua pagina sul sito: rispondendo a questa email puoi mandarci 2 o 3 foto della tua azienda e dei tuoi prodotti (solo foto tue, o che hai il permesso di usare). La pagina la scriviamo insieme dopo il check-up: prima che esca ti mandiamo il testo da approvare.";
+            $conferma .= "\n\nHai chiesto anche la tua pagina sul sito: rispondendo a questa email puoi mandarci 2 o 3 foto della tua azienda e dei tuoi prodotti (solo foto tue, o che hai il permesso di usare). La pagina la scriviamo insieme dopo l'assaggio: prima che esca ti mandiamo il testo da approvare.";
         }
         $oggettoConferma = 'Filo Corto – scheda di adesione ricevuta';
     } else {
-        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua richiesta.\n\nFilo Corto è una rete in costruzione: oggi raccogliamo le adesioni dei produttori del Lazio e le richieste delle cucine. Nessun prodotto è ancora in vendita. Ti scriviamo appena ci sono produttori pronti per i prodotti e per la zona che ci hai indicato.\n\nIntanto, se vuoi scrivere il nome dei tuoi fornitori nel menu, c'è uno strumento gratuito: https://ilfilocorto.it/riga-menu.html";
+        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua richiesta.\n\nTi rispondiamo con i produttori della rete che hanno quello che cerchi: il campione è gratis, e poi ordini direttamente a loro. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.\n\nIntanto, se vuoi scrivere il nome dei tuoi fornitori nel menu, c'è uno strumento gratuito: https://ilfilocorto.it/riga-menu.html";
         $oggettoConferma = 'Filo Corto – richiesta ricevuta';
     }
     spedisci($email, $oggettoConferma, $conferma . $firma, DESTINATARIO);

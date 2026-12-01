@@ -16,19 +16,25 @@ noindex: si
 <label class="full">Prodotti, formati e prezzi senza IVA<textarea name="prodotti" rows="6" required maxlength="3000" placeholder="Un prodotto per riga. Es. Pecorino stagionato 6 mesi, forma da 2 kg, 00,00 € al kg"></textarea></label>
 <label>Ordine minimo<input type="text" name="ordine_minimo" maxlength="120" placeholder="Es. 1 forma, 1 cartone"></label>
 <label>Fino a quando valgono i prezzi<input type="text" name="validita" maxlength="120" placeholder="Es. fino a giugno"></label>
-<h3 class="full">3. Consegna e disponibilità</h3>
+<h3 class="full">3. Scheda tecnica</h3>
+<p class="full piccolo" style="margin:0">Quello che una cucina deve sapere per il suo piano HACCP. I dati li dichiari tu: noi li controlliamo sul campione e sull'etichetta.</p>
+<label class="full">Allergeni presenti, prodotto per prodotto<textarea name="allergeni" rows="3" required maxlength="1500" placeholder="Dei 14 allergeni di legge. Es. Pecorino: latte. Taralli: glutine. Se non ce ne sono, scrivi «nessuno»"></textarea></label>
+<label>Come si conserva<input type="text" name="conservazione" required maxlength="200" placeholder="Es. in frigo 0/+4 °C; a temperatura ambiente, lontano dalla luce"></label>
+<label>Durata (scadenza o TMC)<input type="text" name="durata" required maxlength="200" placeholder="Es. 18 mesi dalla produzione; 7 giorni dopo l'apertura"></label>
+<label class="full">Temperatura durante il trasporto<input type="text" name="trasporto" maxlength="160" placeholder="Es. ambiente; refrigerato 0/+4 °C"></label>
+<h3 class="full">4. Consegna e disponibilità</h3>
 <label>Giorni in cui puoi consegnare<input type="text" name="giorni" required maxlength="160" placeholder="Es. martedì e venerdì mattina"></label>
 <label>Tempo tra ordine e consegna<input type="text" name="tempi" maxlength="120" placeholder="Es. ordine entro le 12, consegna il giorno dopo"></label>
 <label class="full">Come consegni oggi<select name="consegna"><option>Consegno io, con mezzo mio</option><option>Uso un corriere</option><option>Vendo solo in azienda o al mercato</option></select></label>
 <label>Quantità che garantisci ogni settimana<input type="text" name="quantita" required maxlength="200" placeholder="Es. 10 forme, 20 latte"></label>
 <label>Mesi in cui il prodotto c'è<input type="text" name="mesi" maxlength="160" placeholder="Es. tutto l'anno, oppure da ottobre a maggio"></label>
 <label class="full">Altro che vuoi dirci<textarea name="note" rows="3" maxlength="1500"></textarea></label>
-<h3 class="full">4. La tua pagina sul sito (facoltativa)</h3>
+<h3 class="full">5. La tua pagina sul sito (facoltativa)</h3>
 <p class="full piccolo" style="margin:0">Chi entra nella rete, dopo l'assaggio del campione, può avere una pagina tutta sua su ilfilocorto.it: chi sei, cosa produci, dove sei. La scriviamo insieme e la vedi prima che esca. Se non ti interessa, lascia vuoto.</p>
 <label class="full">Raccontaci la tua azienda<textarea name="storia" rows="5" maxlength="2500" placeholder="Da quando producete, dove, come lavorate, cosa vi distingue."></textarea></label>
 <label class="full">Certificazioni (solo se hai il certificato)<input type="text" name="certificazioni" maxlength="200" placeholder="Es. biologico, con l'ente che lo certifica; DOP; IGP"></label>
 <label class="full check"><input type="checkbox" name="pubblicazione" value="si"><span>Vorrei la pagina sul sito. Le foto (2 o 3, che posso dare il permesso di usare) le mando rispondendo all'email di conferma. So che la pagina esce solo dopo l'assaggio del campione e dopo che avrò approvato il testo, e che posso chiedere di toglierla in qualsiasi momento.</span></label>
-<h3 class="full">5. Patti chiari</h3>
+<h3 class="full">6. Patti chiari</h3>
 <label class="full check"><input type="checkbox" name="patti" value="si" required><span>Ho capito che aderire è gratuito, non mi impegna e non promette vendite; che il produttore fattura direttamente alla cucina; che il margine di Filo Corto mi sarà comunicato per iscritto prima di qualsiasi ordine; che nella rete entrano solo prodotti fatti con materie prime italiane; e che la visita in azienda (il check-up) non serve per la pagina, ma per il filo d'oro.</span></label>
 <label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
 <div class="full"><button type="submit" class="btn verde">Invia la scheda →</button></div>
