@@ -211,7 +211,7 @@ scrivi('index', 'Filo Corto | Produttori italiani scelti da esperti del gusto',
        extra='schema: ' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Filo Corto', 'url': SITO, 'inLanguage': 'it'}, ensure_ascii=False) + '\n')
 
 # ---------------- PRODUTTORI ----------------
-prod = (capo('Produttori', 'Fai un prodotto vero? <em>Fatti trovare.</em>',
+prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
              'C\'è chi ti cerca da una vita: chef, ristoratori, hotel, appassionati. Ti diamo una vetrina dove trovarti. Gratis.',
              '<div class="btns" style="margin-top:8px">' + btn('#candidati', 'Candidati') + btn('prova.html', 'Sei pronto? Fai la prova', '') + '</div>')
  + fascia_foto('olive', 'Olive verdi sul ramo')
@@ -496,7 +496,7 @@ filo = (capo('Il filo d\'oro', 'Il filo <em>d\'oro.</em>',
                ('La parola data', 'Consegne puntuali, quantità garantite.', True))
        + gettoni('Uguali per tutti', 'Chi non entra non compare', 'Si rivede ogni anno', 'Non è una certificazione'),
        occhiello='Cosa valutiamo', h2='Quattro cose, per tutti uguali')
- + '<section class="sez verde-b"><div class="wrap fascia"><h2>Fai un prodotto vero? Mandaci il campione.</h2>' + btn('produttori.html#candidati', 'Candidati', 'miele') + '</div></section>')
+ + '<section class="sez verde-b"><div class="wrap fascia"><h2>Produci un prodotto vero? Mandaci il campione.</h2>' + btn('produttori.html#candidati', 'Candidati', 'miele') + '</div></section>')
 scrivi('filo-doro', 'Il filo d\'oro: la guida dei piccoli produttori | Filo Corto',
        'Il filo d\'oro è la guida di Filo Corto ai piccoli produttori italiani: assaggio, visita in azienda, uno o due fili d\'oro.', filo, menu='filo-doro.html')
 
