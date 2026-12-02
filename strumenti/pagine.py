@@ -127,7 +127,7 @@ def gettoni(*voci):
     return '<ul class="gettoni">' + ''.join(f'<li>{v}</li>' for v in voci) + '</ul>'
 
 
-PATTI = gettoni('Adesione gratuita', 'Fatturi tu', 'Margine dichiarato', 'Nessuna vendita promessa', 'Solo materie prime italiane')
+PATTI = gettoni('Adesione gratuita', 'Fatturi tu, incassi tu', 'Margine dichiarato', 'Nessuna vendita promessa', 'Solo materie prime italiane')
 
 CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Inizia da qui.</h2>'
        '<div class="btns">' + btn('produttori.html#candidati', 'Candidati', 'miele') + btn('cucine.html#richiesta', 'Cerca produttori', '') + '</div></div></section>')
@@ -191,14 +191,14 @@ def fili_oro(n, grande=False):
 home = (
  '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
  '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
- '<p class="grande">Li assaggiamo e li presentiamo a ristoranti, hotel e aziende del food. Si ordina direttamente al produttore.</p>'
+ '<p class="grande">Li assaggiamo uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
  '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
  '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
  + foto('chef', 'Uno chef che impiatta', 'largo', '', 'alla cucina') + '</div></div>'
  + '<!--RETE-->'
  + sez('<div class="manifesto"><p>Migliaia di piccoli produttori fanno cose straordinarie. <em>E chi compra non li trova.</em></p>'
-       '<p>Filo Corto li rende visibili e pronti per la ristorazione. Solo materie prime italiane.</p>'
+       '<p>Filo Corto li fa trovare a chi cucina.</p>'
        '<p style="margin-top:22px"><a href="come-funziona.html">Come funziona →</a></p></div>', cls='bianca')
  + '<section class="sez scura"><div class="wrap"><div class="oro">' + fili_oro(2, True)
  + '<div><p class="occhiello">La nostra guida</p><h2>Il filo d\'oro.</h2>'
@@ -212,10 +212,10 @@ scrivi('index', 'Filo Corto | Produttori italiani scelti da esperti del gusto',
 
 # ---------------- PRODUTTORI ----------------
 prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
-             'C\'è chi ti cerca da una vita: chef, ristoratori, hotel, appassionati. Ti diamo una vetrina per farti trovare. Gratis.',
+             'Chef, ristoratori e hotel cercano prodotti come il tuo. Noi li assaggiamo e li mettiamo in vetrina. Gratis.',
              '<div class="btns" style="margin-top:8px">' + btn('#candidati', 'Candidati') + btn('prova.html', 'Sei pronto? Fai la prova', '') + '</div>')
  + fascia_foto('olive', 'Olive verdi sul ramo')
- + sez('<div class="due"><div class="riquadro"><h3>Ti diamo</h3>' + punti('Una pagina tutta tua, visibile a tutti', 'Il listino davanti alle cucine', 'Il check-up gratis (per i primi)', 'Un solo interlocutore') +
+ + sez('<div class="due"><div class="riquadro"><h3>Ti diamo</h3>' + punti('Una pagina tutta tua, visibile a tutti', 'Il tuo listino davanti a chi compra', 'Il check-up gratis (per i primi)', 'Una persona di riferimento') +
        '</div><div class="riquadro m"><h3>Ti chiediamo</h3>' + punti('Materie prime italiane', 'Giorni di consegna fissi', 'Prezzi e quantità per iscritto', 'Documenti e lotti in ordine') + '</div></div>' + PATTI, cls='bianca')
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">La tua vetrina</p><h2>Una pagina tua. Un QR tuo.</h2>'
        '<p class="grande">Chi sei, cosa fai, dove sei. E un QR da mettere su etichette, cassette e menu.</p>'
@@ -231,7 +231,7 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
    '<label class="full">Come consegni oggi<select name="consegna"><option>Consegno io, con mezzo mio</option><option>Uso un corriere</option><option>Vendo solo in azienda o al mercato</option></select></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Aderire è gratuito, non mi impegna e non promette vendite. Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
    '<button class="btn verde full" type="submit">Invia la candidatura →</button></form></div></div>', cls='verde-b', occhiello='Candidatura', h2='Candidati alla rete', ident='candidati')
- + sez(faq(('Quanto costa?', 'Niente. Esci quando vuoi.'),
+ + sez(faq(('Quanto costa?', 'Niente. E puoi uscire quando vuoi.'),
            ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
            ('Come guadagnate?', 'Con un margine sulle vendite, scritto prima di ogni ordine.'),
            ('Il check-up è una certificazione?', 'No. È una valutazione per la rete. Non sostituisce i controlli ufficiali.')) +
@@ -240,14 +240,14 @@ scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Fi
        'Sei un piccolo produttore? Con Filo Corto ti fai trovare da ristoranti, bar e hotel: una pagina tua con il tuo QR, check-up gratuito per i primi.', prod, menu='produttori.html')
 
 # ---------------- CUCINE ----------------
-cuc = (capo('Per chi compra', 'Prodotti veri, <em>per chi compra.</em>',
+cuc = (capo('Per chi compra', 'Prodotti veri, <em>assaggiati prima di te.</em>',
             'Per chef, F&amp;B manager, direttori e buyer di ristoranti, hotel, catering e aziende del food. Piccoli produttori, materie prime italiane, regole chiare.'
             '<br><br>Soprattutto prodotti di dispensa: olio, riso, pasta, conserve, legumi. Si ordinano una volta e durano. Il fresco di ogni mattina resta al tuo fornitore.',
             '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Chiedi un campione') + '</div>')
  + fascia_foto('chef', 'Uno chef che impiatta')
- + sez(tessere(('Quando arriva?', 'Giorni e orari d\'ordine scritti.', False),
+ + sez(tessere(('Quando arriva?', 'Giorni di consegna e orari d\'ordine, per iscritto.', False),
                ('Quanto costa?', 'Listino unico, al kg o al pezzo.', True),
-               ('Ci sarà sempre?', 'Quantità settimanale scritta.', False), cls='tre')
+               ('Ci sarà sempre?', 'Quantità garantita ogni settimana, per iscritto.', False), cls='tre')
        + gettoni('Solo materie prime italiane', 'Campione gratis', 'Fattura diretta del produttore', 'Accanto al tuo distributore'),
        cls='bianca', occhiello='Le tue tre domande', h2='Tre risposte scritte')
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">Sul menu</p><h2>Racconta chi c\'è dietro il piatto.</h2>'
@@ -292,7 +292,7 @@ scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hot
        'Visita in azienda, lista uguale per tutti, rapporto scritto: documenti, origine, lotti, etichette, consegne. Gratis per i primi produttori.', chk, menu='check-up.html')
 
 # ---------------- COME FUNZIONA ----------------
-cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Niente in mezzo.</em>',
+cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
            'Niente magazzino, niente rivendita. Mettiamo in contatto chi produce e chi compra per mestiere, con le stesse regole per tutti.')
  + fascia_foto('mercato', 'Il banco di un mercato rionale a Roma')
  + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi un campione', 'Lo assaggiamo noi: se ci convince, entri.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR.')) +
@@ -339,7 +339,7 @@ scrivi('enti', 'Per consorzi, GAL e territori | Filo Corto',
 
 # ---------------- DOMANDE ----------------
 FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
-      ('Mi garantite vendite?', 'No. Scelgono le cucine.'),
+      ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
       ('Quanto guadagna Filo Corto?', 'Un margine sulle vendite, scritto nella scheda prima di ogni ordine e dichiarato anche alle cucine.'),
       ('Chi fattura?', 'Tu, il produttore. La cucina paga te.'),
       ('Devo consegnare io?', 'Lo decidiamo con i primi produttori. L\'obiettivo è una consegna unica.'),
@@ -481,7 +481,7 @@ scrivi('crediti', 'Crediti delle immagini | Filo Corto', 'Gli autori delle immag
 filo = (capo('Il filo d\'oro', 'Il filo <em>d\'oro.</em>',
              'La nostra guida dei piccoli produttori. Riservata a chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.')
  + sez('<div class="due"><div class="riquadro">' + fili_oro(1, True) + '<h3>Un filo d\'oro</h3><p>Selezionato. Un prodotto vero, fatto bene, pronto per la ristorazione. Lo raccomandiamo.</p></div>'
-       '<div class="riquadro m">' + fili_oro(2, True) + '<h3>Due fili d\'oro</h3><p>Eccellenza. Il meglio della rete: un prodotto che vale il viaggio, e un produttore su cui una cucina può contare.</p></div></div>',
+       '<div class="riquadro m">' + fili_oro(2, True) + '<h3>Due fili d\'oro</h3><p>Eccellenza. Il meglio della rete: un prodotto da mettere in carta con il suo nome, e un produttore su cui una cucina può contare.</p></div></div>',
        cls='bianca', occhiello='Due livelli', h2='Uno o due fili')
  + sez(passi(('Il campione', 'Il produttore ce lo manda: lo assaggiamo e guardiamo etichetta e lotto.'),
              ('La visita', 'Il check-up in azienda, con la stessa lista per tutti.'),

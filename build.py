@@ -361,7 +361,7 @@ def costruisci():
               + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
     in_rete = ''
     if rete:
-        in_rete = ('<section class="sez"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I produttori che puoi già conoscere</h2></div>'
+        in_rete = ('<section class="sez"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I primi produttori della rete</h2></div>'
                    f'<div class="carte-p n{min(len(rete), 3)}">' + ''.join(carta_p(d, 'produttori/') for d in rete[:6])
                    + '</div><p style="margin-top:26px"><a href="produttori/">Tutti i produttori della rete →</a></p></div></section>')
     for p in (RADICE / 'src/pagine').glob('*.html'):
