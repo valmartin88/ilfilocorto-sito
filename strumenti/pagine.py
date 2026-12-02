@@ -202,7 +202,7 @@ home = (
        '<p style="margin-top:22px"><a href="come-funziona.html">Come funziona →</a></p></div>', cls='bianca')
  + '<section class="sez scura"><div class="wrap"><div class="oro">' + fili_oro(2, True)
  + '<div><p class="occhiello">La nostra guida</p><h2>Il filo d\'oro.</h2>'
-   '<p class="grande">Entra solo chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.</p>'
+   '<p class="grande">La nostra guida, riservata a chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.</p>'
    '<p><a href="filo-doro.html">Come si entra →</a></p></div></div></div></section>'
  + sez('<div class="elenco-guide"><!--ULTIME--></div>', cls='bianca', occhiello='Gratis', h2='Da leggere')
  + CTA)
@@ -481,7 +481,7 @@ scrivi('crediti', 'Crediti delle immagini | Filo Corto', 'Gli autori delle immag
 
 # ---------------- IL FILO D'ORO ----------------
 filo = (capo('Il filo d\'oro', 'Il filo <em>d\'oro.</em>',
-             'La nostra guida dei piccoli produttori. Entra solo chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.')
+             'La nostra guida dei piccoli produttori. Riservata a chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.')
  + sez('<div class="due"><div class="riquadro">' + fili_oro(1, True) + '<h3>Un filo d\'oro</h3><p>Selezionato. Un prodotto vero, fatto bene, pronto per la ristorazione. Lo raccomandiamo.</p></div>'
        '<div class="riquadro m">' + fili_oro(2, True) + '<h3>Due fili d\'oro</h3><p>Eccellenza. Il meglio della rete: un prodotto che vale il viaggio, e un produttore su cui una cucina può contare.</p></div></div>',
        cls='bianca', occhiello='Due livelli', h2='Uno o due fili')
