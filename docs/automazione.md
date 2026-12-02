@@ -98,3 +98,13 @@ annota nel foglio dei contatti (colonna Note: «segnalato da …»); l'invito al
 Nella stessa mail, prima della richiesta di segnalazione (deciso da Val il 01/12/2026): «Se volete, mettete sul vostro sito
 un collegamento alla vostra pagina su Filo Corto: chi vi trova lì può vedere come vi presentiamo.» con l'indirizzo della pagina.
 Serve anche a Google: un link da un'azienda vera pesa più di un articolo in più. Nessun obbligo e nessun sollecito.
+
+
+## Inviti ai produttori: frase di chiusura e auguri di Natale (decisi da Val il 02/12/2026)
+
+- Dagli inviti del 02/12/2026 in poi la chiusura è: «Se la proposta non vi interessa, basta rispondere «no»: non vi scriveremo più.»
+- I 47 contattati fino al 01/12 hanno ricevuto «non serve rispondere: non vi scriveremo più»: a loro NON si scrive più, nemmeno per gli auguri.
+- Auguri di Natale: una sola mail, tra il 15 e il 18 dicembre, solo a chi è stato invitato dal 02/12 in poi e non ha risposto.
+  Contenuto: auguri + un consiglio pratico vero (es. le 3 cose che uno chef guarda in un campione o in un'etichetta) con link a una guida;
+  l'invito resta in una riga in fondo. Testo da far approvare a Val prima dell'invio. Chi non risponde nemmeno a quella non si ricontatta mai più.
+- Chi non risponde a un invito per due settimane: nel foglio contatti stato «Nessuna risposta» (nota con la data).
