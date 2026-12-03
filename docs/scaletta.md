@@ -52,7 +52,7 @@ I titoli sono di lavoro. Denominazioni, norme e numeri si scrivono solo dopo ave
 
 - guide: vendere-ai-ristoranti, documenti-per-vendere-ai-ristoranti, cosa-chiede-uno-chef, listino-per-ristoranti, filiera-corta-km-0 (25/11/2026); vendere-olio-ai-ristoranti, vendere-miele-a-ristoranti-e-hotel, haccp-piccoli-produttori (26/11/2026);
 - territori: produttori-tuscia (27/11/2026);
-- cucine: olio-extravergine-del-lazio (28/11/2026).
+- cucine: olio-extravergine-del-lazio (28/11/2026); come-trovare-piccoli-produttori, formaggi-dop-nel-menu, pomodoro-per-ristoranti-e-pizzerie, pasta-di-grano-duro-per-ristoranti (03/12/2026, fuori scaletta, ok di Val).
 
 ## Come scegliere le nuove
 

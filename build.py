@@ -6,7 +6,7 @@ Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi co
 - src/pagine/<nome>.html      -> site/<nome>.html
 - src/guide/<slug>.html       -> site/guide/<slug>.html          guide per i produttori
 - src/territori/<slug>.html   -> site/territori/<slug>.html      le zone del Lazio
-- src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti del Lazio, per chi cucina
+- src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti italiani, per chi cucina
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
   Si pubblica un produttore SOLO dopo l'assaggio del campione e il consenso scritto (vedi README). La visita in azienda serve per il filo d'oro.
 Ogni file in src/ comincia con righe "chiave: valore", poi una riga "---", poi il corpo HTML.
@@ -249,10 +249,10 @@ def per_le_cucine(elenco):
         vicini = ''.join(voce(t['slug'] + '.html', t['h1'], t['breve']) for t in elenco if t['slug'] != d['slug'])
         articolo(d, 'Per le cucine', 'per-le-cucine/', 'DOP, IGP e biologico si scrivono nel menu solo per il prodotto certificato. Le informazioni di questa pagina sono generali: per ogni prodotto fanno fede il disciplinare e l\'etichetta.',
                  altre('Sul menu', 'Racconta chi c\'è dietro il piatto', voce('../riga-menu.html', 'La riga per il menu', 'Nome e luogo del produttore, pronti da copiare.'))
-                 + altre('Altri prodotti', 'Dal Lazio alla cucina', vicini) + cta_cucine('../'), menu='cucine.html')
-    indice('per-le-cucine/', 'Per le cucine', 'Prodotti del Lazio per ristoranti: cosa c\'è e cosa chiedere | Filo Corto',
-           'I prodotti del Lazio visti da chi cucina: denominazioni, stagioni, formati, cosa chiedere a chi li vende. Per ristoranti, bar e hotel.',
-           'Il Lazio, <em>prodotto per prodotto.</em>', 'Cosa c\'è, quando c\'è, come riconoscerlo e cosa chiedere a chi lo vende. Scritto per chi cucina.',
+                 + altre('Altri prodotti', 'Per la tua cucina', vicini) + cta_cucine('../'), menu='cucine.html')
+    indice('per-le-cucine/', 'Per le cucine', 'Prodotti italiani per ristoranti: cosa c\'è e cosa chiedere | Filo Corto',
+           'I prodotti italiani visti da chi cucina: denominazioni, stagioni, formati, cosa chiedere a chi li vende. Per ristoranti, bar e hotel.',
+           'L\'Italia, <em>prodotto per prodotto.</em>', 'Cosa c\'è, quando c\'è, come riconoscerlo e cosa chiedere a chi lo vende. Scritto per chi cucina.',
            ''.join(voce(d['slug'] + '.html', d['h1'], d['breve']) for d in elenco), cta_cucine('../'), menu='cucine.html')
 
 
@@ -367,7 +367,7 @@ def costruisci():
     for p in (RADICE / 'src/pagine').glob('*.html'):
         d = leggi(p)
         schemi = [json.loads(d['schema'])] if d.get('schema') else []
-        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--CUCINE-->', '<a href="per-le-cucine/">Il Lazio, prodotto per prodotto →</a>' if piatti else '')
+        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
         (RADICE / 'site' / (d['slug'] + '.html')).write_text(pagina(d['slug'] + '.html', d['titolo'], d['desc'], corpo, r=d.get('radice', ''), menu=d.get('menu') or None, noindex=d.get('noindex') == 'si', schemi=schemi), encoding='utf-8')
 
     righe = [f'<url><loc>{URL}{u}</loc></url>' for u in PAGINE_FISSE] + [f'<url><loc>{URL}guide/{s}.html</loc></url>' for s, _, _ in STORICHE] + [f'<url><loc>{URL}guide/{g["slug"]}.html</loc><lastmod>{g["data"]}</lastmod></url>' for g in nuove]
