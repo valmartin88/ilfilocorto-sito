@@ -294,7 +294,7 @@ scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hot
 # ---------------- COME FUNZIONA ----------------
 cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
            'Niente magazzino, niente rivendita. Mettiamo in contatto chi produce e chi compra per mestiere, con le stesse regole per tutti.')
- + fascia_foto('mercato', 'Il banco di un mercato rionale a Roma')
+ + fascia_foto('mercato', 'Il banco di un mercato rionale')
  + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi un campione', 'Lo assaggiamo noi: se ci convince, entri.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR.')) +
        '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Dal listino.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le definiamo con i primi produttori, l\'obiettivo è una consegna unica in giorni fissi. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
@@ -460,7 +460,7 @@ scrivi('404', 'Pagina non trovata | Filo Corto', 'Questa pagina non c\'è.',
 FOTO_CREDITI = [('ulivo', 'Olive sul ramo dopo la pioggia', 'The Now Time', 'hnkdeJJoY-A'), ('olive', 'Olive verdi sul ramo', 'Janine Joles', '-8nbY8W2YEE'),
                 ('mani', 'Mani con patate appena raccolte', 'JESHOOTS.COM', 'fp1x-X7DwDs'), ('chef', 'Chef che impiatta', 'Urban Gyllström', 'MaWMfm-HCqQ'),
                 ('barattoli', 'Barattoli su uno scaffale', 'Artem Kostelnyuk', 'NrqKwJ1KPo8'), ('cassette', 'Verdure in cassette di legno', 'Noah Buisson', 'XPltBlxfChk'),
-                ('mercato', 'Banco di un mercato rionale a Roma', 'Ágatha Depiné', 'sgQTbIU43Mg'), ('civita', 'Civita di Bagnoregio', 'Pablo Allendes', 'aVWzRGYLjZI'),
+                ('mercato', 'Banco di un mercato rionale', 'Ágatha Depiné', 'sgQTbIU43Mg'), ('civita', 'Civita di Bagnoregio', 'Pablo Allendes', 'aVWzRGYLjZI'),
                 ('legumi', 'Legumi secchi al mercato', 'Shelley Pauls', 't4X660oKiYs')]
 presenti = [c for c in FOTO_CREDITI if any(n.split('-')[0] == c[0] for n in FOTO_PRESENTI)]
 if presenti:

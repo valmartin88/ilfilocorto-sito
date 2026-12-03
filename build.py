@@ -158,11 +158,11 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
     for href, nome in voci:
         h.append(f'<a href="{r}{href}"' + (' aria-current="page"' if menu == href else '') + f'>{nome}</a>')
     rete = f'<a href="{r}produttori/">I produttori della rete</a>' if STATO['rete'] else ''
-    cucine = f'<a href="{r}per-le-cucine/">Prodotti del Lazio per le cucine</a>' if STATO['cucine'] else ''
+    cucine = f'<a href="{r}per-le-cucine/">Per le cucine</a>' if STATO['cucine'] else ''
     h += [f'<a class="btn verde" href="{r}produttori.html#candidati">Candidati</a>', '</nav>', '</div></header>', '<main id="contenuto">', corpo, '</main>',
           '<footer class="piede"><div class="wrap">', '<div class="col">',
           '<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.</p></div>',
-          f'<div><h3>Produttori</h3><a href="{r}produttori.html">Entra nella rete</a>{rete}<a href="{r}check-up.html">Il check-up</a><a href="{r}filo-doro.html">Il filo d’oro</a><a href="{r}prova.html">Sei pronto? Fai la prova</a><a href="{r}guide/">Guide per vendere ai ristoranti</a><a href="{r}territori/">I territori del Lazio</a></div>',
+          f'<div><h3>Produttori</h3><a href="{r}produttori.html">Entra nella rete</a>{rete}<a href="{r}check-up.html">Il check-up</a><a href="{r}filo-doro.html">Il filo d’oro</a><a href="{r}prova.html">Sei pronto? Fai la prova</a><a href="{r}guide/">Guide per vendere ai ristoranti</a><a href="{r}territori/">Territori</a></div>',
           f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
           f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
           '<div class="fine"><span>Un progetto <a href="https://sicurofood.com" rel="noopener">SicuroFood</a></span><span>© 2026 Filo Corto</span></div>',
@@ -211,7 +211,7 @@ def guide(nuove):
         vicine = ''.join(voce(s + '.html', t, b) for s, t, b in [t for t in tutte if t[0] != g['slug']][:3])
         articolo(g, 'Guide', 'guide/', 'Questa guida è informativa e riassume le regole generali. Per i casi particolari fa fede la norma, e l\'ufficio a cui chiedere è la ASL del tuo territorio.',
                  altre('Continua a leggere', 'Altre guide', vicine) + cta('../'), menu='guide/')
-    dopo = '<div class="etichette"><a href="../territori/">I territori del Lazio →</a><a href="../prova.html">Sei pronto? Fai la prova →</a>' + ('<a href="../per-le-cucine/">Per chi cucina →</a>' if STATO['cucine'] else '') + '</div>'
+    dopo = '<div class="etichette"><a href="../territori/">Territori →</a><a href="../prova.html">Sei pronto? Fai la prova →</a>' + ('<a href="../per-le-cucine/">Per chi cucina →</a>' if STATO['cucine'] else '') + '</div>'
     indice('guide/', 'Guide', 'Guide per produttori: vendere a ristoranti e hotel | Filo Corto',
            'Guide pratiche per piccoli produttori che vogliono vendere alla ristorazione: come proporsi, documenti e requisiti, listino, cosa chiede uno chef, prodotto per prodotto.',
            'Vendere alla ristorazione, <em>senza giri di parole.</em>', 'Guide gratuite per i piccoli produttori, scritte da chi sta in cucina. Cosa serve, in che ordine.',
