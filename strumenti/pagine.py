@@ -140,8 +140,8 @@ FILI = ('<div class="fili"><div class="lungo"><h3>Filo lungo</h3><ol class="cate
         '<div class="corto"><h3>Filo corto</h3><ol class="catena"><li><span>Produttore</span></li><li><span>Cucina</span></li></ol></div></div>')
 
 # La pagina del produttore con il suo QR: qui un esempio dichiarato (il QR porta alla pagina «Produttori»).
-PASSAPORTO = ('<div class="passaporto"><span class="es">Esempio</span><div class="sx"><p class="occhiello">Olio extravergine · Sabina</p><b>Azienda agricola Esempio</b>'
-              '<dl><dt>Dove</dt><dd>Un paese della Sabina (RI)</dd><dt>Cosa</dt><dd>Olio extravergine, in latta e in bottiglia</dd>'
+PASSAPORTO = ('<div class="passaporto"><span class="es">Esempio</span><div class="sx"><p class="occhiello">Olio extravergine · Umbria</p><b>Azienda agricola Esempio</b>'
+              '<dl><dt>Dove</dt><dd>Un paese dell’Umbria (PG)</dd><dt>Cosa</dt><dd>Olio extravergine, in latta e in bottiglia</dd>'
               '<dt>Quando</dt><dd>Olio nuovo da novembre</dd><dt>Consegne</dt><dd>Martedì e venerdì</dd></dl></div>'
               '<div class="dx">' + qr.svg(SITO + 'produttori.html') + '<span>Inquadra: ecco chi lo fa</span></div></div>')
 
@@ -254,7 +254,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>assaggiati prima di te.</em>',
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">Sul menu</p><h2>Racconta chi c\'è dietro il piatto.</h2>'
        '<p class="grande">Una riga con nome e luogo del produttore. Per i produttori della rete, anche il QR della loro pagina.</p>'
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
-       '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Sabina (RI)</small></div></div>')
+       '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Pienza (SI)</small></div></div>')
  + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
    '<div class="modulo"><form class="form" action="invia.php" method="post">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
@@ -412,7 +412,7 @@ scrivi('prova', 'Sei pronto per vendere ai ristoranti? La prova in 10 domande | 
        'Dieci domande per i piccoli produttori: documenti, lotti, etichette, listino, consegne. In due minuti sai cosa ti manca per vendere a ristoranti e hotel.', prova, menu='produttori.html')
 
 # ---------------- LA RIGA PER IL MENU ----------------
-riga_js = ('<script>(function(){var el=function(i){return document.getElementById(i)},c=["rp","rn","rl","rd"].map(el),es=["Pecorino stagionato","Azienda agricola Rossi","Amatrice (RI)",""];'
+riga_js = ('<script>(function(){var el=function(i){return document.getElementById(i)},c=["rp","rn","rl","rd"].map(el),es=["Pecorino stagionato","Azienda agricola Rossi","Pienza (SI)",""];'
  'function testo(){var v=c.map(function(x){return x.value.trim()}),vuoto=!(v[0]||v[1]||v[2]);if(vuoto)v=es.slice(0,3).concat(c[3].value.trim());'
  'var t=v[0]+(v[1]?(v[0]?" – ":"")+v[1]:"")+(v[2]?", "+v[2]:"");if(t)t+=".";return{riga:t,det:v[3],vuoto:vuoto}}'
  'function disegna(){var t=testo();el("riga").textContent=t.riga;el("riga").style.opacity=t.vuoto?".45":"1";el("det").textContent=t.det;el("copiato").textContent=""}'
@@ -428,9 +428,9 @@ riga = (capo('<a href="cucine.html">Per chi compra</a> / La riga per il menu', '
    '<div class="modulo"><div class="form">'
    '<label class="full">Prodotto<input id="rp" type="text" maxlength="80" placeholder="Es. Pecorino stagionato" autocomplete="off"></label>'
    '<label class="full">Produttore<input id="rn" type="text" maxlength="80" placeholder="Es. Azienda agricola Rossi" autocomplete="off"></label>'
-   '<label>Luogo<input id="rl" type="text" maxlength="60" placeholder="Es. Amatrice (RI)" autocomplete="off"></label>'
+   '<label>Luogo<input id="rl" type="text" maxlength="60" placeholder="Es. Pienza (SI)" autocomplete="off"></label>'
    '<label>Dettaglio (facoltativo)<input id="rd" type="text" maxlength="80" placeholder="Es. latte crudo, 12 mesi" autocomplete="off"></label></div></div>'
-   '<div><div class="carta-menu"><b>Sul menu</b><p id="riga">Pecorino stagionato – Azienda agricola Rossi, Amatrice (RI).</p><small id="det"></small></div>'
+   '<div><div class="carta-menu"><b>Sul menu</b><p id="riga">Pecorino stagionato – Azienda agricola Rossi, Pienza (SI).</p><small id="det"></small></div>'
    '<div class="btns" style="margin-top:24px"><button type="button" class="btn verde" id="copia">Copia la riga</button></div><p class="copiato" id="copiato" aria-live="polite"></p></div>'
    '</div></section>' + riga_js
  + sez(tessere(('Solo cose vere', 'Scrivi ciò che il produttore conferma.', False), ('DOP, IGP, bio', 'Solo per il prodotto certificato.', True), ('Tienila aggiornata', 'Cambi fornitore? Cambia la riga.', False), cls='tre'),

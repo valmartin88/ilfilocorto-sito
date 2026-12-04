@@ -233,7 +233,7 @@ def territori(elenco):
         articolo(d, 'Territori', 'territori/', 'DOP, IGP e DOC si possono scrivere su etichetta, listino e menu solo per il prodotto certificato secondo il disciplinare. In caso di dubbio fa fede il consorzio di tutela o l\'organismo di controllo.',
                  utili + altre('Altri territori', 'Il resto del Lazio', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
     indice('territori/', 'Territori', 'Produttori del Lazio per territorio: cosa cerca la ristorazione | Filo Corto',
-           'Tuscia, Sabina, Castelli Romani, Ciociaria, Agro Pontino: cosa si produce nelle zone del Lazio e come proporsi a ristoranti, bar e hotel.',
+           'Le zone d’Italia dei produttori della rete: cosa si produce in ogni territorio e come proporsi a ristoranti, bar e hotel.',
            'I territori <em>del Lazio.</em>', 'Cosa si produce zona per zona, e cosa cerca la ristorazione. Per i piccoli produttori che vogliono arrivare nelle cucine.',
            ''.join(voce(d['slug'] + '.html', d['h1'], d['breve']) for d in elenco), cta('../'), banda=foto_banda('../', 'civita', 'Civita di Bagnoregio, in provincia di Viterbo'))
 
