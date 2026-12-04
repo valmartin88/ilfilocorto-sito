@@ -192,7 +192,7 @@ home = (
  '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
  '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
  '<p class="grande">Li assaggiamo uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
- '<div class="btns">' + btn('produttori.html', 'Sono un produttore') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
+ '<div class="btns">' + btn('produttori.html#candidati', 'Candida il tuo prodotto') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
  '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
  + foto('chef', 'Uno chef che impiatta', 'largo', '', 'alla cucina') + '</div></div>'
