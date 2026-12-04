@@ -17,7 +17,7 @@ I titoli sono di lavoro. Denominazioni, norme e numeri si scrivono solo dopo ave
 | n | uscita prevista | tipo | slug | titolo di lavoro | chi la cerca | stato |
 |---|---|------|------|------------------|--------------|-------|
 | 1 | mar 01/12/2026 | guida | vendere-formaggi-ai-ristoranti | Vendere formaggi a ristoranti e hotel | caseifici e allevatori: «vendere formaggi ai ristoranti», «fornitore formaggi ristoranti» | fatta 2026-12-01 |
-| 2 | ven 04/12/2026 | cucine | riso-italiano-per-la-ristorazione | Riso italiano per la ristorazione: Carnaroli, Baldo e gli altri | chef e F&B: «riso per risotti ristorante», «Carnaroli o Arborio»; rimanda a «I produttori della rete» | da fare |
+| 2 | ven 04/12/2026 | cucine | riso-italiano-per-la-ristorazione | Riso italiano per la ristorazione: Carnaroli, Baldo e gli altri | chef e F&B: «riso per risotti ristorante», «Carnaroli o Arborio»; rimanda a «I produttori della rete» | fatta 2026-12-04 |
 | 3 | mar 08/12/2026 | guida | cerchiamo-produttori-di-formaggi-stagionati | Cerchiamo produttori di formaggi stagionati | caseifici e pastori: «vendere formaggio stagionato», «come farsi conoscere dai ristoranti»; pagina di richiamo, chiude con la candidatura | da fare |
 | 4 | ven 11/12/2026 | territorio | produttori-sabina | Produttori della Sabina (Rieti e Roma nord) | produttori della zona; chef che cercano «prodotti della Sabina» | da fare |
 | 5 | mar 15/12/2026 | guida | etichetta-prodotti-alimentari-piccoli-produttori | L'etichetta dei prodotti alimentari per i piccoli produttori | «etichetta prodotti alimentari cosa scrivere», «etichetta allergeni» | da fare |
