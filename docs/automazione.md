@@ -65,6 +65,9 @@ Prima parte, sempre (non serve nessun permesso, si fa sui file del repository):
 Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se non lo è, si salta senza segnalarlo):
 - La pagina uscita nel giro precedente è online? (indirizzo nel registro)
 - `https://ilfilocorto.it/` risponde e mostra le ultime uscite?
+- `https://ilfilocorto.it/versione.txt` dice la stessa ora di `site/versione.txt` nel repository (o una più recente)?
+  Se è più vecchia di due ore, la copia automatica non sta portando online le modifiche: è un'anomalia vera.
+  Attenzione: il lettore web può mostrare copie vecchie delle pagine già lette; versione.txt serve proprio a evitarlo.
 - `https://ilfilocorto.it/foto.php?stato=1` deve dire «ok» per le dieci foto elencate in `strumenti/foto-sul-server.txt`.
   Se una risulta «manca», il sito mostra un disegno al suo posto: annotarlo nel registro e dirlo a Val (va rimessa a mano).
 - Anomalie che durano due giri di fila: scriverle a Val in una riga.

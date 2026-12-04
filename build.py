@@ -379,6 +379,11 @@ def costruisci():
         righe += [f'<url><loc>{URL}produttori/</loc></url>'] + [f'<url><loc>{URL}produttori/{d["slug"]}.html</loc></url>' for d in rete]
     (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
 
+    # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt
+    # per sapere se la copia automatica (minuto :17) ha portato online l'ultima versione.
+    adesso = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    (RADICE / 'site/versione.txt').write_text(f'costruito {adesso}\n', encoding='utf-8')
+
     errori = controlla()
     print(f'Costruite {len(nuove)} guide nuove ({len(nuove) + len(STORICHE)} in indice), {len(zone)} territori, {len(piatti)} pagine per le cucine, {len(rete)} produttori ({datetime.date.today().isoformat()}).')
     if errori:

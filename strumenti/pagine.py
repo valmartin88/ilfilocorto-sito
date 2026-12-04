@@ -219,7 +219,8 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
        '</div><div class="riquadro m"><h3>Ti chiediamo</h3>' + punti('Materie prime italiane', 'Giorni di consegna fissi', 'Prezzi e quantità per iscritto', 'Documenti e lotti in ordine') + '</div></div>' + PATTI, cls='bianca')
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">La tua vetrina</p><h2>Una pagina tua. Un QR tuo.</h2>'
        '<p class="grande">Chi sei, cosa fai, dove sei. E un QR da mettere su etichette, cassette e menu.</p>'
-       + gettoni('La scriviamo insieme', 'Esce dopo l\'assaggio', 'Solo se la approvi', 'La togli quando vuoi') + '</div>' + PASSAPORTO + '</div>')
+       + gettoni('La scriviamo insieme', 'Esce dopo l\'assaggio', 'Solo se la approvi', 'La togli quando vuoi')
+       + '<p style="margin-top:28px"><a href="produttori/la-libellula.html">Guarda una vetrina vera: La Libellula – Chicche di riso →</a></p>' + '</div>' + PASSAPORTO + '</div>')
  + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Ci mandi un campione', 'Lo assaggiamo e guardiamo etichetta e lotto. Se ci convince, entri.'), ('Esce la tua pagina', 'La scriviamo insieme, con il tuo QR. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">La visita in azienda (il check-up) viene dopo: serve per <a href="filo-doro.html">il filo d\'oro</a>.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
    '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
