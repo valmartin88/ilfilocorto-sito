@@ -174,7 +174,7 @@ def articolo(d, nome_sezione, url_sezione, nota, coda, occhiello='', menu=None, 
     """Pagina di lettura (guida, territorio, prodotto per le cucine): stessa forma per tutte."""
     percorso = url_sezione + d['slug'] + '.html'
     url = URL + percorso
-    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': d['h1'], 'description': d['desc'], 'inLanguage': 'it', 'datePublished': d['data'], 'dateModified': d['data'],
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': d['h1'], 'description': d['desc'], 'inLanguage': 'it', 'datePublished': d['data'], 'dateModified': d.get('aggiornata') or d['data'],
            'mainEntityOfPage': url, 'image': URL + 'og.png', 'author': AUTORE, 'publisher': EDITORE}
     if luogo:
         art['about'] = {'@type': 'Place', 'name': luogo, 'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Lazio'}}
@@ -183,7 +183,7 @@ def articolo(d, nome_sezione, url_sezione, nota, coda, occhiello='', menu=None, 
     corpo = ('<div class="wrap"><div class="capo"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + nome_sezione + '</a></p>'
              + (f'<p class="occhiello">{occhiello}</p>' if occhiello else '')
              + f'<h1>{d["h1"]}</h1><p class="grande">{d["intro"]}</p>'
-             f'<p class="piccolo">A cura di Valerio Semeraro, Food Specialist e consulente HACCP · Aggiornata a {mese(d["data"])}<br>'
+             f'<p class="piccolo">A cura di Valerio Semeraro, Food Specialist e consulente HACCP · Aggiornata a {mese(d.get("aggiornata") or d["data"])}<br>'
              'Scritta con l\'aiuto dell\'intelligenza artificiale, su fonti ufficiali.</p></div></div>'
              + (banda + '<section class="sez bianca">' if banda else '<div class="filo"></div><section class="sez bianca" style="border-top:0">')
              + f'<div class="wrap"><article class="prosa">{d["corpo"]}<div class="nota"><p><strong>Nota.</strong> {nota}</p></div></article></div></section>' + coda)
@@ -203,7 +203,8 @@ def altre(titolo_occhiello, titolo, voci):
 
 
 # ---------- Guide per i produttori ----------
-# Intestazione di src/guide/<slug>.html: titolo, h1, desc, breve, intro, data (AAAA-MM-GG); facoltativi: foto, foto_alt.
+# Intestazione di src/guide/<slug>.html: titolo, h1, desc, breve, intro, data (AAAA-MM-GG); facoltativi: foto, foto_alt,
+# aggiornata (AAAA-MM-GG: data dell'ultima revisione, per «Aggiornata a», dateModified e sitemap).
 
 def guide(nuove):
     tutte = [(g['slug'], g['h1'], g['breve']) for g in nuove] + STORICHE
@@ -261,7 +262,8 @@ def per_le_cucine(elenco):
 # nome, categoria (es. Olio extravergine), zona (es. Sabina, provincia di Rieti), comune,
 # prodotti (separati da ;), stagione, consegne, certificazioni (solo con certificato, altrimenti vuoto),
 # foto (file in site/produttori/foto/, separati da ; ognuno può avere «| testo alternativo»: la prima è la copertina, accanto al titolo
-# e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto).
+# e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto);
+# facoltativo: titolo (il titolo per Google; senza, «<nome> – <categoria> per ristoranti | Filo Corto»).
 
 def produttori(elenco):
     if not elenco:
@@ -294,7 +296,7 @@ def produttori(elenco):
                  f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
                  '<div class="wrap"><div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
-        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,
+        (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', d.get('titolo') or f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,
                                                                og=(URL + 'produttori/foto/' + foto[0][0]) if foto else None), encoding='utf-8')
     indice('produttori/', 'I produttori della rete', 'I produttori della rete: produttori italiani per ristoranti | Filo Corto',
            'I produttori italiani che hanno aderito a Filo Corto: chi sono, cosa producono, dove si trovano. Per ristoranti, bar e hotel.',
@@ -370,7 +372,7 @@ def costruisci():
         corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
         (RADICE / 'site' / (d['slug'] + '.html')).write_text(pagina(d['slug'] + '.html', d['titolo'], d['desc'], corpo, r=d.get('radice', ''), menu=d.get('menu') or None, noindex=d.get('noindex') == 'si', schemi=schemi), encoding='utf-8')
 
-    righe = [f'<url><loc>{URL}{u}</loc></url>' for u in PAGINE_FISSE] + [f'<url><loc>{URL}guide/{s}.html</loc></url>' for s, _, _ in STORICHE] + [f'<url><loc>{URL}guide/{g["slug"]}.html</loc><lastmod>{g["data"]}</lastmod></url>' for g in nuove]
+    righe = [f'<url><loc>{URL}{u}</loc></url>' for u in PAGINE_FISSE] + [f'<url><loc>{URL}guide/{s}.html</loc></url>' for s, _, _ in STORICHE] + [f'<url><loc>{URL}guide/{g["slug"]}.html</loc><lastmod>{g.get("aggiornata") or g["data"]}</lastmod></url>' for g in nuove]
     if zone:
         righe += [f'<url><loc>{URL}territori/</loc></url>'] + [f'<url><loc>{URL}territori/{d["slug"]}.html</loc><lastmod>{d["data"]}</lastmod></url>' for d in zone]
     if piatti:
