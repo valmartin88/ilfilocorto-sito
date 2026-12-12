@@ -349,6 +349,8 @@ def costruisci():
         for campo, cosa in (('campione', 'del campione approvato da Val'), ('consenso', 'del consenso scritto')):
             if not re.match(r'\d{4}-\d{2}-\d{2}$', d.get(campo, '')):
                 raise SystemExit(f'Manca la data {cosa} per {d["slug"]}: la pagina non si pubblica.')
+        if any('[DA COMPLETARE' in str(v) for v in d.values()):
+            raise SystemExit(f'La pagina di {d["slug"]} ha ancora dei [DA COMPLETARE]: non si pubblica.')
     STATO['rete'], STATO['cucine'] = bool(rete), bool(piatti)
 
     guide(nuove)
