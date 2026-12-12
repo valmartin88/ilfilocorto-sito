@@ -234,7 +234,7 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
    '<button class="btn verde full" type="submit">Invia la candidatura →</button></form></div></div>', cls='verde-b', occhiello='Candidatura', h2='Candidati alla rete', ident='candidati')
  + sez(faq(('Quanto costa?', 'Niente. E puoi uscire quando vuoi.'),
            ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
-           ('Come guadagnate?', 'Oggi niente: la vetrina è gratuita. Più avanti potrà esserci una quota per la vetrina e un margine sugli ordini, solo con un accordo scritto con te.'),
+           ('Come guadagnate?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con te.'),
            ('Il check-up è una certificazione?', 'No. È una valutazione per la rete. Non sostituisce i controlli ufficiali.')) +
        '<div class="etichette"><a href="filo-doro.html">Il filo d\'oro →</a><a href="domande.html">Tutte le domande →</a><a href="guide/">Le guide →</a></div>', occhiello='Domande', h2='In breve'))
 scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Filo Corto',
@@ -341,7 +341,7 @@ scrivi('enti', 'Per consorzi, GAL e territori | Filo Corto',
 # ---------------- DOMANDE ----------------
 FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
-      ('Quanto guadagna Filo Corto?', 'Oggi niente: la vetrina è gratuita. Più avanti potrà esserci una quota per la vetrina e un margine sugli ordini, solo con un accordo scritto con il produttore.'),
+      ('Quanto guadagna Filo Corto?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con il produttore.'),
       ('Chi fattura?', 'Tu, il produttore. La cucina paga te.'),
       ('Devo consegnare io?', 'Lo decidiamo con i primi produttori. L\'obiettivo è una consegna unica.'),
       ('Entrano tutti?', 'No. Prima ci mandi un campione: lo assaggiamo e guardiamo etichetta e lotto. Se ci convince, pubblichiamo la tua pagina. La visita in azienda per il filo d\'oro viene dopo: è gratuita e la proponiamo noi. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico.'),
