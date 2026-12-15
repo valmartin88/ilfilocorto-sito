@@ -299,7 +299,7 @@ def riquadro_assaggi(d):
         carte += (f'<div class="assaggio"><p class="occhiello">Assaggiato il {g} {m} {aa}{chi}</p><h3>{a["prodotto"]}</h3>'
                   + (f'<ul class="voti">{voti}</ul>' if voti else '') + (f'<p>{a["uso"]}</p>' if a['uso'] else '') + '</div>')
     return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Su questa pagina vanno solo i prodotti che ci hanno convinto. '
-            'Voti medi da 1 a 5, dati da almeno due persone che non conoscono il produttore.</p>' + carte + '</section>')
+            'Voti medi da 1 a 5, dati da chi non conosce il produttore.</p>' + carte + '</section>')
 
 def produttori(elenco):
     if not elenco:
