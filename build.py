@@ -266,7 +266,7 @@ def per_le_cucine(elenco):
 # e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto);
 # facoltativo: titolo (il titolo per Google; senza, «<nome> – <categoria> per ristoranti | Filo Corto»).
 # assaggi (dal 15/12/2026: il produttore entra, il prodotto si sceglie con l'assaggio): solo i prodotti che hanno CONVINTO, separati da «;;».
-#   Ognuno: Prodotto | AAAA-MM-GG (o solo AAAA, o «qualche anno fa», per un assaggio vecchio) | voti medi aspetto, profumo, gusto, fatto bene, in cucina (es. 4 4,5 4 4 5) | quanti assaggiatori | due righe d'uso in cucina
+#   Ognuno: Prodotto | AAAA-MM-GG (o solo AAAA, o «senza data»: esce solo «Assaggiato») | voti medi aspetto, profumo, gusto, fatto bene, in cucina (es. 4 4,5 4 4 5) | quanti assaggiatori | due righe d'uso in cucina
 #   I voti si possono lasciare vuoti. Mai nomi di assaggiatori, mai la scheda scansionata. Senza assaggi la pagina dice «Prodotti in assaggio».
 
 VOCI_ASSAGGIO = ('Aspetto', 'Profumo', 'Gusto', 'Fatto bene', 'In cucina')
@@ -276,7 +276,7 @@ def assaggi_di(d):
     fuori = []
     for pezzo in [x.strip() for x in d.get('assaggi', '').split(';;') if x.strip()]:
         c = [x.strip() for x in pezzo.split('|')] + [''] * 5
-        if not re.match(r'(\d{4}(-\d{2}-\d{2})?|qualche anno fa)$', c[1]):
+        if not re.match(r'(\d{4}(-\d{2}-\d{2})?|senza data)$', c[1]):
             raise SystemExit(f'Assaggio senza data per {d["slug"]}: «{c[0]}»')
         voti = [float(v.replace(',', '.')) for v in c[2].split()] if c[2] else []
         if voti and (len(voti) != 5 or not all(1 <= v <= 5 for v in voti)):
@@ -292,11 +292,11 @@ def riquadro_assaggi(d):
                 'i prodotti che ci hanno convinto, con la data e il giudizio di chi li ha assaggiati.</p></section>')
     carte = ''
     for a in elenco:
-        quando = (f"il {a['data'][8:10].lstrip('0')} {MESI[int(a['data'][5:7]) - 1]} {a['data'][:4]}" if len(a['data']) == 10 else f"nel {a['data']}" if len(a['data']) == 4 else a['data'])
+        quando = (f"il {a['data'][8:10].lstrip('0')} {MESI[int(a['data'][5:7]) - 1]} {a['data'][:4]}" if len(a['data']) == 10 else f"nel {a['data']}" if len(a['data']) == 4 else '')
         chi = f' · {a["quanti"]} assaggiatori' if a['quanti'] else ''
         voti = ''.join(f'<li><span>{v}</span><b>{str(round(x, 1)).replace(".", ",").replace(",0", "")}</b><i style="--v:{x / 5:.2f}"></i></li>'
                        for v, x in zip(VOCI_ASSAGGIO, a['voti']))
-        carte += (f'<div class="assaggio"><p class="occhiello">Assaggiato {quando}{chi}</p><h3>{a["prodotto"]}</h3>'
+        carte += (f'<div class="assaggio"><p class="occhiello">{('Assaggiato ' + quando) if quando else 'Assaggiato'}{chi}</p><h3>{a["prodotto"]}</h3>'
                   + (f'<ul class="voti">{voti}</ul>' if voti else '') + (f'<p>{a["uso"]}</p>' if a['uso'] else '') + '</div>')
     return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Su questa pagina vanno solo i prodotti che ci hanno convinto. '
             'Voti medi da 1 a 5, dati da chi non conosce il produttore.</p>' + carte + '</section>')
