@@ -241,7 +241,7 @@ scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Fi
        'Sei un piccolo produttore? Con Filo Corto ti fai trovare da ristoranti, bar e hotel: una pagina tua con il tuo QR, check-up gratuito per i primi.', prod, menu='produttori.html')
 
 # ---------------- CUCINE ----------------
-cuc = (capo('Per chi compra', 'Prodotti veri, <em>assaggiati prima di te.</em>',
+cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
             'Per chef, F&amp;B manager, direttori e buyer di ristoranti, hotel, catering e aziende del food. Piccoli produttori, materie prime italiane, regole chiare.'
             '<br><br>Soprattutto prodotti di dispensa: olio, riso, pasta, conserve, legumi. Si ordinano una volta e durano. Il fresco di ogni mattina resta al tuo fornitore.',
             '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Chiedi un campione') + '</div>')
