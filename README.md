@@ -40,11 +40,14 @@ Il dettaglio è in `docs/automazione.md`.
 
 ## Pagine dei produttori della rete
 
-Si pubblica la pagina di un produttore SOLO quando ci sono tutte e tre le cose (deciso da Val il 29/11/2026: in vetrina si entra
-con l'assaggio; la visita in azienda, il check-up, non serve per la pagina ma per il filo d'oro):
-1. dati della pagina dati o confermati dal produttore (scheda di adesione, oppure una risposta scritta);
-2. campione arrivato a Val, assaggiato e approvato da lui (decisione di Val del 28/11/2026: decide lui chi entra): la data va nel campo `campione`;
-3. testo approvato per iscritto dal produttore (anche una risposta email «va bene»): la data va nel campo `consenso`.
+Dal 15/12/2026 (decisione di Val) si separano produttore e prodotto: **il produttore entra, il prodotto si sceglie con l'assaggio.**
+La pagina di un produttore si pubblica quando ci sono queste due cose (la visita in azienda serve solo per il filo d'oro):
+1. dati della pagina dati o confermati dal produttore (scheda di adesione, oppure una risposta scritta), piccolo produttore italiano con materie prime italiane;
+2. testo approvato per iscritto dal produttore (anche una risposta email «va bene»): la data va nel campo `consenso`.
+
+I prodotti compaiono nel riquadro «Il nostro assaggio» solo dopo l'assaggio (almeno 2 assaggiatori, scheda in `docs/stampa/`) e solo se hanno
+convinto: vanno nel campo `assaggi` con data, voti medi e due righe d'uso (formato in `build.py`). Mai la scheda scansionata, mai i nomi
+degli assaggiatori. Chi non convince riceve il riscontro in privato e può rimandare il campione. Senza assaggi la pagina dice «Prodotti in assaggio».
 
 Come si fa: copiare `esempi/produttore-modello.html` in `src/produttori/<nome-azienda>.html`, compilarlo,
 mettere le foto (JPG, larghe al massimo 1600 px) in `site/produttori/foto/`, eseguire `python3 build.py`, commit e push.

@@ -212,16 +212,16 @@ scrivi('index', 'Filo Corto | Produttori italiani scelti da esperti del gusto',
 
 # ---------------- PRODUTTORI ----------------
 prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
-             'Chef, ristoratori e hotel cercano prodotti come il tuo. Noi li assaggiamo e li mettiamo in vetrina. Gratis.',
+             'Chef, ristoratori e hotel cercano prodotti come il tuo. Ti diamo una pagina in vetrina e assaggiamo i tuoi prodotti. Gratis.',
              '<div class="btns" style="margin-top:8px">' + btn('#candidati', 'Candidati') + btn('prova.html', 'Sei pronto? Fai la prova', '') + '</div>')
  + fascia_foto('olive', 'Olive verdi sul ramo')
  + sez('<div class="due"><div class="riquadro"><h3>Ti diamo</h3>' + punti('Una pagina tutta tua, visibile a tutti', 'Il tuo listino davanti a chi compra', 'Il check-up gratis (per i primi)', 'Una persona di riferimento') +
        '</div><div class="riquadro m"><h3>Ti chiediamo</h3>' + punti('Materie prime italiane', 'Giorni di consegna fissi', 'Prezzi e quantità per iscritto', 'Documenti e lotti in ordine') + '</div></div>' + PATTI, cls='bianca')
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">La tua vetrina</p><h2>Una pagina tua. Un QR tuo.</h2>'
        '<p class="grande">Chi sei, cosa fai, dove sei. E un QR da mettere su etichette, cassette e menu.</p>'
-       + gettoni('La scriviamo insieme', 'Esce dopo l\'assaggio', 'Solo se la approvi', 'La togli quando vuoi')
+       + gettoni('La scriviamo insieme', 'Prodotti assaggiati uno per uno', 'Solo se la approvi', 'La togli quando vuoi')
        + '<p style="margin-top:28px"><a href="produttori/la-libellula.html">Guarda una vetrina vera: La Libellula – Chicche di riso →</a></p>' + '</div>' + PASSAPORTO + '</div>')
- + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Ci mandi un campione', 'Lo assaggiamo e guardiamo etichetta e lotto. Se ci convince, entri.'), ('Esce la tua pagina', 'La scriviamo insieme, con il tuo QR. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
+ + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Esce la tua pagina', 'La scriviamo insieme, con il tuo QR. Esce solo se la approvi.'), ('Ci mandi i campioni', 'Li assaggiamo e guardiamo etichetta e lotto. Ogni prodotto che convince va sulla tua pagina, con il nostro assaggio.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
    '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
    '<label>Azienda<input type="text" name="azienda" required maxlength="120" autocomplete="organization"></label>'
@@ -286,7 +286,7 @@ chk = (capo('Check-up', 'Sei pronto <em>per le cucine?</em>',
        cls='bianca', occhiello='Cosa guardiamo', h2='Tre aree, 14 punti')
  + sez(passi(('La visita', 'In azienda, con la lista.'), ('La prova del lotto', 'Da un prodotto venduto, carte alla mano, fino alle materie prime.'), ('Il rapporto', 'Esito: pronto, quasi pronto, da preparare.'), ('Cosa sistemare', 'Ti diciamo cosa mettere a posto, in ordine.')), cls='scura', occhiello='Come funziona', h2='Quattro passi')
  + sez('<p class="grande">Ristoranti e hotel devono qualificare i fornitori nel loro piano HACCP: il check-up ti prepara a questo. Lo fa Valerio Semeraro, Food Specialist e consulente HACCP.</p>'
-       '<p style="margin:14px 0 18px">Per la pagina in vetrina non serve: basta l\'assaggio del campione. E non conta per <a href="filo-doro.html">il filo d\'oro</a>, che ha una sua visita, gratuita.</p>'
+       '<p style="margin:14px 0 18px">Per la pagina in vetrina e per l\'assaggio dei prodotti non serve. E non conta per <a href="filo-doro.html">il filo d\'oro</a>, che ha una sua visita, gratuita.</p>'
        + gettoni('Non è una certificazione', 'Non sostituisce i controlli ufficiali', 'Non conta per il filo d\'oro', 'Non garantisce vendite'), occhiello='Perché serve', h2='Patti chiari')
  + CTA)
 scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hotel? | Filo Corto',
@@ -296,7 +296,7 @@ scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hot
 cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
            'Niente magazzino, niente rivendita. Mettiamo in contatto chi produce e chi compra per mestiere, con le stesse regole per tutti.')
  + fascia_foto('mercato', 'Il banco di un mercato rionale')
- + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi un campione', 'Lo assaggiamo noi: se ci convince, entri.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR.')) +
+ + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR.'), ('Mandi i campioni', 'Ogni prodotto che ci convince va in pagina, con il nostro assaggio.')) +
        '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Dal listino.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le fa il produttore, nei giorni scritti nel suo listino. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
  + sez(passi(('Prima di tutto, l\'assaggio.', 'Ogni prodotto, ogni volta, senza eccezioni.'),
@@ -309,7 +309,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
  + sez(FILI, occhiello='La differenza', h2='Meno passaggi, più valore')
  + CTA)
 scrivi('come-funziona', 'Come funziona Filo Corto | Filo Corto',
-       'Il produttore si candida e manda un campione: se convince, entra in vetrina. Chi compra assaggia e ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
+       'Il produttore si candida e ha la sua pagina in vetrina; i suoi prodotti li assaggiamo uno per uno. Chi compra assaggia e ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
 
 # ---------------- CHI SIAMO ----------------
 cs = (capo('Chi siamo', 'Appassionati <em>di cibo vero.</em>',
@@ -344,10 +344,10 @@ FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Quanto guadagna Filo Corto?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con il produttore.'),
       ('Chi fattura?', 'Tu, il produttore. La cucina paga te.'),
       ('Devo consegnare io?', 'Lo decidiamo con i primi produttori. L\'obiettivo è una consegna unica.'),
-      ('Entrano tutti?', 'No. Prima ci mandi un campione: lo assaggiamo e guardiamo etichetta e lotto. Se ci convince, pubblichiamo la tua pagina. La visita in azienda per il filo d\'oro viene dopo: è gratuita e la proponiamo noi. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico.'),
+      ('Entrano tutti?', 'Tutti i piccoli produttori italiani che lavorano materie prime italiane possono avere la loro pagina. I prodotti invece si scelgono: ci mandi un campione, lo assaggiamo e guardiamo etichetta e lotto. Sulla pagina va solo il prodotto che ci convince, con il riquadro del nostro assaggio. Se un prodotto non convince te lo diciamo in privato, e puoi rimandarlo. La visita in azienda per il filo d\'oro viene dopo: è gratuita e la proponiamo noi. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico.'),
       ('Cos\'è il check-up?', 'Una visita con una lista uguale per tutti: documenti, origine, lotti, etichette, consegne. Gratis per i primi. Non serve per avere la pagina e non conta per il filo d\'oro. Non è una certificazione.'),
       ('Il filo d\'oro si paga?', 'No. La visita è gratuita e la proponiamo noi ai produttori già in vetrina. Nessun servizio a pagamento conta per il giudizio. Non è una certificazione.'),
-      ('Cos\'è la pagina con il QR?', 'Ogni produttore della rete può avere una pagina sul sito e un QR che porta lì: si mette su etichette, cassette e menu. Esce dopo l\'assaggio del campione, e solo se la approvi.'),
+      ('Cos\'è la pagina con il QR?', 'Ogni produttore della rete può avere una pagina sul sito e un QR che porta lì: si mette su etichette, cassette e menu. Esce solo se la approvi; i prodotti compaiono man mano che li assaggiamo.'),
       ('Materie prime estere?', 'No. Solo materie prime coltivate o allevate in Italia, niente importazioni, né dall\'Europa né da fuori. Lo guardiamo sull\'etichetta del campione e, per il filo d\'oro, nella visita in azienda.'),
       ('Quali prodotti cercate?', 'Per iniziare, quelli che si conservano: formaggi stagionati, olio, conserve, legumi, miele, vino e birra, farine, pasta, salumi.')]
 FC = [('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),

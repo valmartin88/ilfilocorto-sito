@@ -8,7 +8,8 @@ Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi co
 - src/territori/<slug>.html   -> site/territori/<slug>.html      le zone del Lazio
 - src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti italiani, per chi cucina
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
-  Si pubblica un produttore SOLO dopo l'assaggio del campione e il consenso scritto (vedi README). La visita in azienda serve per il filo d'oro.
+  Si pubblica un produttore SOLO con il consenso scritto (vedi README). I prodotti compaiono solo dopo l'assaggio (campo assaggi).
+  La visita in azienda serve per il filo d'oro.
 Ogni file in src/ comincia con righe "chiave: valore", poi una riga "---", poi il corpo HTML.
 Alla fine controlla collegamenti e parole vietate: se trova un errore si ferma (e non si pubblica).
 La cartella site/ viene copiata sopra public_html dal server (vedi README). Servono solo le librerie standard di Python.
@@ -264,6 +265,41 @@ def per_le_cucine(elenco):
 # foto (file in site/produttori/foto/, separati da ; ognuno può avere «| testo alternativo»: la prima è la copertina, accanto al titolo
 # e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto);
 # facoltativo: titolo (il titolo per Google; senza, «<nome> – <categoria> per ristoranti | Filo Corto»).
+# assaggi (dal 15/12/2026: il produttore entra, il prodotto si sceglie con l'assaggio): solo i prodotti che hanno CONVINTO, separati da «;;».
+#   Ognuno: Prodotto | AAAA-MM-GG | voti medi aspetto, profumo, gusto, fatto bene, in cucina (es. 4 4,5 4 4 5) | quanti assaggiatori | due righe d'uso in cucina
+#   I voti si possono lasciare vuoti. Mai nomi di assaggiatori, mai la scheda scansionata. Senza assaggi la pagina dice «Prodotti in assaggio».
+
+VOCI_ASSAGGIO = ('Aspetto', 'Profumo', 'Gusto', 'Fatto bene', 'In cucina')
+
+
+def assaggi_di(d):
+    fuori = []
+    for pezzo in [x.strip() for x in d.get('assaggi', '').split(';;') if x.strip()]:
+        c = [x.strip() for x in pezzo.split('|')] + [''] * 5
+        if not re.match(r'\d{4}-\d{2}-\d{2}$', c[1]):
+            raise SystemExit(f'Assaggio senza data per {d["slug"]}: «{c[0]}»')
+        voti = [float(v.replace(',', '.')) for v in c[2].split()] if c[2] else []
+        if voti and (len(voti) != 5 or not all(1 <= v <= 5 for v in voti)):
+            raise SystemExit(f'Voti dell\'assaggio da 1 a 5, cinque numeri, per {d["slug"]}: «{c[0]}»')
+        fuori.append({'prodotto': c[0], 'data': c[1], 'voti': voti, 'quanti': c[3], 'uso': c[4]})
+    return fuori
+
+
+def riquadro_assaggi(d):
+    elenco = assaggi_di(d)
+    if not elenco:
+        return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Prodotti in assaggio: qui compaiono, uno per uno, '
+                'i prodotti che ci hanno convinto, con la data e il giudizio di chi li ha assaggiati.</p></section>')
+    carte = ''
+    for a in elenco:
+        g, m, aa = a['data'][8:10].lstrip('0'), MESI[int(a['data'][5:7]) - 1], a['data'][:4]
+        chi = f' · {a["quanti"]} assaggiatori' if a['quanti'] else ''
+        voti = ''.join(f'<li><span>{v}</span><b>{str(round(x, 1)).replace(".", ",").replace(",0", "")}</b><i style="--v:{x / 5:.2f}"></i></li>'
+                       for v, x in zip(VOCI_ASSAGGIO, a['voti']))
+        carte += (f'<div class="assaggio"><p class="occhiello">Assaggiato il {g} {m} {aa}{chi}</p><h3>{a["prodotto"]}</h3>'
+                  + (f'<ul class="voti">{voti}</ul>' if voti else '') + (f'<p>{a["uso"]}</p>' if a['uso'] else '') + '</div>')
+    return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Su questa pagina vanno solo i prodotti che ci hanno convinto. '
+            'Voti medi da 1 a 5, dati da almeno due persone che non conoscono il produttore.</p>' + carte + '</section>')
 
 def produttori(elenco):
     if not elenco:
@@ -290,7 +326,7 @@ def produttori(elenco):
                  f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p>')
         conta = f'<script>try{{navigator.sendBeacon("../conta.php?p={d["slug"]}")}}catch(e){{}}</script>'   # visite: senza cookie né dati personali
         corpo = (conta + '<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
-                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{galleria}</div>'
+                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
                  f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
@@ -346,9 +382,9 @@ def costruisci():
     piatti = carica('cucine', lambda d: d['h1'])
     rete = carica('produttori', lambda d: d['nome'].lower())
     for d in rete:
-        for campo, cosa in (('campione', 'del campione approvato da Val'), ('consenso', 'del consenso scritto')):
-            if not re.match(r'\d{4}-\d{2}-\d{2}$', d.get(campo, '')):
-                raise SystemExit(f'Manca la data {cosa} per {d["slug"]}: la pagina non si pubblica.')
+        if not re.match(r'\d{4}-\d{2}-\d{2}$', d.get('consenso', '')):
+            raise SystemExit(f'Manca la data del consenso scritto per {d["slug"]}: la pagina non si pubblica.')
+        assaggi_di(d)   # si ferma se un assaggio è scritto male
     STATO['rete'], STATO['cucine'] = bool(rete), bool(piatti)
 
     guide(nuove)
