@@ -292,7 +292,7 @@ def riquadro_assaggi(d):
                 'i prodotti che ci hanno convinto, con la data e il giudizio di chi li ha assaggiati.</p></section>')
     carte = ''
     for a in elenco:
-        quando = (f"il {a['data'][8:10].lstrip('0')} {MESI[int(a['data'][5:7]) - 1]} {a['data'][:4]}" if len(a['data']) == 10 else f"nel {a['data']}" if len(a['data']) == 4 else '')
+        quando = (f"il {a['data'][8:10].lstrip('0')} {MESI[int(a['data'][5:7]) - 1]} {a['data'][:4]}" if re.match(r'\d{4}-\d{2}-\d{2}$', a['data']) else f"nel {a['data']}" if re.match(r'\d{4}$', a['data']) else '')
         chi = f' · {a["quanti"]} assaggiatori' if a['quanti'] else ''
         voti = ''.join(f'<li><span>{v}</span><b>{str(round(x, 1)).replace(".", ",").replace(",0", "")}</b><i style="--v:{x / 5:.2f}"></i></li>'
                        for v, x in zip(VOCI_ASSAGGIO, a['voti']))
