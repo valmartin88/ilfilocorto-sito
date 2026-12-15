@@ -5,7 +5,7 @@ Uso: python3 build.py
 Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi costruisce site/:
 - src/pagine/<nome>.html      -> site/<nome>.html
 - src/guide/<slug>.html       -> site/guide/<slug>.html          guide per i produttori
-- src/territori/<slug>.html   -> site/territori/<slug>.html      le zone del Lazio
+- src/territori/<slug>.html   -> site/territori/<slug>.html      le zone d'Italia
 - src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti italiani, per chi cucina
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
   Si pubblica un produttore SOLO con il consenso scritto (vedi README). I prodotti compaiono solo dopo l'assaggio (campo assaggi).
@@ -178,7 +178,7 @@ def articolo(d, nome_sezione, url_sezione, nota, coda, occhiello='', menu=None, 
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': d['h1'], 'description': d['desc'], 'inLanguage': 'it', 'datePublished': d['data'], 'dateModified': d.get('aggiornata') or d['data'],
            'mainEntityOfPage': url, 'image': URL + 'og.png', 'author': AUTORE, 'publisher': EDITORE}
     if luogo:
-        art['about'] = {'@type': 'Place', 'name': luogo, 'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Lazio'}}
+        art['about'] = {'@type': 'Place', 'name': luogo, 'containedInPlace': {'@type': 'Country', 'name': 'Italia'}}
     schemi = [art, briciole_schema(('Filo Corto', URL), (nome_sezione, URL + url_sezione), (d['h1'], url))]
     banda = foto_banda('../', d['foto'], d.get('foto_alt', '')) if d.get('foto') else ''
     corpo = ('<div class="wrap"><div class="capo"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + nome_sezione + '</a></p>'
@@ -233,10 +233,10 @@ def territori(elenco):
     for d in elenco:
         vicini = ''.join(voce(t['slug'] + '.html', t['h1'], t['breve']) for t in elenco if t['slug'] != d['slug'])
         articolo(d, 'Territori', 'territori/', 'DOP, IGP e DOC si possono scrivere su etichetta, listino e menu solo per il prodotto certificato secondo il disciplinare. In caso di dubbio fa fede il consorzio di tutela o l\'organismo di controllo.',
-                 utili + altre('Altri territori', 'Il resto del Lazio', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
-    indice('territori/', 'Territori', 'Produttori del Lazio per territorio: cosa cerca la ristorazione | Filo Corto',
+                 utili + altre('Altri territori', 'Le altre zone d’Italia', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
+    indice('territori/', 'Territori', 'Produttori italiani per territorio: cosa cerca la ristorazione | Filo Corto',
            'Le zone d’Italia dei produttori della rete: cosa si produce in ogni territorio e come proporsi a ristoranti, bar e hotel.',
-           'I territori <em>del Lazio.</em>', 'Cosa si produce zona per zona, e cosa cerca la ristorazione. Per i piccoli produttori che vogliono arrivare nelle cucine.',
+           'I territori <em>d’Italia.</em>', 'Cosa si produce zona per zona, e cosa cerca la ristorazione. Per i piccoli produttori che vogliono arrivare nelle cucine.',
            ''.join(voce(d['slug'] + '.html', d['h1'], d['breve']) for d in elenco), cta('../'), banda=foto_banda('../', 'civita', 'Civita di Bagnoregio, in provincia di Viterbo'))
 
 
