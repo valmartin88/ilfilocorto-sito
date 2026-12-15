@@ -252,6 +252,10 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
        + gettoni('Solo materie prime italiane', 'Campione gratis', 'Fattura diretta del produttore', 'Accanto al tuo distributore'),
        cls='bianca', occhiello='Le tue tre domande', h2='Tre risposte scritte')
  + '<!--RETE-->'
+ + sez('<div class="loghi-rete"><a class="logo-rete" href="https://www.axyhotels.com/" target="_blank" rel="noopener">'
+       '<img src="loghi/axyhotels.png" alt="Axy Hotels" width="997" height="202" loading="lazy"></a></div>'
+       '<p class="piccolo" style="margin-top:18px">Alberghi e cucine che seguono la rete e i suoi produttori.</p>',
+       cls='bianca', occhiello='In rete con noi', h2='Hanno scelto Filo Corto.', ident='in-rete')
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">Sul menu</p><h2>Racconta chi c\'è dietro il piatto.</h2>'
        '<p class="grande">Una riga con nome e luogo del produttore. Per i produttori della rete, anche il QR della loro pagina.</p>'
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
