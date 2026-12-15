@@ -41,6 +41,35 @@ if (campo('sito_web') !== '') {
     torna('grazie.html');
 }
 
+// Limite di invii (15/12/2026): al massimo 5 moduli all'ora dallo stesso indirizzo e 40 all'ora in tutto,
+// così nessuno può usare il modulo per mandare email di conferma a raffica.
+// Si salva solo un'impronta dell'indirizzo (non l'indirizzo) e solo per un'ora.
+function troppi_invii(): bool {
+    $cartella = dirname(__DIR__) . '/filocorto-dati';
+    if (!is_dir($cartella) && !@mkdir($cartella, 0750, true)) {
+        $cartella = __DIR__ . '/dati';
+        if (!is_dir($cartella)) { @mkdir($cartella, 0750, true); }
+        if (!is_file($cartella . '/.htaccess')) { @file_put_contents($cartella . '/.htaccess', "Require all denied\nDeny from all\n"); }
+    }
+    $h = @fopen($cartella . '/invii.json', 'c+');
+    if (!$h || !flock($h, LOCK_EX)) { if ($h) fclose($h); return false; }
+    $d = json_decode((string)stream_get_contents($h), true);
+    if (!is_array($d)) $d = [];
+    $ora = time();
+    $d = array_values(array_filter($d, fn($r) => is_array($r) && ($r['t'] ?? 0) > $ora - 3600));
+    $chi = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . __FILE__), 0, 16);
+    $miei = count(array_filter($d, fn($r) => ($r['h'] ?? '') === $chi));
+    $troppi = $miei >= 5 || count($d) >= 40;
+    if (!$troppi) { $d[] = ['t' => $ora, 'h' => $chi]; }
+    ftruncate($h, 0); rewind($h);
+    fwrite($h, json_encode($d));
+    fflush($h); flock($h, LOCK_UN); fclose($h);
+    return $troppi;
+}
+if (troppi_invii()) {
+    torna('errore.html');
+}
+
 $tipo = campo('tipo', 20);
 $tipi = [
     'campione'   => 'Cucina – richiesta campione',
