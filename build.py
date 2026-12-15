@@ -215,7 +215,7 @@ def guide(nuove):
                  altre('Continua a leggere', 'Altre guide', vicine) + cta('../'), menu='guide/')
     dopo = '<div class="etichette"><a href="../territori/">Territori →</a><a href="../prova.html">Sei pronto? Fai la prova →</a>' + ('<a href="../per-le-cucine/">Per chi cucina →</a>' if STATO['cucine'] else '') + '</div>'
     indice('guide/', 'Guide', 'Guide per produttori: vendere a ristoranti e hotel | Filo Corto',
-           'Guide pratiche per piccoli produttori che vogliono vendere alla ristorazione: come proporsi, documenti e requisiti, listino, cosa chiede uno chef, prodotto per prodotto.',
+           'Guide pratiche per piccoli produttori che vogliono vendere alla ristorazione: come proporsi, documenti, listino, cosa chiede uno chef.',
            'Vendere alla ristorazione, <em>senza giri di parole.</em>', 'Guide gratuite per i piccoli produttori, scritte da chi sta in cucina. Cosa serve, in che ordine.',
            ''.join(voce(s + '.html', t, b) for s, t, b in tutte), cta('../'), menu='guide/', banda=foto_banda('../', 'legumi', 'Legumi secchi al mercato'), dopo=dopo)
 
@@ -266,7 +266,7 @@ def per_le_cucine(elenco):
 # e nella scheda in home; le altre vanno sotto il testo, mai tagliate), breve, desc, consenso (data del consenso scritto);
 # facoltativo: titolo (il titolo per Google; senza, «<nome> – <categoria> per ristoranti | Filo Corto»).
 # assaggi (dal 15/12/2026: il produttore entra, il prodotto si sceglie con l'assaggio): solo i prodotti che hanno CONVINTO, separati da «;;».
-#   Ognuno: Prodotto | AAAA-MM-GG (o solo AAAA, o «senza data»: esce solo «Assaggiato») | voti medi aspetto, profumo, gusto, fatto bene, in cucina (es. 4 4,5 4 4 5) | quanti assaggiatori | due righe d'uso in cucina
+#   Ognuno: Prodotto | AAAA-MM-GG (o solo AAAA, o «senza data»: esce solo «Assaggiato») | voti medi aspetto, profumo, gusto, fatto bene, in cucina (es. 4 4,5 4 4 5) | quanti assaggiatori (solo per noi: dal 15/12 non esce sulla pagina) | due righe d'uso in cucina
 #   I voti si possono lasciare vuoti. Mai nomi di assaggiatori, mai la scheda scansionata. Senza assaggi la pagina dice «Prodotti in assaggio».
 
 VOCI_ASSAGGIO = ('Aspetto', 'Profumo', 'Gusto', 'Fatto bene', 'In cucina')
@@ -293,13 +293,13 @@ def riquadro_assaggi(d):
     carte = ''
     for a in elenco:
         quando = (f"il {a['data'][8:10].lstrip('0')} {MESI[int(a['data'][5:7]) - 1]} {a['data'][:4]}" if re.match(r'\d{4}-\d{2}-\d{2}$', a['data']) else f"nel {a['data']}" if re.match(r'\d{4}$', a['data']) else '')
-        chi = f' · {a["quanti"]} assaggiatori' if a['quanti'] else ''
+        chi = ''   # dal 15/12 (Val): niente numero di assaggiatori sulla pagina, sempre un gruppo di professionisti del settore
         voti = ''.join(f'<li><span>{v}</span><b>{str(round(x, 1)).replace(".", ",").replace(",0", "")}</b><i style="--v:{x / 5:.2f}"></i></li>'
                        for v, x in zip(VOCI_ASSAGGIO, a['voti']))
         carte += (f'<div class="assaggio"><p class="occhiello">{('Assaggiato ' + quando) if quando else 'Assaggiato'}{chi}</p><h3>{a["prodotto"]}</h3>'
                   + (f'<ul class="voti">{voti}</ul>' if voti else '') + (f'<p>{a["uso"]}</p>' if a['uso'] else '') + '</div>')
     return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Su questa pagina vanno solo i prodotti che ci hanno convinto. '
-            'Voti medi da 1 a 5, dati da chi non conosce il produttore.</p>' + carte + '</section>')
+            'Voti medi da 1 a 5, dati da un gruppo di professionisti del settore che non conosce il produttore.</p>' + carte + '</section>')
 
 def produttori(elenco):
     if not elenco:

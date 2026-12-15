@@ -191,7 +191,7 @@ def fili_oro(n, grande=False):
 home = (
  '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
  '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
- '<p class="grande">Li assaggiamo uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
+ '<p class="grande">Assaggiamo i loro prodotti uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
  '<div class="btns">' + btn('produttori.html#candidati', 'Candida il tuo prodotto') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
  '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
@@ -247,10 +247,11 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>assaggiati prima di te.</em>',
             '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Chiedi un campione') + '</div>')
  + fascia_foto('chef', 'Uno chef che impiatta')
  + sez(tessere(('Quando arriva?', 'Giorni di consegna e orari d\'ordine, per iscritto.', False),
-               ('Quanto costa?', 'Listino unico, al kg o al pezzo.', True),
-               ('Ci sarà sempre?', 'Quantità garantita ogni settimana, per iscritto.', False), cls='tre')
+               ('Quanto costa?', 'Listino scritto del produttore, al kg o al pezzo.', True),
+               ('Ci sarà sempre?', 'Quantità e giorni di consegna scritti nel listino di ogni produttore.', False), cls='tre')
        + gettoni('Solo materie prime italiane', 'Campione gratis', 'Fattura diretta del produttore', 'Accanto al tuo distributore'),
        cls='bianca', occhiello='Le tue tre domande', h2='Tre risposte scritte')
+ + '<!--RETE-->'
  + sez('<div class="due" style="align-items:center"><div class="testa" style="margin:0"><p class="occhiello">Sul menu</p><h2>Racconta chi c\'è dietro il piatto.</h2>'
        '<p class="grande">Una riga con nome e luogo del produttore. Per i produttori della rete, anche il QR della loro pagina.</p>'
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
@@ -286,8 +287,8 @@ chk = (capo('Check-up', 'Sei pronto <em>per le cucine?</em>',
        cls='bianca', occhiello='Cosa guardiamo', h2='Tre aree, 14 punti')
  + sez(passi(('La visita', 'In azienda, con la lista.'), ('La prova del lotto', 'Da un prodotto venduto, carte alla mano, fino alle materie prime.'), ('Il rapporto', 'Esito: pronto, quasi pronto, da preparare.'), ('Cosa sistemare', 'Ti diciamo cosa mettere a posto, in ordine.')), cls='scura', occhiello='Come funziona', h2='Quattro passi')
  + sez('<p class="grande">Ristoranti e hotel devono qualificare i fornitori nel loro piano HACCP: il check-up ti prepara a questo. Lo fa Valerio Semeraro, Food Specialist e consulente HACCP.</p>'
-       '<p style="margin:14px 0 18px">Per la pagina in vetrina e per l\'assaggio dei prodotti non serve. E non conta per <a href="filo-doro.html">il filo d\'oro</a>, che ha una sua visita, gratuita.</p>'
-       + gettoni('Non è una certificazione', 'Non sostituisce i controlli ufficiali', 'Non conta per il filo d\'oro', 'Non garantisce vendite'), occhiello='Perché serve', h2='Patti chiari')
+       '<p style="margin:14px 0 18px">Per la pagina in vetrina e per l\'assaggio dei prodotti non serve. E non conta per il primo <a href="filo-doro.html">filo d\'oro</a>, che ha una sua visita, gratuita. È invece il primo passo del percorso con SicuroFood che porta al secondo filo.</p>'
+       + gettoni('Non è una certificazione', 'Non sostituisce i controlli ufficiali', 'Non conta per il primo filo d\'oro', 'Non garantisce vendite'), occhiello='Perché serve', h2='Patti chiari')
  + CTA)
 scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hotel? | Filo Corto',
        'Visita in azienda, lista uguale per tutti, rapporto scritto: documenti, origine, lotti, etichette, consegne. Gratis per i primi produttori.', chk, menu='check-up.html')
@@ -309,7 +310,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
  + sez(FILI, occhiello='La differenza', h2='Meno passaggi, più valore')
  + CTA)
 scrivi('come-funziona', 'Come funziona Filo Corto | Filo Corto',
-       'Il produttore si candida e ha la sua pagina in vetrina; i suoi prodotti li assaggiamo uno per uno. Chi compra assaggia e ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
+       'Il produttore ha la sua pagina, i prodotti li assaggiamo uno per uno. Chi compra ordina, il produttore consegna e fattura. Solo materie prime italiane.', cf, menu='come-funziona.html')
 
 # ---------------- CHI SIAMO ----------------
 cs = (capo('Chi siamo', 'Appassionati <em>di cibo vero.</em>',
@@ -336,16 +337,16 @@ enti = (capo('Per i territori', 'Portiamo i vostri produttori <em>nelle cucine.<
        '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo: i primi produttori sono in rete.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
  + sez('<div class="fascia"><h2>Lavoriamo insieme?</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))
 scrivi('enti', 'Per consorzi, GAL e territori | Filo Corto',
-       'Consorzi, GAL, biodistretti, comuni e mercati contadini: Filo Corto porta i piccoli produttori del territorio nelle cucine di ristoranti, bar e hotel. Senza costi.', enti)
+       'Consorzi, GAL, biodistretti, comuni e mercati contadini: portiamo i piccoli produttori del territorio nelle cucine di ristoranti, bar e hotel. Senza costi.', enti)
 
 # ---------------- DOMANDE ----------------
 FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
       ('Quanto guadagna Filo Corto?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con il produttore.'),
       ('Chi fattura?', 'Tu, il produttore. La cucina paga te.'),
-      ('Devo consegnare io?', 'Lo decidiamo con i primi produttori. L\'obiettivo è una consegna unica.'),
-      ('Entrano tutti?', 'Tutti i piccoli produttori italiani che lavorano materie prime italiane possono avere la loro pagina. I prodotti invece si scelgono: ci mandi un campione, lo assaggiamo e guardiamo etichetta e lotto. Sulla pagina va solo il prodotto che ci convince, con il riquadro del nostro assaggio. Se un prodotto non convince te lo diciamo in privato, e puoi rimandarlo. La visita in azienda per il filo d\'oro viene dopo: è gratuita e la proponiamo noi. Dove mandarlo te lo diciamo noi per email; la spedizione è a tuo carico.'),
-      ('Cos\'è il check-up?', 'Una visita con una lista uguale per tutti: documenti, origine, lotti, etichette, consegne. Gratis per i primi. Non serve per avere la pagina e non conta per il primo filo d\'oro. Non è una certificazione.'),
+      ('Devo consegnare io?', 'Sì: le consegne le fa il produttore, nei giorni scritti nel suo listino.'),
+      ('Entrano tutti?', 'Tutti i piccoli produttori italiani che lavorano materie prime italiane possono avere la loro pagina. I prodotti invece si scelgono: ci mandi un campione, lo assaggiamo e guardiamo etichetta e lotto. Sulla pagina va solo il prodotto che ci convince, con il riquadro del nostro assaggio. Dove mandare il campione te lo diciamo noi per email; la spedizione è a tuo carico. Se un prodotto non convince te lo diciamo in privato, e puoi rimandarlo. La visita in azienda per il filo d\'oro viene dopo: è gratuita e la proponiamo noi.'),
+      ('Cos\'è il check-up?', 'Una visita con una lista uguale per tutti: documenti, origine, lotti, etichette, consegne. Gratis per i primi. Non serve per avere la pagina e non conta per il primo filo d\'oro: è il primo passo del percorso con SicuroFood per il secondo. Non è una certificazione.'),
       ('Il filo d\'oro si paga?', 'Il primo filo no: la visita è gratuita e la proponiamo noi ai produttori già in vetrina. Il secondo filo premia il produttore che cresce con noi: sicurezza alimentare, etichette, confezioni e comunicazione, con la consulenza di SicuroFood, il progetto da cui nasce Filo Corto, a un prezzo riservato ai produttori della rete. Per noi questa crescita conta quanto il gusto. L\'assaggio e la vetrina non dipendono mai da servizi a pagamento. Non è una certificazione.'),
       ('Cos\'è la pagina con il QR?', 'Ogni produttore della rete può avere una pagina sul sito e un QR che porta lì: si mette su etichette, cassette e menu. Esce solo se la approvi; i prodotti compaiono man mano che li assaggiamo.'),
       ('Materie prime estere?', 'No. Solo materie prime coltivate o allevate in Italia, niente importazioni, né dall\'Europa né da fuori. Lo guardiamo sull\'etichetta del campione e, per il filo d\'oro, nella visita in azienda.'),
