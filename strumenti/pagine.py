@@ -237,7 +237,7 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
            ('Come guadagnate?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con te.'),
            ('Il check-up è una certificazione?', 'No. È una valutazione per la rete. Non sostituisce i controlli ufficiali.')) +
        '<div class="etichette"><a href="filo-doro.html">Il filo d\'oro →</a><a href="domande.html">Tutte le domande →</a><a href="guide/">Le guide →</a></div>', occhiello='Domande', h2='In breve'))
-scrivi('produttori', 'Vendere ai ristoranti: la rete dei piccoli produttori | Filo Corto',
+scrivi('produttori', 'Vendere ai ristoranti: rete di piccoli produttori | Filo Corto',
        'Sei un piccolo produttore? Con Filo Corto ti fai trovare da ristoranti, bar e hotel: una pagina tua con il tuo QR, check-up gratuito per i primi.', prod, menu='produttori.html')
 
 # ---------------- CUCINE ----------------
@@ -294,7 +294,7 @@ chk = (capo('Check-up', 'Sei pronto <em>per le cucine?</em>',
        '<p style="margin:14px 0 18px">Per la pagina in vetrina e per l\'assaggio dei prodotti non serve. E non conta per il primo <a href="filo-doro.html">filo d\'oro</a>, che ha una sua visita, gratuita. È invece il primo passo del percorso con SicuroFood che porta al secondo filo.</p>'
        + gettoni('Non è una certificazione', 'Non sostituisce i controlli ufficiali', 'Non conta per il primo filo d\'oro', 'Non garantisce vendite'), occhiello='Perché serve', h2='Patti chiari')
  + CTA)
-scrivi('check-up', 'Check-up per piccoli produttori: pronto per ristoranti e hotel? | Filo Corto',
+scrivi('check-up', 'Check-up: sei pronto per vendere ai ristoranti? | Filo Corto',
        'Visita in azienda, lista uguale per tutti, rapporto scritto: documenti, origine, lotti, etichette, consegne. Gratis per i primi produttori.', chk, menu='check-up.html')
 
 # ---------------- COME FUNZIONA ----------------
@@ -414,7 +414,7 @@ prova = (capo('<a href="produttori.html">Produttori</a> / La prova', 'Dieci doma
  + sez(tessere(('Documenti', 'Registrazione, autocontrollo, lotti, etichette.', False), ('Prodotto', 'Origine italiana, listino, campione.', True), ('Servizio', 'Consegne, quantità, pagamenti.', False), cls='tre')
        + '<div class="etichette"><a href="check-up.html">Il check-up in azienda →</a><a href="guide/">Le guide →</a></div>', occhiello='Cosa misura', h2='Le stesse cose che guarda una cucina')
  + CTA)
-scrivi('prova', 'Sei pronto per vendere ai ristoranti? La prova in 10 domande | Filo Corto',
+scrivi('prova', 'Pronto per i ristoranti? La prova in 10 domande | Filo Corto',
        'Dieci domande per i piccoli produttori: documenti, lotti, etichette, listino, consegne. In due minuti sai cosa ti manca per vendere a ristoranti e hotel.', prova, menu='produttori.html')
 
 # ---------------- LA RIGA PER IL MENU ----------------

@@ -234,7 +234,7 @@ def territori(elenco):
         vicini = ''.join(voce(t['slug'] + '.html', t['h1'], t['breve']) for t in elenco if t['slug'] != d['slug'])
         articolo(d, 'Territori', 'territori/', 'DOP, IGP e DOC si possono scrivere su etichetta, listino e menu solo per il prodotto certificato secondo il disciplinare. In caso di dubbio fa fede il consorzio di tutela o l\'organismo di controllo.',
                  utili + altre('Altri territori', 'Le altre zone d’Italia', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
-    indice('territori/', 'Territori', 'Produttori italiani per territorio: cosa cerca la ristorazione | Filo Corto',
+    indice('territori/', 'Territori', 'Produttori italiani per territorio | Filo Corto',
            'Le zone d’Italia dei produttori della rete: cosa si produce in ogni territorio e come proporsi a ristoranti, bar e hotel.',
            'I territori <em>d’Italia.</em>', 'Cosa si produce zona per zona, e cosa cerca la ristorazione. Per i piccoli produttori che vogliono arrivare nelle cucine.',
            ''.join(voce(d['slug'] + '.html', d['h1'], d['breve']) for d in elenco), cta('../'), banda=foto_banda('../', 'civita', 'Civita di Bagnoregio, in provincia di Viterbo'))
@@ -252,7 +252,7 @@ def per_le_cucine(elenco):
         articolo(d, 'Per le cucine', 'per-le-cucine/', 'DOP, IGP e biologico si scrivono nel menu solo per il prodotto certificato. Le informazioni di questa pagina sono generali: per ogni prodotto fanno fede il disciplinare e l\'etichetta.',
                  altre('Sul menu', 'Racconta chi c\'è dietro il piatto', voce('../riga-menu.html', 'La riga per il menu', 'Nome e luogo del produttore, pronti da copiare.'))
                  + altre('Altri prodotti', 'Per la tua cucina', vicini) + cta_cucine('../'), menu='cucine.html')
-    indice('per-le-cucine/', 'Per le cucine', 'Prodotti italiani per ristoranti: cosa c\'è e cosa chiedere | Filo Corto',
+    indice('per-le-cucine/', 'Per le cucine', 'Prodotti italiani per ristoranti: cosa chiedere | Filo Corto',
            'I prodotti italiani visti da chi cucina: denominazioni, stagioni, formati, cosa chiedere a chi li vende. Per ristoranti, bar e hotel.',
            'L\'Italia, <em>prodotto per prodotto.</em>', 'Cosa c\'è, quando c\'è, come riconoscerlo e cosa chiedere a chi lo vende. Scritto per chi cucina.',
            ''.join(voce(d['slug'] + '.html', d['h1'], d['breve']) for d in elenco), cta_cucine('../'), menu='cucine.html')
@@ -334,7 +334,7 @@ def produttori(elenco):
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
         (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', d.get('titolo') or f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,
                                                                og=(URL + 'produttori/foto/' + foto[0][0]) if foto else None), encoding='utf-8')
-    indice('produttori/', 'I produttori della rete', 'I produttori della rete: produttori italiani per ristoranti | Filo Corto',
+    indice('produttori/', 'I produttori della rete', 'Produttori italiani per ristoranti: la rete | Filo Corto',
            'I produttori italiani che hanno aderito a Filo Corto: chi sono, cosa producono, dove si trovano. Per ristoranti, bar e hotel.',
            'I produttori <em>della rete.</em>', 'Produttori italiani che hanno aderito a Filo Corto. Ogni pagina è scritta con il produttore e pubblicata con il suo consenso.',
            '', cta('../'), menu='produttori/', griglia=f'<div class="carte-p n{min(len(elenco), 3)}">' + ''.join(carta_p(d) for d in elenco) + '</div>')
