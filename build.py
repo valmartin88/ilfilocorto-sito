@@ -382,6 +382,8 @@ def costruisci():
     piatti = carica('cucine', lambda d: d['h1'])
     rete = carica('produttori', lambda d: d['nome'].lower())
     for d in rete:
+        if any('[DA COMPLETARE' in str(v) for v in d.values()):
+            raise SystemExit(f'La pagina di {d["slug"]} ha ancora dei [DA COMPLETARE]: non si pubblica.')
         if not re.match(r'\d{4}-\d{2}-\d{2}$', d.get('consenso', '')):
             raise SystemExit(f'Manca la data del consenso scritto per {d["slug"]}: la pagina non si pubblica.')
         assaggi_di(d)   # si ferma se un assaggio è scritto male
