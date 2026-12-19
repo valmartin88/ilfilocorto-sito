@@ -7,7 +7,7 @@ I fatti presi da Slow Food o dai siti vanno comunque fatti confermare al produtt
 ## Regola del 15/12/2026: produttore e prodotto separati
 
 - La pagina racconta il **produttore**. I singoli **prodotti** compaiono nel riquadro «Il nostro assaggio» solo se hanno convinto all'assaggio (campo `assaggi`: data, voti medi, due righe d'uso; mai nomi di assaggiatori, mai il loro numero).
-- Finché `assaggi` è vuoto, la pagina mostra «Prodotti in assaggio». Nessun «bocciato» pubblico: un prodotto che non convince semplicemente non compare.
+- Scelta di Val (19/12/2026): la pagina esce SOLO dopo l'assaggio, con almeno un prodotto nel campo `assaggi`. Nessun «bocciato» pubblico: un prodotto che non convince semplicemente non compare.
 - Le note d'assaggio non vanno nel testo della pagina, solo nel riquadro.
 - Biologico, DOP, IGP solo con il certificato. Mai «verificato», mai vendite promesse, mai «Lazio» come zona del progetto.
 
