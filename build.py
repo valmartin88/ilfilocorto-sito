@@ -312,7 +312,7 @@ def produttori(elenco):
         foto = foto_di(d)
         schemi = [{'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': d['nome'], 'description': d['desc'], 'url': url,
                    'address': {'@type': 'PostalAddress', 'addressLocality': d.get('comune', ''), 'addressRegion': (d.get('zona', '').split(',')[-1].strip() if ',' in d.get('zona', '') else ''), 'addressCountry': 'IT'},
-                   'areaServed': 'Italia', 'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': x}} for x in lista],
+                   'areaServed': 'Italia', 'knowsAbout': lista,   # niente Product/Offer: senza prezzo Google li segna come «Snippet prodotto» non validi (19/12)
                    **({'image': [URL + 'produttori/foto/' + f for f, _ in foto]} if foto else {})},
                   briciole_schema(('Filo Corto', URL), ('I produttori della rete', URL + 'produttori/'), (d['nome'], url))]
         fatti = [('Zona', d.get('zona', '')), ('Prodotti', ', '.join(lista)), ('Stagione', d.get('stagione', '')), ('Consegne', d.get('consegne', '')), ('Certificazioni', d.get('certificazioni', ''))]
