@@ -469,11 +469,22 @@ FOTO_CREDITI = [('ulivo', 'Olive sul ramo dopo la pioggia', 'The Now Time', 'hnk
                 ('barattoli', 'Barattoli su uno scaffale', 'Artem Kostelnyuk', 'NrqKwJ1KPo8'), ('cassette', 'Verdure in cassette di legno', 'Noah Buisson', 'XPltBlxfChk'),
                 ('mercato', 'Banco di un mercato rionale', 'Ágatha Depiné', 'sgQTbIU43Mg'), ('civita', 'Civita di Bagnoregio', 'Pablo Allendes', 'aVWzRGYLjZI'),
                 ('legumi', 'Legumi secchi al mercato', 'Shelley Pauls', 't4X660oKiYs')]
+FOTO_COMMONS = [('Costa del Cilento', 'NPVF', 'CC BY 3.0', 'Cilento-Coast.JPG'),
+                ('Fichi del Cilento al sole', 'Bodulinek', 'CC BY-SA 2.0', 'Figs_of_Cilento_(Italy).jpg'),
+                ('Soppressata di Gioi', 'Giuseppe Cucco', 'CC BY-SA 2.0', 'Soppressata_di_Gioi_(Cilento).jpg'),
+                ('Cicerale', 'BreilD', 'CC BY-SA 3.0', 'Cicerale.JPG'),
+                ('Ulivi secolari nel Parco del Cilento', 'Pyxous', 'CC BY-SA 4.0', 'Ancient_olive_trees.jpg'),
+                ('Padula, nel Vallo di Diano', 'Bernard Gagnon', 'CC BY 4.0', 'View_of_Padula_01.jpg'),
+                ('Il Cilento visto dall\'alto', 'Ottantafame', 'CC BY-SA 4.0', 'Cilento_(aerial_view).jpg'),
+                ('Baccello di Lathyrus cicera', 'Daniel Villafruela', 'CC BY-SA 4.0', 'Lathyrus_cicera-Gesse_chiche-Graines-20160427.jpg')]
 presenti = [c for c in FOTO_CREDITI if any(n.split('-')[0] == c[0] for n in FOTO_PRESENTI)]
 if presenti:
     elenco_foto = ('<div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Fonte</th></tr></thead><tbody>'
                    + ''.join(f'<tr><td>{t}</td><td>{a}</td><td><a href="https://unsplash.com/photos/{c}" rel="noopener">Unsplash</a></td></tr>' for _, t, a, c in presenti)
-                   + '</tbody></table></div><p>Le foto hanno licenza libera (licenza Unsplash) e sono salvate sul nostro server: chi visita il sito non si collega a servizi esterni.</p>')
+                   + '</tbody></table></div><p>Le foto hanno licenza libera (licenza Unsplash) e sono salvate sul nostro server: chi visita il sito non si collega a servizi esterni.</p>'
+                   + '<h2>Foto degli articoli</h2><div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Licenza e fonte</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><td>{t}</td><td>{a}</td><td><a href="https://commons.wikimedia.org/wiki/File:{f}" rel="noopener">{l}, Wikimedia Commons</a></td></tr>' for t, a, l, f in FOTO_COMMONS)
+                   + '</tbody></table></div><p>Le foto degli articoli vengono da Wikimedia Commons, con licenza libera Creative Commons: le abbiamo ridimensionate e ritagliate. Anche queste sono salvate sul nostro server.</p>')
     sotto = 'Grazie a chi ha scattato le foto di questo sito.'
 else:
     elenco_foto = '<p>Per ora il sito usa solo disegni nostri. Quando aggiungeremo delle fotografie, qui troverai i nomi di chi le ha scattate.</p>'

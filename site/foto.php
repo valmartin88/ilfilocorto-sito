@@ -10,10 +10,10 @@
 $FORMATI = ['banda' => [1600, 640], 'alto' => [900, 1000], 'largo' => [900, 600]];
 // Le combinazioni usate dalle pagine (nome, formato). Gli autori delle foto sono in strumenti/pagine.py (FOTO_CREDITI).
 $IN_USO = [['ulivo', 'alto'], ['mani', 'largo'], ['chef', 'largo'], ['olive', 'banda'], ['chef', 'banda'], ['barattoli', 'banda'],
-           ['cassette', 'banda'], ['mercato', 'banda'], ['civita', 'banda'], ['legumi', 'banda']];
+           ['cassette', 'banda'], ['mercato', 'banda'], ['civita', 'banda'], ['legumi', 'banda'], ['cilento', 'banda']];
 // Colori del disegno che esce quando la foto non c'è (fondo, onde): uno per foto, così tre riquadri vicini non sono uguali.
 $TINTE = [['#2f5d3a', '#477a52'], ['#12302b', '#1f4a42'], ['#e9b565', '#d9a04e']];
-$TINTA = ['ulivo' => 0, 'mani' => 2, 'chef' => 1, 'olive' => 0, 'barattoli' => 2, 'cassette' => 1, 'mercato' => 0, 'civita' => 1, 'legumi' => 2];
+$TINTA = ['ulivo' => 0, 'mani' => 2, 'chef' => 1, 'olive' => 0, 'barattoli' => 2, 'cassette' => 1, 'mercato' => 0, 'civita' => 1, 'legumi' => 2, 'cilento' => 1];
 $DIR = __DIR__ . '/foto';
 
 function pronta(string $nome, string $v): bool {
