@@ -23,7 +23,7 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '29'
+CSS_V = '30'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -106,7 +106,7 @@ def foto_presenti():
 def foto_banda(r, nome, alt):
     if nome + '-banda' not in foto_presenti():
         alt = ''   # finché la foto non c'è esce un disegno decorativo: nessuna descrizione
-    return (f'<div class="wrap"><figure class="foto larga"><img src="{r}foto.php?f={nome}&amp;v=banda" alt="{alt}" width="1600" height="640" decoding="async"></figure></div>')
+    return (f'<div class="sotto-capo"><div class="wrap"><figure class="foto larga"><img src="{r}foto.php?f={nome}&amp;v=banda" alt="{alt}" width="1600" height="640" decoding="async"></figure></div></div>')
 
 
 def voce(href, titolo, breve):
@@ -125,16 +125,49 @@ def foto_di(d):
 
 def carta_p(d, base=''):
     """La scheda di un produttore, in home e nell'indice della rete: copertina (se c'è), zona, nome, prodotti."""
-    cat = d.get('categoria', '')
-    lista = [x.split(',')[0].strip() for x in d.get('prodotti', '').split(';') if x.strip()][:5]
-    if cat:   # «Riso Baldo bianco» nella categoria Riso diventa «Baldo bianco»
-        lista = [re.sub(r'^' + re.escape(cat) + r'\s+', '', x, flags=re.I) for x in lista]
-    lista = [x[:1].upper() + x[1:] for x in lista if x]
+    cat, lista = d.get('categoria', ''), lista_prodotti(d)
     foto = foto_di(d)
     im = f'<img src="{base}foto/{foto[0][0]}" alt="{foto[0][1]}" loading="lazy">' if foto else ''
     return (f'<a class="carta-p{" foto" if im else ""}" href="{base}{d["slug"]}.html">{im}<div class="t"><p class="occhiello">{cat} · {d.get("zona", "")}</p>'
             f'<b>{d["nome"]}</b><span>{d["breve"]}</span>'
             + ('<ul>' + ''.join(f'<li>{x}</li>' for x in lista) + '</ul>' if lista else '') + '<i>Vai alla pagina →</i></div></a>')
+
+
+def regione_di(d):
+    return d.get('zona', '').split(',')[-1].strip()
+
+
+def lista_prodotti(d):
+    cat = d.get('categoria', '')
+    lista = [x.split(',')[0].strip() for x in d.get('prodotti', '').split(';') if x.strip()][:5]
+    lista = [re.sub(r'^' + re.escape(cat) + r'\s+', '', x, flags=re.I) for x in lista] if cat else lista   # «Riso Baldo bianco» nella categoria Riso diventa «Baldo bianco»
+    return [x[:1].upper() + x[1:] for x in lista if x]
+
+
+def fascia_p(d, i):
+    """In home: una fascia intera per ogni produttore, con la foto grande. «pacco: si» = la copertina è la foto di una confezione su bianco."""
+    foto = foto_di(d)
+    cls = 'fascia-p' + (' r' if i % 2 else '') + (' pacco' if d.get('pacco') == 'si' else '')
+    return (f'<section class="{cls}">' + (f'<img src="produttori/foto/{foto[0][0]}" alt="{foto[0][1]}" loading="lazy">' if foto else '')
+            + f'<div><small>{d.get("zona", "")}</small><h2>{d["nome"]}</h2><p>{d["breve"]}</p>'
+            + '<ul>' + ''.join(f'<li>{x}</li>' for x in lista_prodotti(d)) + f'</ul><a href="produttori/{d["slug"]}.html">Vai alla pagina →</a></div></section>')
+
+
+def copertina_home(rete):
+    """La copertina della home: la mappa con un cerchio arancione per ogni produttore (campo «punto: latitudine, longitudine»)."""
+    segnati = [(d, tipici.punto_di(d['punto'])) for d in rete if d.get('punto')]
+    nomi = ''
+    if len(segnati) <= 4:   # con più produttori le etichette si coprirebbero: restano i cerchi e la regione accesa
+        for d, (x, y) in segnati:
+            foto = foto_di(d)
+            nomi += (f'<a class="et-h {"sx" if x < 250 else "dx"}" style="left:{x / 6:.1f}%;top:{y / tipici.ALTO_H * 100:.1f}%" href="produttori/{d["slug"]}.html">'
+                     + (f'<img src="produttori/foto/{foto[0][0]}" alt="">' if foto else '') + f'{d.get("corto") or d["nome"]}</a>')
+    return ('<section class="cop-h"><div class="wrap"><div class="ti"><p class="mt">Solo materie prime italiane</p><h1>Produttori italiani, scelti da esperti del gusto.</h1>'
+            '<div class="btns"><a class="btn verde" href="produttori.html#candidati">Candida il tuo prodotto</a><a class="btn" href="cucine.html">Cerco produttori</a></div></div>'
+            f'<div class="mw">{tipici.mappa_home([regione_di(d) for d in rete], [p for _, p in segnati])}{nomi}</div>'
+            '<div class="tx"><p>Assaggiamo i loro prodotti uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
+            '<p class="va"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p>'
+            '<p class="lg"><span><i></i>Produttori della rete</span><span><i class="pt-h"></i>Prodotti tipici da scoprire</span></p></div></div></section>')
 
 
 def briciole_schema(*passi):
@@ -152,7 +185,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
           *([f'<meta property="og:image" content="{og}">'] if og else
             [f'<meta property="og:image" content="{URL}og.png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']),
           '<meta property="og:locale" content="it_IT">', f'<meta name="twitter:card" content="{"summary" if og else "summary_large_image"}">',
-          '<meta name="theme-color" content="#2f5d3a">', f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">', f'<link rel="apple-touch-icon" href="{r}icona.png">',
+          '<meta name="theme-color" content="#12302b">', f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">', f'<link rel="apple-touch-icon" href="{r}icona.png">',
           f'<link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>',
           '<script>document.documentElement.className="js"</script>', f'<link rel="stylesheet" href="{r}style.css?v={CSS_V}">']
     for s in (ORG, *schemi):
@@ -451,13 +484,13 @@ def costruisci():
               + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
     in_rete = ''
     if rete:
-        in_rete = ('<section class="sez"><div class="wrap"><div class="testa"><p class="occhiello">La rete</p><h2>I primi produttori della rete</h2></div>'
-                   f'<div class="carte-p n{min(len(rete), 3)}">' + ''.join(carta_p(d, 'produttori/') for d in rete[:6])
-                   + '</div><p style="margin-top:26px"><a href="produttori/">Tutti i produttori della rete →</a></p></div></section>')
+        ultimi = sorted(rete, key=lambda d: d['consenso'], reverse=True)[:4]   # gli ultimi entrati per primi
+        in_rete = ('<div class="wrap titolo-r"><h2>I primi produttori della rete</h2><a href="produttori/">Vedi tutti →</a></div>'
+                   + ''.join(fascia_p(d, i) for i, d in enumerate(ultimi)))
     for p in (RADICE / 'src/pagine').glob('*.html'):
         d = leggi(p)
         schemi = [json.loads(d['schema'])] if d.get('schema') else []
-        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--TIPICI-->', tipici.in_home()).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
+        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--COPERTINA-->', copertina_home(rete)).replace('<!--RETE-->', in_rete).replace('<!--TIPICI-->', tipici.in_home()).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
         (RADICE / 'site' / (d['slug'] + '.html')).write_text(pagina(d['slug'] + '.html', d['titolo'], d['desc'], corpo, r=d.get('radice', ''), menu=d.get('menu') or None, noindex=d.get('noindex') == 'si', schemi=schemi), encoding='utf-8')
 
     righe = [f'<url><loc>{URL}{u}</loc></url>' for u in PAGINE_FISSE] + [f'<url><loc>{URL}guide/{s}.html</loc></url>' for s, _, _ in STORICHE] + [f'<url><loc>{URL}guide/{g["slug"]}.html</loc><lastmod>{g.get("aggiornata") or g["data"]}</lastmod></url>' for g in nuove]

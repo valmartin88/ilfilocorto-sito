@@ -18,8 +18,9 @@ Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime itali
 Sul server restano alcuni file che non sono in questo archivio: i caratteri (`fonts/`), `.htaccess`, `robots.txt`.
 Le cinque guide del 25/11, che prima stavano solo sul server, dal 28/11 sono in `src/guide/` come le altre.
 
-Stile (dal 28/11/2026, «versione essenziale»): fondo bianco, un solo colore di marca (il verde), titoli in minuscolo,
-linee sottili, niente ombre. In home: una frase, due bottoni, due foto. Le classi vecchie di `style.css` restano, più sobrie.
+Stile (dal 22/12/2026, «la mappa», scelta da Val): testata e apertura di ogni pagina sul verde scuro del cerchio (`--bosco`), bottoni
+principali arancioni sul fondo scuro, titoli in minuscolo, niente scritte tutte maiuscole. In home: la mappa con i produttori della rete,
+una fascia intera per gli ultimi quattro, l'invito a candidarsi, i prodotti tipici, il filo d'oro. Le regole nuove sono nella sezione 15 di `style.css`.
 
 Anteprima per Val: `python3 strumenti/anteprima.py apri <cartella site di un ramo di prova>` mette la versione nuova in
 /anteprima/ (noindex); dopo l'ok si unisce il ramo e `python3 strumenti/anteprima.py chiudi` trasforma l'anteprima in rimandi.
@@ -54,6 +55,9 @@ mettere le foto (JPG, larghe al massimo 1600 px) in `site/produttori/foto/`, ese
 Il generatore crea la pagina, il suo QR (`site/produttori/qr/<nome>.svg`, da mettere su etichette, cassette e menu),
 l'elenco «I produttori della rete» (/produttori/), la voce «La rete» nel menu, il riquadro in home e aggiorna la sitemap.
 Senza la data del consenso il generatore si ferma.
+
+Per la mappa in home: `punto` (latitudine, longitudine, es. `45.23, 8.45`) accende il cerchio; `corto` è il nome breve dell'etichetta (con più di
+quattro produttori le etichette spariscono e restano i cerchi); `pacco: si` se la copertina è una confezione su fondo bianco.
 
 Regole: solo cose dichiarate e dimostrabili dal produttore; biologico, DOP, IGP solo con il certificato;
 nessuna proprietà salutistica; niente prezzi e niente telefono sulla pagina; mai «verificato»; nessuna vendita promessa.

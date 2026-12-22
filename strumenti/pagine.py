@@ -80,7 +80,7 @@ def foto(f, alt, v='banda', cls='', testo='', r=''):
 
 
 def fascia_foto(f, alt, v='banda'):
-    return '<div class="wrap">' + foto(f, alt, v, 'larga') + '</div>'
+    return '<div class="sotto-capo"><div class="wrap">' + foto(f, alt, v, 'larga') + '</div></div>'
 
 
 MOSAICO = ('<div class="mosaico">' + foto('ulivo', 'Olive sul ramo dopo la pioggia', 'alto', 'a', 'La terra')
@@ -103,7 +103,7 @@ def btn(href, testo, cls='verde'):
 
 
 def sez(contenuto, cls='', occhiello='', h2='', ident=''):
-    t = f'<div class="testa"><p class="occhiello">{occhiello}</p><h2>{h2}</h2></div>' if h2 else ''
+    t = f'<div class="testa">' + (f'<p class="occhiello">{occhiello}</p>' if occhiello else '') + f'<h2>{h2}</h2></div>' if h2 else ''
     i = f' id="{ident}"' if ident else ''
     return f'<section class="sez {cls}"{i}><div class="wrap">{t}{contenuto}</div></section>'
 
@@ -204,22 +204,15 @@ def fili_oro(n, grande=False):
 # ---------------- HOME ----------------
 # Poche cose, nell'ordine in cui servono: cosa facciamo, per chi, perché, come, cosa ci distingue.
 home = (
- '<div class="wrap"><div class="eroe-m"><p class="occhiello">Solo materie prime italiane</p>'
- '<h1>Produttori italiani, <em>scelti da esperti del gusto.</em></h1>'
- '<p class="grande">Assaggiamo i loro prodotti uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
- '<div class="btns">' + btn('produttori.html#candidati', 'Candida il tuo prodotto') + btn('cucine.html', 'Cerco produttori', '') + '</div>'
- '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
- '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
- + foto('chef', 'Uno chef che impiatta', 'largo', '', 'alla cucina') + '</div></div>'
- + '<!--RETE--><!--TIPICI-->'
- + sez('<div class="manifesto"><p>Migliaia di piccoli produttori fanno cose straordinarie. <em>E chi compra non li trova.</em></p>'
-       '<p>Filo Corto li fa trovare a chi cucina.</p>'
-       '<p style="margin-top:22px"><a href="come-funziona.html">Come funziona →</a></p></div>')
- + '<section class="sez scura"><div class="wrap"><div class="oro">' + fili_oro(2, True)
- + '<div><p class="occhiello">La nostra guida</p><h2>Il filo d\'oro.</h2>'
-   '<p class="grande">La nostra guida, riservata a chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.</p>'
-   '<p><a href="filo-doro.html">Come si entra →</a></p></div></div></div></section>'
- + sez('<div class="elenco-guide"><!--ULTIME--></div>', cls='bianca', occhiello='Gratis', h2='Da leggere')
+ '<!--COPERTINA--><!--RETE-->'
+ '<section class="prossimo"><div class="wrap"><i class="cer-g" aria-hidden="true"></i><div><h2>Il prossimo cerchio può essere il tuo.</h2>'
+ '<p>Mandaci un campione: se convince, i tuoi prodotti entrano in vetrina. La vetrina è gratuita.</p></div>'
+ + btn('produttori.html#candidati', 'Candida il tuo prodotto') + '</div></section><!--TIPICI-->'
+ + '<section class="oro-f">' + foto('chef', 'Uno chef che impiatta', 'largo').replace('<figure class="foto ">', '').replace('</figure>', '')
+ + '<div>' + fili_oro(2, True) + '<h2>Il filo d\'oro.</h2>'
+   '<p>La nostra guida, riservata a chi supera l\'assaggio e la visita. A giudicare sono chef e professionisti della ristorazione.</p>'
+   '<a href="filo-doro.html">Come si entra →</a></div></section>'
+ + sez('<div class="elenco-guide"><!--ULTIME--></div>', cls='bianca', h2='Da leggere')
  + CTA)
 scrivi('index', 'Filo Corto | Produttori italiani scelti da esperti del gusto',
        'Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane.', home,

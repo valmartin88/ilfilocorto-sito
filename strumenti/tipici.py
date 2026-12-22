@@ -11,7 +11,7 @@ import json, pathlib, re
 from html import escape
 from urllib.parse import quote
 
-from tipici_schede import PRODOTTI
+from tipici_schede import PRODOTTI, punto
 
 MINI = pathlib.Path(__file__).resolve().parent.parent / 'site/prodotti-tipici/mini'
 
@@ -187,11 +187,30 @@ def pagina_mappa():
             + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA + SCRIPT_STAGIONE + conta('index'))
 
 
+ALTO_H = 712   # in home la mappa finisce sotto Lampedusa: il resto della tela è vuoto
+
+
+def punto_di(testo):
+    """«45.23, 8.45» -> punto sulla mappa."""
+    lat, lon = (float(x) for x in testo.split(','))
+    return punto(lat, lon)
+
+
+def mappa_home(regioni, punti):
+    """La mappa della copertina: accese le regioni con un produttore, un cerchio arancione per ognuno."""
+    m = mappa(base=CARTELLA)
+    m = re.sub(r'(viewBox="0 0 \d+) \d+"', rf'\1 {ALTO_H}"', m).replace('r="5"', 'r="3.6"')
+    for r in regioni:
+        if r in REGIONI:
+            m = m.replace(f'<a href="{CARTELLA}{REGIONI[r][0]}.html"', f'<a class="acc" href="{CARTELLA}{REGIONI[r][0]}.html"')
+    return m.replace('</svg>', '<g class="rete-t">' + ''.join(f'<circle cx="{x}" cy="{y}" r="12"/>' for x, y in punti) + '</g></svg>')
+
+
 def in_home():
     """La fascia nella pagina iniziale, al posto di <!--TIPICI-->."""
-    return (f'<section class="sez bianca casa-t"><div class="wrap"><div>{mappa(base=CARTELLA)}</div><div><p class="occhiello">Prodotti tipici</p><h2>L\'Italia da assaggiare</h2>'
-            f'<p class="grande">{migliaia(TOTALE)} prodotti tipici, regione per regione. Tocca la tua e scopri cosa sono, quando si trovano e come si usano.</p>'
-            f'<div class="btns"><a class="btn verde" href="{CARTELLA}">Apri la mappa →</a></div></div></div></section>')
+    return (f'<section class="numero-t"><div class="wrap"><div><h2>L\'Italia da assaggiare</h2>'
+            f'<p><b>{migliaia(TOTALE)}</b> prodotti tipici, regione per regione: cosa sono, quando si trovano, come si usano.</p></div>'
+            f'<a class="btn verde" href="{CARTELLA}">Apri la mappa →</a></div></section>')
 
 
 def pagina_regione(r):
@@ -205,8 +224,8 @@ def pagina_regione(r):
     marchi = ''.join(riga(n, f'<b class="marchio-t">{"DOP" if t == "D" else "IGP"}</b>') for t, n in dop)
     gruppi = ''.join(f'<details class="gruppo-t"><summary><h3>{c}</h3><small>{len(v)}</small></summary><ul class="nomi-t">{"".join(riga(n) for n in v)}</ul></details>' for c, v in pat.items())
     nota = ' Alcuni nomi sono scritti in dialetto, come nell\'elenco ufficiale.'
-    return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a></p>'
-            f'<div class="alto-t"><div><h1>Prodotti tipici {di}</h1><p class="grande">{quanti(r)} prodotti tradizionali e {len(dop)} tra DOP e IGP.</p></div>{mappa(regione=r)}</div>'
+    return (f'<div class="wrap scheda-t"><div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a></p>'
+            f'<div class="alto-t"><div><h1>Prodotti tipici {di}</h1><p class="grande">{quanti(r)} prodotti tradizionali e {len(dop)} tra DOP e IGP.</p></div>{mappa(regione=r)}</div></div>'
             f'<section class="prima-t"><h2>Da conoscere</h2><div class="griglia-t">{"".join(carta(p) for p in PRODOTTI if p["regione"] == r)}</div></section>'
             f'<section id="elenco-t"><h2>L\'elenco completo</h2>{ricerca("Cerca " + in_, "Scrivi un nome")}'
             f'<div class="gruppo-t dop-t"><h3>DOP e IGP</h3><ul class="nomi-t">{marchi}</ul></div>'
@@ -252,8 +271,8 @@ def pagina_prodotto(p, rete):
                      ([p['pagina']] if p.get('pagina') else []) + ([('territori/' + p['zona'][0] + '.html', p['zona'][1])] if p.get('zona') else []))
     fonti = ', '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in p['fonti'])
     slow = ' Filo Corto non fa parte di Slow Food.' if 'Slow Food' in ''.join(p['cose']) + str(p['fonti']) else ''
-    return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
-            f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p>{condividi(p["nome"] + ": " + p["breve"][:1].lower() + p["breve"][1:], p["slug"] + ".html")}</div>{mappa(p)}</div>'
+    return (f'<div class="wrap scheda-t"><div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
+            f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p>{condividi(p["nome"] + ": " + p["breve"][:1].lower() + p["breve"][1:], p["slug"] + ".html")}</div>{mappa(p)}</div></div>'
             + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{p["foto"][1]}. {crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
             + f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
             f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
