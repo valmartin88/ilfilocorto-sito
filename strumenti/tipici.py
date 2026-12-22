@@ -13,6 +13,8 @@ from urllib.parse import quote
 
 from tipici_schede import PRODOTTI
 
+MINI = pathlib.Path(__file__).resolve().parent.parent / 'site/prodotti-tipici/mini'
+
 QUI = pathlib.Path(__file__).resolve().parent
 CARTELLA = 'prodotti-tipici/'
 NOME = 'L\'Italia da assaggiare'
@@ -82,8 +84,13 @@ def dove(p, corto=False):
     return luogo if p['regione'] in luogo else f'{p["regione"]} · {luogo}'
 
 
+def mini(p):
+    """La foto piccola per i riquadri (mini/<slug>.jpg), così l'indice si apre in fretta. Senza il file si usa quella grande."""
+    return f'mini/{p["slug"]}.jpg' if (MINI / f'{p["slug"]}.jpg').exists() else p['foto'][0]
+
+
 def carta(p, base=''):
-    foto = f'<img src="{p["foto"][0]}" alt="" width="104" height="104" loading="lazy">' if p.get('foto') else f'<i class="senza-t" aria-hidden="true">{p["nome"].strip("\'")[0].upper()}</i>'
+    foto = f'<img src="{mini(p)}" alt="" width="104" height="104" loading="lazy">' if p.get('foto') else f'<i class="senza-t" aria-hidden="true">{p["nome"].strip("\'")[0].upper()}</i>'
     return (f'<a class="carta-t" href="{base}{p["slug"]}.html">{foto}'
             f'<span><small>{dove(p, corto=True)}</small><b>{p["nome"]}</b>{p["breve"]}</span></a>')
 
@@ -193,7 +200,7 @@ def pagina_prodotto(p, rete):
     slow = ' Filo Corto non fa parte di Slow Food.' if 'Slow Food' in ''.join(p['cose']) + str(p['fonti']) else ''
     return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
             f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p></div>{mappa(p)}</div>'
-            + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
+            + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{p["foto"][1]}. {crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
             + f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
             f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
             f'<section><h2>In cucina</h2><ul class="usi-t">{usi}</ul></section>'
