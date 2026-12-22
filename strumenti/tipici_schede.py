@@ -399,7 +399,7 @@ NUOVE = [
        "Si affumica per qualche giorno, poi stagiona. Se è piccola bastano circa 3 mesi; nell'<strong>orba</strong>, il budello grande, ne servono 4 o 5."],
       [], "Si trova tutto l'anno.",
       [("Sul pane caldo", "Si scioglie da sola."), ("Nel sugo", "Un cucchiaino, sciolto nell'olio prima del pomodoro."), ("Sulla pizza", "Poca, a fiocchi, a fine cottura.")],
-      "Pochi ingredienti: maiale, peperoncino, sale. In vasetto è comoda, nel budello è quella della tradizione.", [("Vice", 'https://www.vice.com/it/article/nduja-calabrese-artigianale/'), ("Scheda tecnica di un produttore", 'https://irp.cdn-website.com/c5aeb084/files/uploaded/212n1_TS_Nduja%20of%20Spilinga_09_22.pdf')]),
+      "Pochi ingredienti: maiale, peperoncino, sale. In vasetto è comoda, nel budello è quella della tradizione.", [("Vice", 'https://www.vice.com/it/article/nduja-calabrese-artigianale/')]),
     S('cipolla-rossa-di-tropea', 'Cipolla Rossa di Tropea', 'Calabria', 'Costa tirrenica', (38.75, 15.95), "Così dolce che si mangia cruda.",
       ["È una cipolla IGP coltivata sulla costa calabrese, tra Nicotera e Campora San Giovanni, in terreni sabbiosi.",
        "È bianca e viola, croccante e poco pungente. Può essere tonda o allungata."],
