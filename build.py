@@ -23,7 +23,7 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '27'
+CSS_V = '28'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -46,7 +46,10 @@ SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.queryS
           'if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
           'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.carta-p,.copertina,.foto-p img,.oro");'
           'var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});'
-          'el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();</script>')
+          'el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();'
+          # clic che interessano (candidati, richiesta delle cucine, WhatsApp): solo un numero al mese, vedi conta.php
+          'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href"),v=/#candidati$/.test(h)?"candidati":/#richiesta$/.test(h)?"cucina":/^https:\\/\\/wa\\.me\\//.test(h)?"whatsapp":"";'
+          'if(v)try{navigator.sendBeacon(RADICE_SITO+"conta.php?p=clic-"+v)}catch(x){}});</script>')
 MENU = [('produttori.html', 'Produttori'), ('cucine.html', 'Per chi compra'), ('prodotti-tipici/', 'Prodotti tipici'), ('filo-doro.html', 'Il filo d’oro'), ('guide/', 'Guide'), ('chi-siamo.html', 'Chi siamo')]   # Come funziona e Check-up stanno nel piede
 STATO = {'rete': False, 'cucine': False}   # cosa esiste già: decide alcune voci di menu e piede
 
@@ -71,6 +74,11 @@ def carica(cartella, chiave):
 
 def mese(data):
     return MESI[int(data[5:7]) - 1] + ' ' + data[:4]
+
+
+def titolo_corto(t):
+    """Oltre 65 caratteri Google taglia il titolo: si toglie il nome del sito."""
+    return t if len(t) <= 65 else t.removesuffix(' | Filo Corto')
 
 
 def cta(r):
@@ -169,7 +177,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
           f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}prodotti-tipici/">Prodotti tipici, regione per regione</a><a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
           f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
           '<div class="fine"><span>Un progetto <a href="https://sicurofood.com" rel="noopener">SicuroFood</a></span><span>© 2026 Filo Corto</span></div>',
-          '</div></footer>', SCRIPT + '</body>', '</html>', '']
+          '</div></footer>', SCRIPT.replace('RADICE_SITO', json.dumps(r)) + '</body>', '</html>', '']
     return '\n'.join(h)
 
 
@@ -306,6 +314,12 @@ def riquadro_assaggi(d):
     return ('<section class="assaggi"><h2>Il nostro assaggio</h2><p class="piccolo">Su questa pagina vanno solo i prodotti che ci hanno convinto. '
             'Voti medi da 1 a 5, dati da un gruppo di professionisti del settore.</p>' + carte + '</section>')
 
+def consigli_chef(d):
+    """chef (facoltativo): «Titolo | testo», separati da «;;». Porzioni, cottura, resa: li approva Val. Niente prezzi: solo come si calcola il costo a porzione."""
+    voci = [[y.strip() for y in x.split('|', 1)] for x in d.get('chef', '').split(';;') if x.strip()]
+    return ('<section class="chef-p"><h2>I consigli dello chef</h2><ul class="usi-t">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in voci) + '</ul></section>') if voci else ''
+
+
 def produttori(elenco):
     if not elenco:
         return
@@ -331,7 +345,7 @@ def produttori(elenco):
                  f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p>')
         conta = f'<script>try{{navigator.sendBeacon("../conta.php?p={d["slug"]}")}}catch(e){{}}</script>'   # visite: senza cookie né dati personali
         corpo = (conta + '<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
-                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{galleria}</div>'
+                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{consigli_chef(d)}{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
                  f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
@@ -358,12 +372,12 @@ def prodotti_tipici(rete):
     for regione, (slug, di, _) in tipici.REGIONI.items():
         percorso = base + slug + '.html'
         n, d = tipici.quanti(regione), len(tipici.ELENCO[regione]['dop'])
-        (cartella / (slug + '.html')).write_text(pagina(percorso, f'Prodotti tipici {di}: elenco completo {tipici.ANNO} | Filo Corto',
+        (cartella / (slug + '.html')).write_text(pagina(percorso, titolo_corto(f'Prodotti tipici {di}: elenco completo {tipici.ANNO} | Filo Corto'),
             f'Tutti i prodotti tipici {di}: {n} prodotti tradizionali e {d} tra DOP e IGP, divisi per tipo. Formaggi, salumi, pane, dolci, verdure e altro.', tipici.pagina_regione(regione), r='../',
             schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (regione, URL + percorso))]), encoding='utf-8')
     for p in tipici.PRODOTTI:
         percorso = base + p['slug'] + '.html'
-        testo = pagina(percorso, p['titolo'] + ' | Filo Corto', p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True, og=re.sub(r'^\.\./', URL, p['foto'][0]) if p['foto'][0].startswith('../') else URL + base + p['foto'][0],
+        testo = pagina(percorso, titolo_corto(p['titolo'] + ' | Filo Corto'), p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True, og=re.sub(r'^\.\./', URL, p['foto'][0]) if p['foto'][0].startswith('../') else URL + base + p['foto'][0],
                        schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (p['regione'], URL + base + tipici.REGIONI[p['regione']][0] + '.html'), (p['nome'], URL + percorso))])
         if p.get('pagina'):   # c'è già una pagina più completa: per Google vale quella
             testo = testo.replace(f'<link rel="canonical" href="{URL}{percorso}">', f'<link rel="canonical" href="{URL}{p["pagina"][0]}">')

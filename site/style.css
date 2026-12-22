@@ -555,6 +555,9 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .chi-t{padding:clamp(24px,4vw,40px);border-radius:var(--r);background:var(--verde-tenue)}
 .chi-t .btns{margin-top:20px}
 .cerchi-t{margin-top:20px}
+.voglio-t .btns{margin-top:16px}
+.chef-p{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--linea)}
+.chef-p h2{font-size:28px;margin-bottom:14px}
 .condividi-t{margin-top:22px}
 .stagione-t{margin-top:clamp(48px,6vw,80px)}.stagione-t .griglia-t{margin-top:16px}
 .stagione-t[hidden]{display:none}

@@ -18,6 +18,7 @@ PRIME = [
      'mesi': [5, 6, 7, 8, 9, 10], 'quando': 'Si trova tutto l\'anno. Da maggio a ottobre le vacche sono al pascolo in alta montagna: con quel latte si fa il Monte Veronese di malga.',
      'cucina': [('Latte intero', 'Sciolto sulla polenta, in una torta salata, sulla pizza.'), ('D\'allevo giovane', 'A tavola, con noci e pere.'), ('D\'allevo vecchio', 'Grattugiato su risotto e pasta.')],
      'riconosci': 'Chiedi sempre quale dei due è e quanti mesi ha: cambiano sapore e uso.',
+     'chiedi': [('Latte intero o d\'allevo?', 'Il primo si scioglie, il secondo si taglia o si grattugia.'), ('Quanti mesi ha?', 'Il d\'allevo parte da 90 giorni: più invecchia, più è deciso.'), ('È di malga?', 'Si fa solo con il latte del pascolo, da maggio a ottobre.'), ('Che formato?', 'La forma intera pesa da 6 a 10 chili: chiedi se vendono anche la mezza.')],
      'fonti': [('Consorzio Monte Veronese', 'https://www.monteveronese.it/monte-veronese-dop'), ('ONAF', 'https://www.onaf.it/uploads/public/11778_monte-veronese.pdf')]},
     {'slug': 'farina-di-neccio', 'nome': 'Farina di neccio', 'regione': 'Toscana', 'luogo': 'Garfagnana, Lucca', 'xy': (193, 204),
      'titolo': 'Farina di neccio della Garfagnana: cos\'è e come si usa', 'breve': 'La farina dolce di castagne, seccate per 40 giorni sul fuoco lento.',

@@ -2,6 +2,9 @@
 
 È la memoria del lavoro automatico sui contenuti: ogni giro parte da zero e legge questo file.
 
+**Ritmo (dal 23/12/2026, scelta affidata da Val).** Un articolo a settimana, il martedì. Il venerdì si rinforzano 3 schede della mappa (`docs/mappa-da-rinforzare.md`).
+Le date nella colonna «uscita prevista» valgono solo come ordine: si prende sempre la prima riga `da fare`.
+
 **Regola.** Prendi la PRIMA riga con stato `da fare`, scrivi e pubblica quella pagina, poi cambia lo stato in `fatta AAAA-MM-GG`.
 Non saltare righe e non cambiare l'ordine, salvo indicazione di Val. La colonna «uscita prevista» è il calendario deciso con Val il 28/11/2026
 (martedì e venerdì fino a fine gennaio 2027): se un giro salta, si recupera al giro dopo senza saltare la riga. Quando restano meno di 6 righe `da fare`, aggiungine 6 in fondo
@@ -59,7 +62,7 @@ I titoli sono di lavoro. Denominazioni, norme e numeri si scrivono solo dopo ave
 - cucine: olio-extravergine-del-lazio (28/11/2026); come-trovare-piccoli-produttori, formaggi-dop-nel-menu, pomodoro-per-ristoranti-e-pizzerie, pasta-di-grano-duro-per-ristoranti (03/12/2026, fuori scaletta, ok di Val).
 - guide fuori scaletta (08/12/2026, ok di Val): vendere-prodotti-tipici-hotel-b2b, presidi-slow-food-ristorazione (e vendere-ai-ristoranti rafforzata). La riga sugli hotel (colazioni e buffet) resta stretta sulle colazioni per non fare un doppione.
 
-- 12/12/2026 (ok di Val): inserite 5 pagine legate ai produttori in arrivo (fichi secchi italiani, Cilento e Vallo di Diano, maracuoccio, Vesuvio, olive da tavola), alternate alle righe già previste; tolta la riga «vendere legumi e cereali ai ristoranti», doppione di «cerchiamo produttori di legumi e cereali». Restano 2 uscite a settimana.
+- 12/12/2026 (ok di Val): inserite 5 pagine legate ai produttori in arrivo (fichi secchi italiani, Cilento e Vallo di Diano, maracuoccio, Vesuvio, olive da tavola), alternate alle righe già previste; tolta la riga «vendere legumi e cereali ai ristoranti», doppione di «cerchiamo produttori di legumi e cereali». Il ritmo di 2 uscite a settimana vale fino al 22/12/2026.
 
 ## Come scegliere le nuove
 

@@ -1,58 +1,46 @@
 <?php
-// Filo Corto – contatore delle visite alle pagine dei produttori.
-// Niente cookie, niente indirizzi IP, niente dati personali: per ogni mese e per ogni pagina si salva solo un numero.
-// I numeri servono a dire a ogni produttore quante volte è stata vista la sua pagina.
+// Filo Corto – contatore di visite e clic.
+// Niente cookie, niente indirizzi IP, niente dati personali: per ogni mese e per ogni voce si salva solo un numero (vedi conta-lib.php).
 //
-//   conta.php?p=la-libellula   -> +1 alla pagina produttori/la-libellula.html (lo chiama la pagina stessa)
-//   conta.php?stato=1          -> i numeri per mese (solo testo)
-//
-// Il file dei numeri sta fuori dalla cartella pubblica, se si può; altrimenti in dati/ (protetta da .htaccess).
+//   conta.php?p=la-libellula         -> +1 alla pagina produttori/la-libellula.html (lo chiama la pagina stessa)
+//   conta.php?p=tipici-castelmagno   -> +1 alla scheda prodotti-tipici/castelmagno.html (tipici-index = la mappa)
+//   conta.php?p=clic-candidati       -> +1 ai clic verso la candidatura (anche clic-cucina e clic-whatsapp)
+//   conta.php?stato=1                -> i numeri per mese (solo testo)
+// I moduli arrivati (modulo-…, chiesto-…) li conta invia.php: da qui non si possono aggiungere.
 
+require __DIR__ . '/conta-lib.php';
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 
-$cartella = dirname(__DIR__) . '/filocorto-dati';
-if (!is_dir($cartella) && !@mkdir($cartella, 0750, true)) {
-    $cartella = __DIR__ . '/dati';
-    if (!is_dir($cartella)) { @mkdir($cartella, 0750, true); }
-    if (!is_file($cartella . '/.htaccess')) { @file_put_contents($cartella . '/.htaccess', "Require all denied\nDeny from all\n"); }
-}
-$FILE = $cartella . '/visite.json';
-
-function leggi(string $f): array {
-    if (!is_file($f)) return [];
-    $d = json_decode((string)file_get_contents($f), true);
-    return is_array($d) ? $d : [];
-}
-
 if (isset($_GET['stato'])) {
     header('Content-Type: text/plain; charset=utf-8');
-    $d = leggi($FILE);
+    $d = is_file(file_numeri()) ? json_decode((string)file_get_contents(file_numeri()), true) : [];
+    if (!is_array($d)) $d = [];
     krsort($d);
     echo "Filo Corto – visite alle pagine dei produttori (senza cookie né dati personali)\n";
     if (!$d) { echo "\nAncora nessuna visita registrata.\n"; exit; }
-    foreach ($d as $mese => $pagine) {
-        arsort($pagine);
+    $gruppi = ['' => 'Produttori', 'modulo-' => 'Moduli arrivati', 'chiesto-' => 'Prodotti chiesti dalle cucine', 'clic-' => 'Clic', 'tipici-' => 'Mappa e schede dei prodotti tipici'];
+    foreach ($d as $mese => $voci) {
+        arsort($voci);
         echo "\n$mese\n";
-        foreach ($pagine as $p => $n) { echo str_pad((string)$n, 6, ' ', STR_PAD_LEFT) . "  $p\n"; }
+        foreach ($gruppi as $inizio => $titolo) {
+            $righe = array_filter($voci, function ($v) use ($inizio) {
+                return $inizio === '' ? !preg_match('/^(modulo|chiesto|clic|tipici)-/', (string)$v) : strpos((string)$v, $inizio) === 0;
+            }, ARRAY_FILTER_USE_KEY);
+            if (!$righe) continue;
+            echo $inizio === '' ? '' : "\n  $titolo (" . array_sum($righe) . ")\n";
+            foreach ($righe as $v => $n) { echo str_pad((string)$n, 6, ' ', STR_PAD_LEFT) . '  ' . substr((string)$v, strlen($inizio)) . "\n"; }
+        }
     }
     exit;
 }
 
-$p = (string)($_GET['p'] ?? $_POST['p'] ?? '');
+$p = $_GET['p'] ?? $_POST['p'] ?? '';
+$p = is_string($p) ? $p : '';
 $ua = strtolower((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
 $robot = $ua === '' || preg_match('/bot|crawl|spider|slurp|preview|fetch|monitor|headless|lighthouse/', $ua);
-if (preg_match('/^[a-z0-9-]{1,80}$/', $p) && is_file(__DIR__ . '/produttori/' . $p . '.html') && !$robot) {
-    $h = @fopen($FILE, 'c+');
-    if ($h && flock($h, LOCK_EX)) {
-        $d = json_decode((string)stream_get_contents($h), true);
-        if (!is_array($d)) $d = [];
-        $mese = date('Y-m');
-        $d[$mese][$p] = ($d[$mese][$p] ?? 0) + 1;
-        ftruncate($h, 0); rewind($h);
-        fwrite($h, json_encode($d, JSON_PRETTY_PRINT));
-        fflush($h); flock($h, LOCK_UN);
-    }
-    if ($h) fclose($h);
-}
+$vera = in_array($p, ['clic-candidati', 'clic-cucina', 'clic-whatsapp'], true)
+    || (strpos($p, 'tipici-') === 0 && scheda_vera(substr($p, 7)))
+    || (preg_match('/^[a-z0-9-]{1,80}$/', $p) && is_file(__DIR__ . '/produttori/' . $p . '.html'));
+if ($vera && !$robot) conta_uno($p);
 http_response_code(204);

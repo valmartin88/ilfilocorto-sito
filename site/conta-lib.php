@@ -1,0 +1,33 @@
+<?php
+// Filo Corto – il file dei numeri, usato da conta.php (visite e clic) e da invia.php (moduli arrivati).
+// Niente cookie, niente indirizzi IP, niente dati personali: per ogni mese e per ogni voce si salva solo un numero.
+// Il file sta fuori dalla cartella pubblica, se si può; altrimenti in dati/ (protetta da .htaccess).
+
+function file_numeri(): string {
+    $cartella = dirname(__DIR__) . '/filocorto-dati';
+    if (!is_dir($cartella) && !@mkdir($cartella, 0750, true)) {
+        $cartella = __DIR__ . '/dati';
+        if (!is_dir($cartella)) { @mkdir($cartella, 0750, true); }
+        if (!is_file($cartella . '/.htaccess')) { @file_put_contents($cartella . '/.htaccess', "Require all denied\nDeny from all\n"); }
+    }
+    return $cartella . '/visite.json';
+}
+
+function conta_uno(string $voce): void {
+    $h = @fopen(file_numeri(), 'c+');
+    if ($h && flock($h, LOCK_EX)) {
+        $d = json_decode((string)stream_get_contents($h), true);
+        if (!is_array($d)) $d = [];
+        $mese = date('Y-m');
+        $d[$mese][$voce] = ($d[$mese][$voce] ?? 0) + 1;
+        ftruncate($h, 0); rewind($h);
+        fwrite($h, json_encode($d, JSON_PRETTY_PRINT));
+        fflush($h); flock($h, LOCK_UN);
+    }
+    if ($h) fclose($h);
+}
+
+// «arrivo» dei moduli: vale solo se è una scheda che esiste davvero.
+function scheda_vera(string $slug): bool {
+    return preg_match('/^[a-z0-9-]{1,80}$/', $slug) === 1 && is_file(__DIR__ . '/prodotti-tipici/' . $slug . '.html');
+}

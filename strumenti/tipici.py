@@ -184,7 +184,7 @@ def pagina_mappa():
             '<section id="stagione-t" class="stagione-t" hidden><h2>Di stagione</h2><div class="griglia-t"></div></section>'
             f'<section class="schede-t"><h2>{len(PRODOTTI)} prodotti da conoscere</h2><p>Cosa sono, quando si trovano, come si riconoscono e come si usano.</p>{schede}</section>'
             f'<p class="piccolo crediti-t">Elenco: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, prodotti agroalimentari tradizionali {ANNO}</a>. Confini delle regioni: ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>, da openpolis, semplificati.</p></div>'
-            + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA + SCRIPT_STAGIONE)
+            + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA + SCRIPT_STAGIONE + conta('index'))
 
 
 def in_home():
@@ -214,7 +214,7 @@ def pagina_regione(r):
             f'<section class="chi-t"><p class="occhiello">Chi li fa</p><h2>Ne produci uno tu?</h2><p>Mandaci un campione: se ci convince, entri nella rete e i ristoranti ti trovano.</p>'
             '<div class="btns"><a class="btn verde" href="../produttori.html#candidati">Candidati →</a></div></section>'
             '<p class="cerchi-t">Cerchi un prodotto per la tua cucina? <a href="../cucine.html#richiesta">Dicci cosa ti serve →</a></p>'
-            f'<p class="piccolo crediti-t">Fonti: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, elenco dei prodotti agroalimentari tradizionali, 26ª revisione, febbraio {ANNO}</a>; registro delle DOP e IGP, solo cibo (senza vini e distillati), dicembre {ANNO}. Alcune DOP e IGP valgono per più regioni.{nota}</p></div>' + SCRIPT_REGIONE)
+            f'<p class="piccolo crediti-t">Fonti: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, elenco dei prodotti agroalimentari tradizionali, 26ª revisione, febbraio {ANNO}</a>; registro delle DOP e IGP, solo cibo (senza vini e distillati), dicembre {ANNO}. Alcune DOP e IGP valgono per più regioni.{nota}</p></div>' + SCRIPT_REGIONE + conta(slug))
 
 
 def chi_lo_fa(p, rete):
@@ -223,7 +223,22 @@ def chi_lo_fa(p, rete):
         return (f'<section class="chi-t"><p class="occhiello">Chi lo fa</p><h2>{d["nome"]}</h2><p>{d["comune"]}. Assaggiato da noi.</p>'
                 f'<div class="btns"><a class="btn verde" href="../produttori/{d["slug"]}.html">Conosci il produttore →</a></div></section>')
     return ('<section class="chi-t"><p class="occhiello">Chi lo fa</p><h2>Lo produci tu?</h2><p>Questo posto è per un piccolo produttore. Mandaci un campione: se ci convince, qui ci sarà il tuo nome.</p>'
-            '<div class="btns"><a class="btn verde" href="../produttori.html#candidati">Candidati →</a></div></section>')
+            f'<div class="btns"><a class="btn verde" href="{modulo("produttori", p)}#candidati">Candidati →</a></div></section>')
+
+
+def modulo(pagina, p):
+    """L'indirizzo del modulo con il prodotto già scritto (lo legge DAL_PRODOTTO in pagine.py)."""
+    return f'../{pagina}.html?prodotto={quote(p["nome"])}&amp;da={p["slug"]}'
+
+
+def conta(voce):
+    """Visite senza cookie né dati personali: conta.php somma un numero al mese."""
+    return f'<script>try{{navigator.sendBeacon("../conta.php?p=tipici-{voce}")}}catch(e){{}}</script>'
+
+
+def cosa_chiedere(p):
+    """«chiedi» (facoltativo): le domande da fare a chi lo vende, per chi compra per una cucina."""
+    return f'<section><h2>Se lo compri per la cucina</h2><ul class="usi-t">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["chiedi"])}</ul></section>' if p.get('chiedi') else ''
 
 
 def pagina_prodotto(p, rete):
@@ -244,7 +259,8 @@ def pagina_prodotto(p, rete):
             f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
             f'<section><h2>In cucina</h2><ul class="usi-t">{usi}</ul></section>'
             f'<section><h2>Come si riconosce</h2><p>{p["riconosci"]}</p>{legami}</section>'
-            f'{chi_lo_fa(p, rete)}'
-            f'<p class="cerchi-t">Lo vuoi nella tua cucina? <a href="../cucine.html#richiesta">Dicci cosa ti serve →</a></p>'
+            f'{cosa_chiedere(p)}{chi_lo_fa(p, rete)}'
+            f'<section class="voglio-t"><h2>Hai un ristorante o un hotel?</h2><p>Diccelo: {"ti mettiamo in contatto con chi lo fa." if p.get("chi") else "cerchiamo il produttore giusto e ti scriviamo quando arriva."}</p>'
+            f'<div class="btns"><a class="btn" href="{modulo("cucine", p)}#richiesta">Lo voglio in cucina →</a></div></section>'
             f'<section><h2>Assaggia anche</h2><div class="altri-t">{"".join(carta(x) for x in altri)}</div><p class="tutti-t"><a href="{regione}.html">Tutti i prodotti tipici {di} →</a></p></section>'
-            f'<p class="piccolo crediti-t">Fonti: {fonti}. Scritta con l\'aiuto dell\'intelligenza artificiale, su queste fonti.{slow}</p></div>')
+            f'<p class="piccolo crediti-t">Fonti: {fonti}. Scritta con l\'aiuto dell\'intelligenza artificiale, su queste fonti.{slow}</p></div>' + conta(p['slug']))

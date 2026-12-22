@@ -130,6 +130,10 @@ def gettoni(*voci):
 
 PATTI = gettoni('Adesione gratuita', 'Fatturi tu, incassi tu', 'Margine solo con accordo scritto', 'Nessuna vendita promessa', 'Solo materie prime italiane')
 
+# Chi arriva da una scheda di «L'Italia da assaggiare» (?prodotto=Nome&da=slug) trova il prodotto già scritto nel modulo.
+DAL_PRODOTTO = ('<script>(function(){var q=new URLSearchParams(location.search),n=(q.get("prodotto")||"").slice(0,80),d=q.get("da")||"",f=document.querySelector("form.form");'
+                'if(!f)return;if(n&&!f.prodotti.value)f.prodotti.value=n;if(/^[a-z0-9-]{1,80}$/.test(d))f.arrivo.value=d})();</script>')
+
 CTA = ('<section class="sez verde-b"><div class="wrap fascia"><h2>Produci o compri? Inizia da qui.</h2>'
        '<div class="btns">' + btn('produttori.html#candidati', 'Candidati', 'miele') + btn('cucine.html#richiesta', 'Cerca produttori', '') + '</div></div></section>')
 
@@ -222,17 +226,18 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
        '<p class="grande">Chi sei, cosa fai, dove sei. E un QR da mettere su etichette, cassette e menu.</p>'
        + gettoni('La scriviamo insieme', 'Prodotti assaggiati uno per uno', 'Solo se la approvi', 'La togli quando vuoi')
        + '<p style="margin-top:28px"><a href="produttori/la-libellula.html">Guarda una vetrina vera: La Libellula – Chicche di riso →</a></p>' + '</div>' + PASSAPORTO + '</div>')
- + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Ci mandi i campioni', 'Li assaggiamo e guardiamo etichetta e lotto.'), ('Esce la tua pagina', 'La scriviamo insieme, con il tuo QR e i prodotti che ci hanno convinto. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
-   '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore">'
+ + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Ci mandi un campione', 'Lo assaggiamo e guardiamo etichetta e lotto. Prima non ti chiediamo altro.'), ('Esce la tua pagina', 'Se ci convince, ci dai listino e consegne e la scriviamo insieme, con il tuo QR. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
+   '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
    '<label>Azienda<input type="text" name="azienda" required maxlength="120" autocomplete="organization"></label>'
    '<label>Referente<input type="text" name="referente" required maxlength="120" autocomplete="name"></label>'
    '<label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>'
    '<label>Comune<input type="text" name="comune" required maxlength="120"></label>'
+   '<label class="full">Il tuo telefono (facoltativo)<input type="tel" name="telefono" maxlength="40" autocomplete="tel" placeholder="Se preferisci che ti chiamiamo"></label>'
    '<label class="full">Cosa produci<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. pecorino stagionato, ricotta"></textarea></label>'
    '<label class="full">Come consegni oggi<select name="consegna"><option>Consegno io, con mezzo mio</option><option>Uso un corriere</option><option>Vendo solo in azienda o al mercato</option></select></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Aderire è gratuito, non mi impegna e non promette vendite. Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
-   '<button class="btn verde full" type="submit">Invia la candidatura →</button></form></div></div>', cls='verde-b', occhiello='Candidatura', h2='Candidati alla rete', ident='candidati')
+   '<button class="btn verde full" type="submit">Invia la candidatura →</button></form></div></div>' + DAL_PRODOTTO, cls='verde-b', occhiello='Candidatura', h2='Candidati alla rete', ident='candidati')
  + sez(faq(('Quanto costa?', 'Niente. E puoi uscire quando vuoi.'),
            ('Mi garantite vendite?', 'No. Scelgono le cucine: noi ti presentiamo bene.'),
            ('Come guadagnate?', 'Oggi niente: la vetrina è gratuita. Un eventuale margine sugli ordini, solo con un accordo scritto con te.'),
@@ -262,7 +267,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
        '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Pienza (SI)</small></div></div>')
  + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
-   '<div class="modulo"><form class="form" action="invia.php" method="post">'
+   '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
    '<fieldset class="full radio"><legend>Vorrei</legend><label><input type="radio" name="tipo" value="campione" checked> un campione</label><label><input type="radio" name="tipo" value="ordine"> ordinare</label></fieldset>'
    '<label>Azienda o locale<input type="text" name="nome_locale" required maxlength="120"></label>'
@@ -272,7 +277,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
    '<label class="full">Prodotti che cerchi<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. olio in latta, pecorino, legumi"></textarea></label>'
    '<label class="full">Zona di consegna<input type="text" name="zona" required maxlength="160" placeholder="Es. Roma, Trastevere"></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
-   '<button class="btn verde full" type="submit">Invia la richiesta →</button></form></div></div>', cls='verde-b', occhiello='Richiesta', h2='Dicci cosa ti serve', ident='richiesta')
+   '<button class="btn verde full" type="submit">Invia la richiesta →</button></form></div></div>' + DAL_PRODOTTO, cls='verde-b', occhiello='Richiesta', h2='Dicci cosa ti serve', ident='richiesta')
  + sez(faq(('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
            ('Devo lasciare il mio distributore?', 'No. Ti diamo quello che lui non ha.'),
            ('Come si paga?', 'A fattura, al produttore.'),
@@ -332,17 +337,17 @@ scrivi('chi-siamo', 'Chi siamo: appassionati del cibo vero | Filo Corto',
 
 # ---------------- PER CONSORZI E TERRITORI ----------------
 enti = (capo('Per i territori', 'Portiamo i vostri produttori <em>nelle cucine.</em>',
-             'Consorzi, GAL, biodistretti, comuni, mercati contadini: se rappresentate piccoli produttori, possiamo lavorare insieme. Senza costi.',
+             'Consorzi, GAL, biodistretti, Comuni, Pro Loco, mercati contadini, gruppi di acquisto: se conoscete piccoli produttori, possiamo lavorare insieme. Senza costi.',
              '<div class="btns" style="margin-top:8px"><a class="btn verde" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">Scriveteci →</a></div>')
  + fascia_foto('civita', 'Civita di Bagnoregio, in provincia di Viterbo')
- + sez('<div class="due"><div class="riquadro"><h3>Cosa mettiamo noi</h3>' + punti('Una pagina per ogni produttore, con il suo QR', 'Il check-up in azienda, gratuito per i primi produttori', '<a href="territori/">Una pagina dedicata al territorio</a>', '<a href="guide/">Guide gratuite</a> per vendere alla ristorazione') +
+ + sez('<div class="due"><div class="riquadro"><h3>Cosa mettiamo noi</h3>' + punti('Una pagina per ogni produttore, con il suo QR', 'Il check-up in azienda, gratuito per i primi produttori', '<a href="territori/">Una pagina dedicata al territorio</a>', '<a href="prodotti-tipici/">I prodotti tipici della vostra regione</a>, da collegare al vostro sito', '<a href="guide/">Guide gratuite</a> per vendere alla ristorazione') +
        '</div><div class="riquadro m"><h3>Cosa chiediamo</h3>' + punti('Far conoscere la rete ai vostri produttori', 'Dirci quali prodotti raccontano il territorio', 'Nessun contributo economico') + '</div></div>'
        + gettoni('Nessun costo', 'Fattura diretta del produttore', 'Nessuna vendita promessa', 'Solo materie prime italiane'), cls='bianca')
- + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>Raccogliamo le prime adesioni</span></div><div><b>Cerchiamo</b><span>Un primo territorio con cui partire</span></div><div><b>Poi</b><span>Assaggi, pagine dei produttori, cucine</span></div></div>'
-       '<p class="piccolo" style="margin-top:16px">Siamo all\'inizio e lo diciamo: i primi produttori sono in rete.</p>', occhiello='A che punto siamo', h2='Un territorio per cominciare')
+ + sez('<div class="tappe"><div class="ora"><b>Oggi</b><span>I primi produttori e i primi territori sono online</span></div><div><b>Cerchiamo</b><span>Il prossimo territorio: può essere il vostro</span></div><div><b>Insieme</b><span>Assaggi, pagine dei produttori, cucine</span></div></div>'
+       , occhiello='A che punto siamo', h2='Il prossimo territorio')
  + sez('<div class="fascia"><h2>Lavoriamo insieme?</h2><a class="btn miele" href="mailto:info@ilfilocorto.it?subject=Filo%20Corto%20e%20il%20nostro%20territorio">info@ilfilocorto.it →</a></div>', cls='verde-b'))
 scrivi('enti', 'Per consorzi, GAL e territori | Filo Corto',
-       'Consorzi, GAL, biodistretti, comuni e mercati contadini: portiamo i piccoli produttori del territorio nelle cucine di ristoranti, bar e hotel. Senza costi.', enti)
+       'Consorzi, GAL, Comuni, Pro Loco e gruppi di acquisto: portiamo i piccoli produttori del territorio nelle cucine di ristoranti e hotel. Senza costi.', enti)
 
 # ---------------- DOMANDE ----------------
 FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
@@ -383,7 +388,7 @@ PROVA = [
  ('Puoi lasciare un campione gratuito a una cucina?', 'Campione', 'Lo chef decide assaggiando. Prepara un formato piccolo da lasciare, con la scheda del prodotto.', ''),
  ('Hai deciso come farti pagare: fattura e tempi?', 'Pagamenti', 'Scrivi nel listino i tempi di pagamento e le coordinate. Patti chiari dal primo ordine.', 'guide/vendere-ai-ristoranti.html'),
 ]
-FRASI = ['Hai le carte in regola per presentarti. Candidati: il prossimo passo è la scheda di adesione.',
+FRASI = ['Hai le carte in regola per presentarti. Candidati: il prossimo passo è il campione.',
          'Ti manca poco. Sistema i punti qui sotto e candidati: il check-up serve anche a questo.',
          'C\'è da lavorare, ed è normale. Parti dai punti qui sotto: sono in ordine di importanza.']
 prova_js = ('<script>(function(){var D=' + json.dumps([list(v) for v in PROVA], ensure_ascii=False) + ',F=' + json.dumps(FRASI, ensure_ascii=False) + ';'

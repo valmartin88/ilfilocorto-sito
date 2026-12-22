@@ -5,7 +5,7 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 
 ## I tre lavori
 
-1. **Una pagina nuova** – martedì e venerdì fino al 31/01/2027, poi solo il martedì.
+1. **Una pagina nuova** – ogni martedì. **Tre schede della mappa rinforzate** – ogni venerdì (dal 23/12/2026, vedi `mappa-da-rinforzare.md`).
    Prende la prima riga `da fare` di `scaletta.md`, controlla i fatti sulle fonti, scrive la pagina, costruisce il sito,
    aggiorna scaletta e registro, pubblica. In coda fa il controllo di salute (sotto).
 2. **Contatti da proporre** – ogni mercoledì. Cerca nuovi produttori e «moltiplicatori» (consorzi, GAL, biodistretti,
@@ -77,6 +77,13 @@ Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se 
 - Leggere Search Console e annotare le ricerche nel registro.
 - Inviare le email approvate dalla casella di Filo Corto.
 - Accorciare l'intervallo con cui il server scarica l'archivio.
+
+## Visite, clic e moduli (dal 23/12/2026)
+
+`conta.php` conta anche le pagine della mappa, i clic verso candidatura, richiesta e WhatsApp; `invia.php` conta i moduli arrivati e quali prodotti chiedono le cucine.
+Tutto in https://ilfilocorto.it/conta.php?stato=1 : il resoconto mensile riporta a Val anche questi numeri. «Prodotti chiesti dalle cucine» serve per gli inviti ai produttori.
+
+Ingresso dei produttori: candidatura, campione, assaggio, POI la scheda di adesione (`scheda.html`). Prima dell'assaggio non si chiede la scheda.
 
 ## Visite alle pagine dei produttori
 
