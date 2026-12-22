@@ -147,6 +147,7 @@ def pagina_regione(r):
 
     def riga(n, segno=''):
         p = scheda_di(n, r)
+        n = escape(n, quote=False)
         return f'<li>{segno}' + (f'<a href="{p["slug"]}.html">{n}</a>' if p else n) + '</li>'
     marchi = ''.join(riga(n, f'<b class="marchio-t">{"DOP" if t == "D" else "IGP"}</b>') for t, n in dop)
     gruppi = ''.join(f'<details class="gruppo-t"><summary><h3>{c}</h3><small>{len(v)}</small></summary><ul class="nomi-t">{"".join(riga(n) for n in v)}</ul></details>' for c, v in pat.items())
