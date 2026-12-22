@@ -494,3 +494,42 @@ ul.voti i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(v
 .foto-coppia{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 34px}
 .foto-coppia .foto-art{margin:0}
 @media (max-width:640px){.foto-coppia{grid-template-columns:1fr}}
+
+/* «Chiedilo allo chef» (strumenti/chef.py): un cibo, quattro risposte */
+.capo-c{padding-bottom:30px}
+.cerca-c{width:100%;max-width:760px}.cerca-c[hidden]{display:none}
+.cerca-c input{width:100%;min-height:56px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:500 17px var(--f);-webkit-appearance:none;appearance:none}
+.cerca-c input:focus{outline:2px solid var(--verde);outline-offset:2px}
+.scelta-c{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%;max-width:760px}
+.scelta-c a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border:1.5px solid var(--linea);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none}
+.scelta-c a[hidden],.cibo[hidden],.parte-c[hidden],.persone[hidden]{display:none}
+.scelta-c a:hover{border-color:var(--verde)}
+.scelta-c a[aria-current]{background:var(--verde-tenue);border-color:var(--verde);color:var(--verde)}
+.scelta-c svg{color:var(--verde);width:44px;height:44px}
+.cibi{max-width:760px;padding-bottom:clamp(48px,7vw,84px)}
+.cibo{scroll-margin-top:96px}
+.cibo h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:16px}
+.domande-c{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.domande-c a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border-radius:14px;background:var(--tenue);color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.2;text-align:center;text-decoration:none}
+.domande-c a:hover{background:var(--linea)}
+.domande-c a[aria-current]{background:var(--verde);color:#fff}
+.parte-c{scroll-margin-top:96px;margin-bottom:26px}
+.js .parte-c h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.righe-c{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.righe-c li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.righe-c span{font-size:17px;line-height:1.35}
+.righe-c b{font-weight:650;font-size:21px;line-height:1.1;text-align:right;letter-spacing:-.015em;color:var(--verde)}
+.righe-c b.n{font-size:32px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.righe-c small{display:block;margin-top:4px;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.25;color:var(--grigio);max-width:150px;margin-left:auto}
+.quali li{grid-template-columns:minmax(110px,.8fr) 1.2fr}.quali b{text-align:left;font-size:17.5px;line-height:1.3;letter-spacing:-.005em}.quali span{color:var(--testo)}
+.nota-c{margin-top:16px;color:var(--testo)}
+.persone{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--tenue);margin-bottom:10px;font-weight:600}
+.persone div{display:flex;align-items:center;gap:6px}
+.persone output{min-width:52px;text-align:center;font-weight:650;font-size:28px;letter-spacing:-.02em}
+.persone button{min-width:46px;height:46px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:600 18px/1 var(--f);cursor:pointer}
+.persone p{grid-column:1/-1;display:flex;gap:8px}.persone p button{flex:1;min-width:0;height:44px;border-color:transparent;font-size:16px}
+.persone p button[aria-pressed=true]{background:var(--ink);color:#fff}
+.coppie{display:grid;gap:12px}.coppie div{border:1px solid var(--linea);border-radius:var(--r);padding:18px 20px}
+.coppie h4{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-.015em;line-height:1.2}.coppie p{color:var(--testo)}
+.rete-c{padding-top:4px;color:var(--testo)}.rete-c a{font-weight:600;white-space:nowrap}
+@media (max-width:640px){.scelta-c{grid-template-columns:repeat(3,1fr);gap:8px}.scelta-c a{font-size:15px;padding:11px 4px 10px}.scelta-c svg{width:38px;height:38px}.domande-c{grid-template-columns:1fr 1fr}.capo-c{gap:16px}}

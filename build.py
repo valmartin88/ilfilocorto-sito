@@ -21,7 +21,7 @@ sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '25'
+CSS_V = '26'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -30,7 +30,7 @@ EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'Ima
 STORICHE = []   # le 5 guide del 25/11 stavano solo sul server: dal 28/11 sono in src/guide come le altre
 # File che stanno solo sul server (non nel repository): il controllo dei collegamenti li considera presenti.
 SOLO_SERVER = {'guide/' + s + '.html' for s, _, _ in STORICHE} | {'fonts/archivo.woff2', 'fonts/manrope.woff2'}
-PAGINE_FISSE = ['', 'produttori.html', 'cucine.html', 'come-funziona.html', 'check-up.html', 'prova.html', 'riga-menu.html', 'guide/', 'domande.html', 'chi-siamo.html', 'filo-doro.html', 'enti.html', 'privacy.html']
+PAGINE_FISSE = ['', 'produttori.html', 'cucine.html', 'come-funziona.html', 'check-up.html', 'prova.html', 'riga-menu.html', 'chiedilo-allo-chef.html', 'guide/', 'domande.html', 'chi-siamo.html', 'filo-doro.html', 'enti.html', 'privacy.html']
 
 LOGO = '<svg width="46" height="46" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="38" r="16.85" fill="#F2F4F0" stroke="#E8692C" stroke-width="6.3"/><circle cx="30" cy="38" r="5.85" fill="#12302B"/><path d="M30 21 C 30 11, 37 5, 48 5 C 48 15, 41 21, 30 21 Z" fill="#2f5d3a"/></svg>'
 ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Filo Corto', 'url': URL, 'logo': URL + 'icona.png', 'email': 'info@ilfilocorto.it', 'areaServed': 'Italia',
@@ -377,6 +377,7 @@ def controlla():
 
 def costruisci():
     runpy.run_path(str(RADICE / 'strumenti/pagine.py'))   # riscrive src/pagine/ dalle pagine principali
+    runpy.run_path(str(RADICE / 'strumenti/chef.py'), run_name='__main__')   # la pagina «Chiedilo allo chef»
     nuove = carica('guide', lambda g: (g.get('data', ''), g['slug']))[::-1]   # stessa data: ordine fisso
     zone = carica('territori', lambda d: d['h1'])
     piatti = carica('cucine', lambda d: d['h1'])
