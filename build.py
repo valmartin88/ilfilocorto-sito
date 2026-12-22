@@ -23,7 +23,7 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '28'
+CSS_V = '29'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -315,9 +315,16 @@ def riquadro_assaggi(d):
             'Voti medi da 1 a 5, dati da un gruppo di professionisti del settore.</p>' + carte + '</section>')
 
 def consigli_chef(d):
-    """chef (facoltativo): «Titolo | testo», separati da «;;». Porzioni, cottura, resa: li approva Val. Niente prezzi: solo come si calcola il costo a porzione."""
-    voci = [[y.strip() for y in x.split('|', 1)] for x in d.get('chef', '').split(';;') if x.strip()]
-    return ('<section class="chef-p"><h2>I consigli dello chef</h2><ul class="usi-t">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in voci) + '</ul></section>') if voci else ''
+    """chef (facoltativo): «Prodotto | numero | a cosa si riferisce | consiglio», separati da «;;». Dosi e cotture: con fonte, e le approva Val. Niente prezzi."""
+    voci = [[y.strip() for y in x.split('|', 3)] for x in d.get('chef', '').split(';;') if x.strip()]
+    if not voci:
+        return ''
+    def cifra(n):
+        valore, _, unita = n.rpartition(' ')
+        return f'{valore.replace("-", "–")}<small>{unita}</small>'
+    carte = ''.join(f'<li><h3>{nome}</h3><p class="cifra-c">{cifra(n)}</p><p class="per-c">{per}</p><p class="come-c">{come}</p></li>' for nome, n, per, come in voci)
+    return ('<section class="sez chef-p"><div class="wrap"><div class="testa"><p class="occhiello">In cucina</p><h2>I consigli dello chef</h2></div>'
+            f'<ul class="dosi n{len(voci)}">{carte}</ul></div></section>')
 
 
 def produttori(elenco):
@@ -345,12 +352,12 @@ def produttori(elenco):
                  f'<p class="occhiello">{d.get("categoria", "")} · {d.get("zona", "")}</p><h1>{d["nome"]}</h1><p class="grande">{d["breve"]}</p>')
         conta = f'<script>try{{navigator.sendBeacon("../conta.php?p={d["slug"]}")}}catch(e){{}}</script>'   # visite: senza cookie né dati personali
         corpo = (conta + '<div class="wrap">' + (f'<div class="capo con-foto"><div class="capo-t">{testa}</div>{copertina}</div>' if foto else f'<div class="capo">{testa}</div>') + '</div><div class="filo"></div>'
-                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{consigli_chef(d)}{galleria}</div>'
+                 f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
                  f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
                  '<div class="wrap"><div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
-                 'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + cta('../'))
+                 'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + consigli_chef(d) + cta('../'))
         (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', d.get('titolo') or f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,
                                                                og=(URL + 'produttori/foto/' + foto[0][0]) if foto else None), encoding='utf-8')
     indice('produttori/', 'I produttori della rete', 'Produttori italiani per ristoranti: la rete | Filo Corto',

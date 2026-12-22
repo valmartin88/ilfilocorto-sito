@@ -556,8 +556,6 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .chi-t .btns{margin-top:20px}
 .cerchi-t{margin-top:20px}
 .voglio-t .btns{margin-top:16px}
-.chef-p{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--linea)}
-.chef-p h2{font-size:28px;margin-bottom:14px}
 .condividi-t{margin-top:22px}
 .stagione-t{margin-top:clamp(48px,6vw,80px)}.stagione-t .griglia-t{margin-top:16px}
 .stagione-t[hidden]{display:none}
@@ -569,3 +567,42 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
   .carta-t,.griglia-t .carta-t{grid-template-columns:84px 1fr;gap:16px}.carta-t img,.senza-t,.griglia-t .carta-t img,.griglia-t .senza-t{width:84px;height:84px}
   .griglia-t,.nomi-t{grid-template-columns:1fr;columns:1}.regioni-t{column-gap:20px}}
 @media (min-width:641px) and (max-width:960px){.griglia-t{grid-template-columns:1fr 1fr}.nomi-t{columns:2}}
+
+/* I consigli dello chef (vetrine): la dose grande, il consiglio sotto */
+.dosi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dosi.n4{grid-template-columns:repeat(4,1fr)}
+.dosi li{background:#fff;border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column}
+.dosi h3{font-size:17px;line-height:1.25;margin:0 0 20px}.dosi.n4 h3{min-height:2.5em}
+.dosi p{margin:0}
+.cifra-c{font-weight:650;font-size:54px;line-height:1;letter-spacing:-.04em;color:var(--verde);white-space:nowrap}
+.dosi.n4 .cifra-c{font-size:42px}
+.cifra-c small{font-size:.42em;letter-spacing:0;margin-left:5px}
+.dosi .per-c{margin-top:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.dosi .come-c{margin-top:18px;padding-top:18px;border-top:1px solid var(--linea);font-size:16px;line-height:1.5;color:var(--testo)}
+@media (max-width:1080px){.dosi,.dosi.n4{grid-template-columns:1fr 1fr}.dosi.n4 .cifra-c{font-size:54px}}
+@media (max-width:640px){.dosi,.dosi.n4{grid-template-columns:1fr;gap:14px}.dosi li{padding:22px 22px 24px}.dosi h3{min-height:0;margin-bottom:14px}}
+
+/* Moduli di candidatura e richiesta: testata, tasti da scegliere, campi più comodi */
+.modulo.ricco{padding:0;gap:0;overflow:hidden}
+.testa-m{padding:28px 36px 24px;border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+.testa-m b{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.02em}
+.testa-m span{font-size:16px;color:var(--testo)}
+.ricco .form{padding:28px 36px 36px;gap:22px 16px;grid-template-columns:1fr 1fr}
+.ricco .form label{font-size:15px;gap:8px}
+.ricco .form label i{font-style:normal;font-weight:400;color:var(--grigio)}
+.ricco .form input:not([type=radio]):not([type=checkbox]),.ricco .form select,.ricco .form textarea{padding:14px 16px;border-color:#8f938c;border-radius:12px;font-size:17px}
+.ricco .form input:not([type=radio]):not([type=checkbox]),.ricco .form select{height:54px}
+.ricco .form textarea{resize:vertical;min-height:84px}
+.ricco .form .check{font-size:15px;gap:12px}
+.ricco .riga-m{height:1px;background:var(--linea);margin:4px 0}
+.ricco .form button.full{min-height:58px;font-size:18px}
+.scelte{border:0;margin:0;padding:0;min-width:0}
+.scelte legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
+.scelte>div{display:flex;flex-wrap:wrap;gap:10px}
+.ricco .form .scelte label{position:relative;display:block;cursor:pointer}
+.scelte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scelte span{display:flex;align-items:center;min-height:46px;padding:8px 20px;border:1px solid #8f938c;border-radius:999px;font-size:16px;font-weight:500;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.scelte label:hover span{border-color:var(--verde)}
+.scelte input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+.scelte input:focus-visible+span{box-shadow:0 0 0 3px rgba(47,93,58,.3)}
+@media (max-width:700px){.testa-m{padding:24px 22px 20px}.ricco .form{padding:24px 22px 26px;grid-template-columns:1fr;gap:18px}}

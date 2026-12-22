@@ -128,6 +128,16 @@ def gettoni(*voci):
     return '<ul class="gettoni">' + ''.join(f'<li>{v}</li>' for v in voci) + '</ul>'
 
 
+def testa_modulo(titolo, testo):
+    return f'<div class="testa-m"><b>{titolo}</b><span>{testo}</span></div>'
+
+
+def scelte(nome, titolo, voci, scelta=None):
+    """Scelta a tasti: voci = [(valore inviato, testo)]."""
+    return (f'<fieldset class="full scelte"><legend>{titolo}</legend><div>'
+            + ''.join(f'<label><input type="radio" name="{nome}" value="{v}" required{" checked" if v == scelta else ""}><span>{t}</span></label>' for v, t in voci) + '</div></fieldset>')
+
+
 PATTI = gettoni('Adesione gratuita', 'Fatturi tu, incassi tu', 'Margine solo con accordo scritto', 'Nessuna vendita promessa', 'Solo materie prime italiane')
 
 # Chi arriva da una scheda di «L'Italia da assaggiare» (?prodotto=Nome&da=slug) trova il prodotto già scritto nel modulo.
@@ -226,16 +236,17 @@ prod = (capo('Produttori', 'Produci un prodotto vero? <em>Fatti trovare.</em>',
        '<p class="grande">Chi sei, cosa fai, dove sei. E un QR da mettere su etichette, cassette e menu.</p>'
        + gettoni('La scriviamo insieme', 'Prodotti assaggiati uno per uno', 'Solo se la approvi', 'La togli quando vuoi')
        + '<p style="margin-top:28px"><a href="produttori/la-libellula.html">Guarda una vetrina vera: La Libellula – Chicche di riso →</a></p>' + '</div>' + PASSAPORTO + '</div>')
- + sez('<div class="due"><div>' + passi(('Ti candidi', '2 minuti, qui accanto.'), ('Ci mandi un campione', 'Lo assaggiamo e guardiamo etichetta e lotto. Prima non ti chiediamo altro.'), ('Esce la tua pagina', 'Se ci convince, ci dai listino e consegne e la scriviamo insieme, con il tuo QR. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
-   '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore"><input type="hidden" name="arrivo" value="">'
+ + sez('<div class="due"><div>' + passi(('Ti candidi', 'Con questo modulo, in due minuti.'), ('Ci mandi un campione', 'Lo assaggiamo e guardiamo etichetta e lotto. Prima non ti chiediamo altro.'), ('Esce la tua pagina', 'Se ci convince, ci dai listino e consegne e la scriviamo insieme, con il tuo QR. Esce solo se la approvi.')) + '<p class="piccolo" style="margin-top:14px">Per <a href="filo-doro.html">il filo d\'oro</a> la visita in azienda viene dopo: è gratuita e la proponiamo noi.</p><p style="margin-top:18px">Oppure scrivi a <a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a></p></div>'
+   '<div class="modulo ricco">' + testa_modulo('La tua candidatura', 'Due minuti. Gratis e senza impegno.') + '<form class="form" action="invia.php" method="post"><input type="hidden" name="tipo" value="produttore"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
+   '<label class="full">Cosa produci<textarea name="prodotti" rows="2" required maxlength="2000" placeholder="Es. pecorino stagionato, ricotta"></textarea></label>'
    '<label>Azienda<input type="text" name="azienda" required maxlength="120" autocomplete="organization"></label>'
-   '<label>Referente<input type="text" name="referente" required maxlength="120" autocomplete="name"></label>'
-   '<label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>'
    '<label>Comune<input type="text" name="comune" required maxlength="120"></label>'
-   '<label class="full">Il tuo telefono (facoltativo)<input type="tel" name="telefono" maxlength="40" autocomplete="tel" placeholder="Se preferisci che ti chiamiamo"></label>'
-   '<label class="full">Cosa produci<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. pecorino stagionato, ricotta"></textarea></label>'
-   '<label class="full">Come consegni oggi<select name="consegna"><option>Consegno io, con mezzo mio</option><option>Uso un corriere</option><option>Vendo solo in azienda o al mercato</option></select></label>'
+   + scelte('consegna', 'Come consegni oggi', [('Consegno io, con mezzo mio', 'Con mezzo mio'), ('Uso un corriere', 'Con corriere'), ('Vendo solo in azienda o al mercato', 'Solo in azienda o al mercato')]) +
+   '<div class="full riga-m"></div>'
+   '<label class="full">Il tuo nome<input type="text" name="referente" required maxlength="120" autocomplete="name"></label>'
+   '<label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>'
+   '<label><span>Telefono <i>facoltativo</i></span><input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Aderire è gratuito, non mi impegna e non promette vendite. Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
    '<button class="btn verde full" type="submit">Invia la candidatura →</button></form></div></div>' + DAL_PRODOTTO, cls='verde-b', occhiello='Candidatura', h2='Candidati alla rete', ident='candidati')
  + sez(faq(('Quanto costa?', 'Niente. E puoi uscire quando vuoi.'),
@@ -267,15 +278,16 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
        '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Pienza (SI)</small></div></div>')
  + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
-   '<div class="modulo"><form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
+   '<div class="modulo ricco">' + testa_modulo('La tua richiesta', 'Il campione è gratis. Rispondiamo per email.') + '<form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
-   '<fieldset class="full radio"><legend>Vorrei</legend><label><input type="radio" name="tipo" value="campione" checked> un campione</label><label><input type="radio" name="tipo" value="ordine"> ordinare</label></fieldset>'
+   + scelte('tipo', 'Vorrei', [('campione', 'Un campione'), ('ordine', 'Ordinare')], 'campione') +
+   '<label class="full">Prodotti che cerchi<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. olio in latta, pecorino, legumi"></textarea></label>'
+   '<label class="full">Zona di consegna<input type="text" name="zona" required maxlength="160" placeholder="Es. Roma, Trastevere"></label>'
+   '<div class="full riga-m"></div>'
    '<label>Azienda o locale<input type="text" name="nome_locale" required maxlength="120"></label>'
    '<label>Tipo<select name="tipo_locale"><option>Ristorante</option><option>Hotel</option><option>Catering</option><option>Bar</option><option>Azienda alimentare</option><option>Altro</option></select></label>'
    '<label>Referente<input type="text" name="referente" required maxlength="120" autocomplete="name"></label>'
    '<label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>'
-   '<label class="full">Prodotti che cerchi<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. olio in latta, pecorino, legumi"></textarea></label>'
-   '<label class="full">Zona di consegna<input type="text" name="zona" required maxlength="160" placeholder="Es. Roma, Trastevere"></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
    '<button class="btn verde full" type="submit">Invia la richiesta →</button></form></div></div>' + DAL_PRODOTTO, cls='verde-b', occhiello='Richiesta', h2='Dicci cosa ti serve', ident='richiesta')
  + sez(faq(('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
