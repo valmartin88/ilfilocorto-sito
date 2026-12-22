@@ -166,7 +166,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
           '<footer class="piede"><div class="wrap">', '<div class="col">',
           '<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.</p></div>',
           f'<div><h3>Produttori</h3><a href="{r}produttori.html">Entra nella rete</a>{rete}<a href="{r}check-up.html">Il check-up</a><a href="{r}filo-doro.html">Il filo d’oro</a><a href="{r}prova.html">Sei pronto? Fai la prova</a><a href="{r}guide/">Guide per vendere ai ristoranti</a><a href="{r}territori/">Territori</a></div>',
-          f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
+          f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}prodotti-tipici/">Prodotti tipici, regione per regione</a><a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
           f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
           '<div class="fine"><span>Un progetto <a href="https://sicurofood.com" rel="noopener">SicuroFood</a></span><span>© 2026 Filo Corto</span></div>',
           '</div></footer>', SCRIPT + '</body>', '</html>', '']
@@ -349,12 +349,19 @@ def prodotti_tipici(rete):
     cartella = RADICE / 'site' / base
     cartella.mkdir(parents=True, exist_ok=True)
     (cartella / 'index.html').write_text(pagina(base + 'index.html', 'Prodotti tipici italiani: la mappa per regione | Filo Corto',
-        'La mappa dei prodotti tipici italiani: tocca una regione e scopri cosa sono, quando si trovano, come si usano e chi li fa.', tipici.pagina_mappa(), r='../',
+        'Tutti i prodotti tipici italiani, regione per regione: l\'elenco completo 2026 con DOP, IGP e prodotti tradizionali, la ricerca e le schede.', tipici.pagina_mappa(), r='../',
         schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base))]), encoding='utf-8')
+    (cartella / 'elenco.json').write_text(tipici.dati_ricerca(), encoding='utf-8')
+    for regione, (slug, di, _) in tipici.REGIONI.items():
+        percorso = base + slug + '.html'
+        n, d = tipici.quanti(regione), len(tipici.ELENCO[regione]['dop'])
+        (cartella / (slug + '.html')).write_text(pagina(percorso, f'Prodotti tipici {di}: elenco completo {tipici.ANNO} | Filo Corto',
+            f'Tutti i prodotti tipici {di}: {n} prodotti tradizionali e {d} tra DOP e IGP, divisi per tipo. Formaggi, salumi, pane, dolci, verdure e altro.', tipici.pagina_regione(regione), r='../',
+            schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (regione, URL + percorso))]), encoding='utf-8')
     for p in tipici.PRODOTTI:
         percorso = base + p['slug'] + '.html'
         testo = pagina(percorso, p['titolo'] + ' | Filo Corto', p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True,
-                       schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (p['nome'], URL + percorso))])
+                       schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (p['regione'], URL + base + tipici.REGIONI[p['regione']][0] + '.html'), (p['nome'], URL + percorso))])
         if p.get('pagina'):   # c'è già una pagina più completa: per Google vale quella
             testo = testo.replace(f'<link rel="canonical" href="{URL}{percorso}">', f'<link rel="canonical" href="{URL}{p["pagina"][0]}">')
         (cartella / (p['slug'] + '.html')).write_text(testo, encoding='utf-8')
@@ -436,7 +443,7 @@ def costruisci():
         righe += [f'<url><loc>{URL}per-le-cucine/</loc></url>'] + [f'<url><loc>{URL}per-le-cucine/{d["slug"]}.html</loc><lastmod>{d["data"]}</lastmod></url>' for d in piatti]
     if rete:
         righe += [f'<url><loc>{URL}produttori/</loc></url>'] + [f'<url><loc>{URL}produttori/{d["slug"]}.html</loc></url>' for d in rete]
-    righe += [f'<url><loc>{URL}{tipici.CARTELLA}</loc></url>'] + [f'<url><loc>{URL}{tipici.CARTELLA}{p["slug"]}.html</loc></url>' for p in tipici.PRODOTTI if not p.get('pagina')]
+    righe += [f'<url><loc>{URL}{tipici.CARTELLA}</loc></url>'] + [f'<url><loc>{URL}{tipici.CARTELLA}{s}.html</loc></url>' for s, _, _ in tipici.REGIONI.values()] + [f'<url><loc>{URL}{tipici.CARTELLA}{p["slug"]}.html</loc></url>' for p in tipici.PRODOTTI if not p.get('pagina')]
     (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt

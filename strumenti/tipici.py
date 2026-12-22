@@ -1,122 +1,166 @@
 """«L'Italia da assaggiare»: la mappa dei prodotti tipici e una scheda per ogni prodotto, in site/prodotti-tipici/ (la chiama build.py).
 
-Per aggiungere un prodotto basta una voce in PRODOTTI. Regole:
+I testi delle schede sono in tipici_schede.py: una voce per prodotto. Per ogni regione c'è anche una pagina con l'elenco completo (tipici_elenco.json):
+i prodotti agroalimentari tradizionali del Ministero (26ª revisione, febbraio 2026) e le DOP e IGP del cibo. Si aggiorna una volta l'anno. Regole:
 - i fatti solo da fonti ufficiali (disciplinare, consorzio, Slow Food, Regione), in «fonti»; gli usi in cucina li approva Val prima di uscire;
 - «chi»: lo slug di un produttore GIÀ in vetrina che fa quel prodotto; senza, la scheda chiude con «Lo produci tu? Candidati»;
 - «pagina»: se il sito ha già una pagina più lunga sullo stesso prodotto, la scheda rimanda lì (e per Google vale quella).
 Confini delle regioni in strumenti/regioni.json: dati ISTAT (CC BY 4.0) elaborati da openpolis, semplificati.
 """
 import json, pathlib
+from html import escape
+from urllib.parse import quote
+
+from tipici_schede import PRODOTTI
 
 QUI = pathlib.Path(__file__).resolve().parent
 CARTELLA = 'prodotti-tipici/'
 NOME = 'L\'Italia da assaggiare'
 MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
 
-# xy: il punto sulla mappa (600 x 788) · mesi: quelli in evidenza nella striscia dell'anno · quando: cosa vuol dire
-PRODOTTI = [
-    {'slug': 'monte-veronese', 'nome': 'Monte Veronese', 'regione': 'Veneto', 'luogo': 'Lessinia e Monte Baldo, Verona', 'xy': (225, 103),
-     'titolo': 'Monte Veronese DOP: cos\'è e come si usa', 'breve': 'Il formaggio di montagna di Verona, fresco o stagionato.',
-     'desc': 'Monte Veronese DOP: cos\'è, che differenza c\'è tra latte intero e d\'allevo, quando si trova quello di malga e come usarlo in cucina.',
-     'foto': ('monte-veronese.jpg', 'Forme e spicchi di formaggio Monte Veronese', 'La Casara Caseificio dal 1920', 'CC BY 2.0', 'Formaggio_Monte_Veronese.jpg'),
-     'cose': ['È un formaggio DOP di latte di vacca, fatto nella parte nord della provincia di Verona. Le forme pesano da 6 a 10 chili.',
-              'Ce ne sono due. Il <strong>latte intero</strong> è giovane, si vende dal 25° giorno: dolce e delicato. Il <strong>d\'allevo</strong> è di latte in parte scremato e stagiona almeno 90 giorni: più saporito, un po\' piccante con il tempo.'],
-     'mesi': [5, 6, 7, 8, 9, 10], 'quando': 'Si trova tutto l\'anno. Da maggio a ottobre le vacche sono al pascolo in alta montagna: con quel latte si fa il Monte Veronese di malga.',
-     'cucina': [('Latte intero', 'Sciolto sulla polenta, in una torta salata, sulla pizza.'), ('D\'allevo giovane', 'A tavola, con noci e pere.'), ('D\'allevo vecchio', 'Grattugiato su risotto e pasta.')],
-     'riconosci': 'Chiedi sempre quale dei due è e quanti mesi ha: cambiano sapore e uso.',
-     'fonti': [('Consorzio Monte Veronese', 'https://www.monteveronese.it/monte-veronese-dop'), ('ONAF', 'https://www.onaf.it/uploads/public/11778_monte-veronese.pdf')]},
-    {'slug': 'farina-di-neccio', 'nome': 'Farina di neccio', 'regione': 'Toscana', 'luogo': 'Garfagnana, Lucca', 'xy': (193, 204),
-     'titolo': 'Farina di neccio della Garfagnana: cos\'è e come si usa', 'breve': 'La farina dolce di castagne, seccate per 40 giorni sul fuoco lento.',
-     'desc': 'Farina di neccio della Garfagnana DOP: cos\'è, perché è diversa dalle altre farine di castagne, quando arriva quella nuova e come si usa.',
-     'foto': ('farina-di-neccio.jpg', 'Necci, le cialde di farina di castagne, su un piatto', 'fugzu', 'CC BY 2.0', 'Necci_di_farina_di_castagne.jpg'),
-     'cose': ['È farina di castagne. In Garfagnana il castagno si chiama «neccio», e la farina ha una sua DOP.',
-              'Le castagne seccano per almeno 40 giorni nel <strong>metato</strong>, una casetta con un fuoco lento di legna di castagno. Poi si macinano a pietra. La farina è finissima, dolce, con un leggero amaro in fondo.'],
-     'mesi': [12], 'quando': 'La farina nuova si vende dal 1° dicembre. Dura per mesi, ma è più buona fresca: chiedi l\'annata.',
-     'cucina': [('Necci', 'Cialde sottili cotte tra due piastre, con la ricotta.'), ('Castagnaccio', 'Con olio, pinoli e rosmarino.'), ('Pasta fresca', 'Una parte insieme alla farina di grano: per condimenti saporiti, come salsiccia o funghi.')],
-     'riconosci': 'Va dal bianco all\'avorio scuro e profuma di castagna. Se sa di vecchio, è rimasta troppo sullo scaffale.',
-     'fonti': [('Disciplinare della DOP', 'https://www.disciplinare.it/farina-di-neccio-della-garfagnana-dop-disciplinare.html')],
-     'zona': ('produttori-garfagnana', 'I produttori della Garfagnana')},
-    {'slug': 'pisello-centogiorni', 'nome': 'Pisello centogiorni', 'regione': 'Campania', 'luogo': 'Vesuvio, Napoli', 'xy': (395, 426),
-     'titolo': 'Pisello centogiorni del Vesuvio: cos\'è e dove trovarlo', 'breve': 'Piccolo e dolcissimo, cresce sulla terra del vulcano.',
-     'desc': 'Pisello centogiorni del Vesuvio: cos\'è, perché si chiama così, quando si trova fresco, come si cucina e chi lo produce.',
-     'foto': ('../produttori/foto/le-logge-pisello.jpg', 'Vasetto di pisello centogiorni del Vesuvio al naturale', 'Le Logge del Vesuvio', '', ''),
-     'cose': ['È un pisello antico dell\'area del Vesuvio. Si chiama così perché dalla semina al raccolto passano circa cento giorni.',
-              'È molto dolce e ha la buccia tenera, anche da secco. Si coltiva a mano e senza irrigare, spesso tra gli albicocchi. Ne restano circa dieci ettari. È un Presidio Slow Food.'],
-     'mesi': [3, 4, 5], 'quando': 'Fresco si raccoglie da marzo ai primi di maggio. Secco o in vasetto si trova tutto l\'anno.',
-     'cucina': [('Pasta e piselli', 'Alla napoletana, con cipolla e pancetta.'), ('Con il baccalà', 'L\'abbinamento della tradizione.'), ('In padella', 'Pochi minuti con il cipollotto: la dolcezza basta da sola.')],
-     'riconosci': 'Da secco è beige, non verde. Sull\'etichetta cerca il nome «centogiorni» e il comune dove è coltivato.',
-     'fonti': [('Fondazione Slow Food', 'https://www.fondazioneslowfood.com/it/presidi-slow-food/pisello-centogiorni/')], 'chi': 'le-logge',
-     'zona': ('produttori-vesuvio', 'I produttori del Vesuvio')},
-    {'slug': 'maracuoccio', 'nome': 'Maracuoccio', 'regione': 'Campania', 'luogo': 'Lentiscosa, Cilento', 'xy': (440, 479),
-     'titolo': 'Maracuoccio: cos\'è e come si usa', 'breve': 'Un legume antico, un po\' amaro, che diventa polenta.',
-     'desc': 'Maracuoccio di Lentiscosa: cos\'è, quando si raccoglie e come si usa la sua farina nella maracucciata.',
-     'foto': ('../foto/articoli/maracuoccio-baccello-lathyrus-cicera.jpg', 'Baccello verde di Lathyrus cicera, la specie del maracuoccio', 'Daniel Villafruela', 'CC BY-SA 4.0', 'Lathyrus_cicera-Gesse_chiche-Graines-20160427.jpg'),
-     'cose': ['È un piccolo legume squadrato, parente della cicerchia. Cresce a Lentiscosa, una frazione di Camerota, nel sud del Cilento.',
-              'Il sapore è leggermente amaro. Se ne fanno pochi quintali l\'anno e si trova soprattutto come farina. È un Presidio Slow Food.'],
-     'mesi': [6, 7], 'quando': 'Si raccoglie da fine giugno. La farina si trova tutto l\'anno, finché ce n\'è.',
-     'cucina': [('Maracucciata', 'Una polenta metà maracuoccio e metà grano, con olio, cipolla, aglio e peperoncino.'), ('Il giorno dopo', 'Tagliata a fette e ripassata in padella.')],
-     'riconosci': 'La farina ha un colore uniforme e nessun odore di vecchio. Chiedi al produttore come va preparata e cotta.',
-     'fonti': [('Fondazione Slow Food', 'https://www.fondazioneslowfood.com/it/presidi-slow-food/maracuoccio-di-lentiscosa/')], 'pagina': ('per-le-cucine/maracuoccio.html', 'Tutto sul maracuoccio'),
-     'zona': ('produttori-cilento-vallo-di-diano', 'I produttori del Cilento')},
-    {'slug': 'peperone-crusco', 'nome': 'Peperone crusco', 'regione': 'Basilicata', 'luogo': 'Senise, Potenza', 'xy': (487, 471),
-     'titolo': 'Peperone crusco: cos\'è, come si fa croccante', 'breve': 'Dolce, secco al sole, croccante come una patatina.',
-     'desc': 'Peperone crusco di Senise: cosa vuol dire crusco, come si secca, come si fa diventare croccante e in quali piatti si usa.',
-     'foto': ('peperone-crusco.jpg', 'Peperoni di Senise rossi e verdi appena raccolti', 'Francesco Cirigliano', 'CC BY 2.0', 'Peperoni_di_Senise.jpg'),
-     'cose': ['È un peperone dolce, secco e croccante. In Basilicata «crusco» vuol dire proprio croccante. Il più noto è il Peperone di Senise IGP.',
-              'Dopo la raccolta a mano si infila con lo spago in lunghe collane, le <strong>serte</strong>, e si secca al sole.'],
-     'mesi': [8], 'quando': 'La raccolta comincia ad agosto. Secco si trova tutto l\'anno.',
-     'cucina': [('Come farlo croccante', 'Togli i semi, passalo pochi secondi nell\'olio caldo e lascialo raffreddare. Se scurisce, diventa amaro.'), ('Sulla pasta', 'Con gli strascinati, sbriciolato sopra.'), ('Con il baccalà', 'Il piatto lucano più conosciuto.')],
-     'riconosci': 'Il rosso è scuro e uniforme, la pelle sottile. «Senise IGP» si scrive solo sul prodotto certificato.',
-     'fonti': [('Disciplinare dell\'IGP', 'https://www.basilicatanet.com/public/web/documenti/disciplinare_peperonidisenise_IGP.pdf'), ('Italia.it', 'https://www.italia.it/it/basilicata/cosa-fare/peperoni-cruschi-di-senise-igp')]},
-]
+ELENCO = json.loads((QUI / 'tipici_elenco.json').read_text(encoding='utf-8'))   # regione -> dop: [[D o I, nome]], pat: {categoria: [nomi]}
+ANNO = '2026'
+MASAF = 'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24151'
+REGIONI = {   # nome: (indirizzo della pagina, «del Piemonte», «in Piemonte»)
+    'Abruzzo': ('abruzzo', "dell'Abruzzo", 'in Abruzzo'), 'Basilicata': ('basilicata', 'della Basilicata', 'in Basilicata'), 'Calabria': ('calabria', 'della Calabria', 'in Calabria'),
+    'Campania': ('campania', 'della Campania', 'in Campania'), 'Emilia-Romagna': ('emilia-romagna', "dell'Emilia-Romagna", 'in Emilia-Romagna'),
+    'Friuli-Venezia Giulia': ('friuli-venezia-giulia', 'del Friuli-Venezia Giulia', 'in Friuli-Venezia Giulia'), 'Lazio': ('lazio', 'del Lazio', 'nel Lazio'), 'Liguria': ('liguria', 'della Liguria', 'in Liguria'),
+    'Lombardia': ('lombardia', 'della Lombardia', 'in Lombardia'), 'Marche': ('marche', 'delle Marche', 'nelle Marche'), 'Molise': ('molise', 'del Molise', 'in Molise'), 'Piemonte': ('piemonte', 'del Piemonte', 'in Piemonte'),
+    'Puglia': ('puglia', 'della Puglia', 'in Puglia'), 'Sardegna': ('sardegna', 'della Sardegna', 'in Sardegna'), 'Sicilia': ('sicilia', 'della Sicilia', 'in Sicilia'), 'Toscana': ('toscana', 'della Toscana', 'in Toscana'),
+    'Trentino-Alto Adige': ('trentino-alto-adige', 'del Trentino-Alto Adige', 'in Trentino-Alto Adige'), 'Umbria': ('umbria', "dell'Umbria", 'in Umbria'), "Valle d'Aosta": ('valle-d-aosta', "della Valle d'Aosta", "in Valle d'Aosta"),
+    'Veneto': ('veneto', 'del Veneto', 'in Veneto')}
+assert set(REGIONI) == set(ELENCO)
 
 
-def mappa(solo=None, r=''):
-    """La mappa: le regioni con almeno un prodotto sono verdi. Con «solo» diventa la mappina della scheda."""
+def quanti(regione):
+    return sum(len(v) for v in ELENCO[regione]['pat'].values())
+
+
+TOTALE = sum(quanti(r) for r in ELENCO)
+migliaia = lambda n: f'{n:,}'.replace(',', '.')
+
+
+def scheda_di(nome, regione):
+    """La scheda di un nome dell'elenco, se c'è: vale solo quando il nome (o uno dei suoi sinonimi) è proprio quello."""
+    chiave = lambda x: ''.join(c for c in x.lower().replace('fagioli', 'fagiolo') if c.isalnum())
+    nomi = {chiave(x) for x in [nome, *nome.split(',')]}
+    for p in PRODOTTI:
+        if p['regione'] == regione and ({chiave(x) for x in [p['nome'], *p.get('alias', [])]} & nomi):
+            return p
+    return None
+
+
+def mappa(solo=None, regione=None):
+    """La mappa: ogni regione porta alla sua pagina. Con «solo» (un prodotto) o «regione» diventa la mappina in alto alla pagina."""
     dati = json.loads((QUI / 'regioni.json').read_text(encoding='utf-8'))
-    piene = {p['regione'] for p in PRODOTTI}
+    piccola = solo or regione
+    accesa = solo['regione'] if solo else regione
     parti = ''
     for nome, forma in dati['regioni'].items():
-        n = sum(p['regione'] == nome for p in PRODOTTI)
-        if solo:
-            parti += f'<path d="{forma}"' + (' class="si"' if nome == solo['regione'] else '') + '/>'
+        if piccola:
+            parti += f'<path d="{forma}"' + (' class="si"' if nome == accesa else '') + '/>'
         else:
-            parti += (f'<a href="#elenco-t" data-r="{nome}" aria-label="{nome}: {"nessun prodotto, per ora" if not n else "1 prodotto" if n == 1 else f"{n} prodotti"}">'
-                      f'<path d="{forma}"' + (' class="si"' if nome in piene else '') + f'><title>{nome}</title></path></a>')
-    punti = ''.join(f'<circle cx="{p["xy"][0]}" cy="{p["xy"][1]}" r="{20 if solo else 9}"/>' for p in ([solo] if solo else PRODOTTI))
-    aria = 'aria-hidden="true"' if solo else 'role="group" aria-label="Mappa dell\'Italia: scegli una regione"'
-    return f'<svg class="mappa-t" viewBox="0 0 {dati["w"]} {dati["h"]}" {aria}>{parti}<g class="punti-t">{punti}</g></svg>'
+            parti += f'<a href="{REGIONI[nome][0]}.html" aria-label="{nome}: {quanti(nome)} prodotti"><path class="si" d="{forma}"><title>{nome}</title></path></a>'
+    punti = ''.join(f'<circle cx="{p["xy"][0]}" cy="{p["xy"][1]}" r="{20 if solo else 5}"/>' for p in ([solo] if solo else [] if regione else PRODOTTI))
+    aria = 'aria-hidden="true"' if piccola else 'role="group" aria-label="Mappa dell\'Italia: scegli una regione"'
+    return f'<svg class="mappa-t{"" if piccola else " grande-t"}" viewBox="0 0 {dati["w"]} {dati["h"]}" {aria}>{parti}<g class="punti-t">{punti}</g></svg>'
+
+
+def commons(nome):
+    return 'https://commons.wikimedia.org/wiki/File:' + quote(nome)
 
 
 def crediti(f):
     if not f[4]:
         return f'Foto: {f[2]}'
-    return f'Foto: {f[2]}, <a href="https://commons.wikimedia.org/wiki/File:{f[4]}" rel="noopener">{f[3]}</a>, Wikimedia Commons, ridimensionata'
+    return f'Foto: {escape(f[2])}, <a href="{commons(f[4])}" rel="noopener">{f[3]}</a>, Wikimedia Commons, ridimensionata'
+
+
+def dove(p, corto=False):
+    """«Calabria · Spilinga», senza ripetere la regione quando il luogo è tutta la regione."""
+    luogo = p['luogo'].split(',')[0] if corto else p['luogo']
+    return luogo if p['regione'] in luogo else f'{p["regione"]} · {luogo}'
 
 
 def carta(p, base=''):
-    return (f'<a class="carta-t" href="{base}{p["slug"]}.html" data-r="{p["regione"]}"><img src="{p["foto"][0]}" alt="" width="104" height="104" loading="lazy">'
-            f'<span><small>{p["regione"]} · {p["luogo"].split(",")[0]}</small><b>{p["nome"]}</b>{p["breve"]}</span></a>')
+    foto = f'<img src="{p["foto"][0]}" alt="" width="104" height="104" loading="lazy">' if p.get('foto') else f'<i class="senza-t" aria-hidden="true">{p["nome"].strip("\'")[0].upper()}</i>'
+    return (f'<a class="carta-t" href="{base}{p["slug"]}.html">{foto}'
+            f'<span><small>{dove(p, corto=True)}</small><b>{p["nome"]}</b>{p["breve"]}</span></a>')
 
 
-SCRIPT = r'''<script>(function(){
-var q=function(s){return [].slice.call(document.querySelectorAll(s))},reg=q(".mappa-t a[data-r]"),carte=q(".carta-t[data-r]"),tit=document.getElementById("titolo-t"),tutte=document.getElementById("tutte-t"),vuoto=document.getElementById("vuoto-t");
-function scegli(r,scorri){var n=0;carte.forEach(function(c){var si=!r||c.dataset.r===r;c.hidden=!si;n+=si});
-reg.forEach(function(a){if(a.dataset.r===r)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
-tit.textContent=r||"Tutta Italia";tutte.hidden=!r;vuoto.hidden=n>0;
-if(scorri&&matchMedia("(max-width:860px)").matches)document.getElementById("elenco-t").scrollIntoView()}
-reg.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();scegli(a.getAttribute("aria-current")?"":a.dataset.r,true)})});
-tutte.addEventListener("click",function(){scegli("")})})();</script>'''
+# La ricerca: nella mappa cerca in tutta Italia (elenco.json), nella pagina di una regione filtra l'elenco già scritto.
+PULISCI = 'function P(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}'
+SCRIPT_MAPPA = ('<script>(function(){' + PULISCI + r'''
+var c=document.getElementById("cerca-t"),l=document.getElementById("trovati-t"),st=document.getElementById("stato-t"),dati=null,chiesti=null;
+function carica(){return chiesti||(chiesti=fetch("elenco.json").then(function(r){return r.json()}).then(function(j){dati=[];j.forEach(function(r){r[2].forEach(function(n){dati.push([P(n[0]),n[0],r[0],r[1],n[1]||""])})})}))}
+function mostra(){var q=P(c.value);l.textContent="";if(q.length<2||!dati){st.textContent="";return}
+var t=dati.filter(function(d){return(" "+d[0]).indexOf(" "+q)>=0});if(!t.length)t=dati.filter(function(d){return d[0].indexOf(q)>=0});
+t.sort(function(a,b){return(b[4]?1:0)-(a[4]?1:0)||(b[0].indexOf(q)===0)-(a[0].indexOf(q)===0)});
+st.textContent=t.length?t.length+(t.length===1?" prodotto trovato":" prodotti trovati")+(t.length>30?", ecco i primi 30":""):"Non lo troviamo. Prova con un nome più corto.";
+t.slice(0,30).forEach(function(d){var li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("small");a.href=d[4]?d[4]+".html":d[3]+".html?q="+encodeURIComponent(c.value.trim())+"#elenco-t";a.textContent=d[1];s.textContent=d[2]+(d[4]?" · scheda":"");a.appendChild(s);li.appendChild(a);l.appendChild(li)})}
+c.addEventListener("focus",carica);c.addEventListener("input",function(){carica().then(mostra).catch(function(){chiesti=null;st.textContent="La ricerca non risponde. Riprova tra poco."})})})();</script>''')
+SCRIPT_REGIONE = ('<script>(function(){' + PULISCI + r'''
+var c=document.getElementById("cerca-t"),st=document.getElementById("stato-t"),g=[].slice.call(document.querySelectorAll(".gruppo-t")).map(function(e){return{e:e,li:[].slice.call(e.querySelectorAll("li")).map(function(x){return[x,P(x.textContent)]})}});
+function filtra(){var q=P(c.value),n=0;g.forEach(function(x){var k=0;x.li.forEach(function(r){var si=!q||r[1].indexOf(q)>=0;r[0].hidden=!si;k+=si});x.e.hidden=!k;if(x.e.tagName==="DETAILS")x.e.open=!!q&&k>0;n+=k});
+st.textContent=!q?"":n?n+(n===1?" prodotto trovato":" prodotti trovati"):"Qui non c'è. Prova con un nome più corto."}
+c.addEventListener("input",filtra);var v=new URLSearchParams(location.search).get("q");if(v){c.value=v;filtra()}})();</script>''')
+
+
+def ricerca(etichetta, esempio):
+    return (f'<div class="ricerca-t"><label for="cerca-t">{etichetta}</label><input id="cerca-t" type="search" placeholder="{esempio}" autocomplete="off" spellcheck="false">'
+            '<p id="stato-t" role="status"></p></div>')
+
+
+def dati_ricerca():
+    """site/prodotti-tipici/elenco.json: [[regione, pagina, [[nome, scheda o niente]]]]"""
+    tutto = []
+    for r, (slug, _, _) in REGIONI.items():
+        nomi = {}
+        for p in PRODOTTI:
+            if p['regione'] == r:
+                nomi[p['nome']] = [p['nome'], p['slug']]
+        for n in [n for _, n in ELENCO[r]['dop']] + [n for v in ELENCO[r]['pat'].values() for n in v]:
+            if not scheda_di(n, r):
+                nomi.setdefault(n, [n])
+        tutto.append([r, slug, list(nomi.values())])
+    return json.dumps(tutto, ensure_ascii=False, separators=(',', ':'))
+
+
+CANDIDATI_T = ('<section class="sez verde-b"><div class="wrap fascia"><h2>{}</h2><a class="btn miele" href="../produttori.html#candidati">Candidati in 2 minuti →</a></div></section>')
 
 
 def pagina_mappa():
+    regioni = ''.join(f'<li><a href="{REGIONI[r][0]}.html">{r}<small>{quanti(r)}</small></a></li>' for r in sorted(REGIONI))
+    schede = ''.join(f'<h3>{r}</h3><div class="griglia-t">{"".join(carta(p) for p in PRODOTTI if p["regione"] == r)}</div>' for r in sorted(REGIONI))
     return ('<div class="wrap mappa-pagina"><div class="capo"><h1>L\'Italia <em>da assaggiare</em></h1>'
-            '<p class="grande">I prodotti tipici, regione per regione. Tocca la mappa e scopri cosa sono, quando si trovano e come si usano.</p></div>'
-            f'<div class="campo-t"><div>{mappa()}</div><div id="elenco-t"><div class="testa-t"><h2 id="titolo-t" aria-live="polite">Tutta Italia</h2><button type="button" id="tutte-t" hidden>Vedi tutti</button></div>'
-            + ''.join(carta(p) for p in PRODOTTI)
-            + '<p id="vuoto-t" hidden>Qui non c\'è ancora un prodotto. Ne fai uno tu? <a href="../produttori.html#candidati">Raccontacelo →</a></p></div></div>'
-            '<p class="piccolo crediti-t">Confini delle regioni: ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>, da openpolis, semplificati.</p></div>'
-            '<section class="sez verde-b"><div class="wrap fascia"><h2>Il tuo prodotto non c\'è?</h2><a class="btn miele" href="../produttori.html#candidati">Candidati in 2 minuti →</a></div></section>' + SCRIPT)
+            f'<p class="grande">Tutti i prodotti tipici, regione per regione: {migliaia(TOTALE)} prodotti tradizionali, più le DOP e le IGP.</p>'
+            f'{ricerca("Cerca un prodotto", "Nduja, fagioli, pecorino…")}<ul id="trovati-t" class="trovati-t"></ul></div>'
+            f'<div class="campo-t"><div>{mappa()}</div><div><h2>Scegli una regione</h2><ul class="regioni-t">{regioni}</ul></div></div>'
+            f'<section class="schede-t"><h2>{len(PRODOTTI)} prodotti da conoscere</h2><p>Cosa sono, quando si trovano, come si riconoscono e come si usano.</p>{schede}</section>'
+            f'<p class="piccolo crediti-t">Elenco: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, prodotti agroalimentari tradizionali {ANNO}</a>. Confini delle regioni: ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>, da openpolis, semplificati.</p></div>'
+            + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA)
+
+
+def pagina_regione(r):
+    slug, di, in_ = REGIONI[r]
+    dop, pat = ELENCO[r]['dop'], ELENCO[r]['pat']
+
+    def riga(n, segno=''):
+        p = scheda_di(n, r)
+        return f'<li>{segno}' + (f'<a href="{p["slug"]}.html">{n}</a>' if p else n) + '</li>'
+    marchi = ''.join(riga(n, f'<b class="marchio-t">{"DOP" if t == "D" else "IGP"}</b>') for t, n in dop)
+    gruppi = ''.join(f'<details class="gruppo-t"><summary><h3>{c}</h3><small>{len(v)}</small></summary><ul class="nomi-t">{"".join(riga(n) for n in v)}</ul></details>' for c, v in pat.items())
+    nota = ' Alcuni nomi sono scritti in dialetto, come nell\'elenco ufficiale.'
+    return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a></p>'
+            f'<div class="alto-t"><div><h1>Prodotti tipici {di}</h1><p class="grande">{quanti(r)} prodotti tradizionali e {len(dop)} tra DOP e IGP.</p></div>{mappa(regione=r)}</div>'
+            f'<section class="prima-t"><h2>Da conoscere</h2><div class="griglia-t">{"".join(carta(p) for p in PRODOTTI if p["regione"] == r)}</div></section>'
+            f'<section id="elenco-t"><h2>L\'elenco completo</h2>{ricerca("Cerca " + in_, "Scrivi un nome")}'
+            f'<div class="gruppo-t dop-t"><h3>DOP e IGP</h3><ul class="nomi-t">{marchi}</ul></div>'
+            f'<h3 class="trad-t">Prodotti tradizionali</h3>{gruppi}</section>'
+            f'<section class="chi-t"><p class="occhiello">Chi li fa</p><h2>Ne produci uno tu?</h2><p>Mandaci un campione: se ci convince, entri nella rete e i ristoranti ti trovano.</p>'
+            '<div class="btns"><a class="btn verde" href="../produttori.html#candidati">Candidati →</a></div></section>'
+            '<p class="cerchi-t">Cerchi un prodotto per la tua cucina? <a href="../cucine.html#richiesta">Dicci cosa ti serve →</a></p>'
+            f'<p class="piccolo crediti-t">Fonti: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, elenco dei prodotti agroalimentari tradizionali, 26ª revisione, febbraio {ANNO}</a>; registro delle DOP e IGP, solo cibo (senza vini e distillati), dicembre {ANNO}. Alcune DOP e IGP valgono per più regioni.{nota}</p></div>' + SCRIPT_REGIONE)
 
 
 def chi_lo_fa(p, rete):
@@ -130,21 +174,23 @@ def chi_lo_fa(p, rete):
 
 def pagina_prodotto(p, rete):
     anno = ''.join(f'<li{" class=si" if i in p["mesi"] else ""}>{m}</li>' for i, m in enumerate(MESI, 1))
+    anno = f'<ol class="anno-t" aria-hidden="true">{anno}</ol>' if p['mesi'] else ''
+    regione, di, _ = REGIONI[p['regione']]
     usi = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in p['cucina'])
     altri = [x for x in PRODOTTI if x is not p]
     altri = sorted(altri, key=lambda x: (x['regione'] != p['regione'], abs(x['xy'][1] - p['xy'][1])))[:3]   # prima la stessa regione, poi i più vicini
     legami = ''.join(f'<p><a href="../{u}">{t} →</a></p>' for u, t in
                      ([p['pagina']] if p.get('pagina') else []) + ([('territori/' + p['zona'][0] + '.html', p['zona'][1])] if p.get('zona') else []))
     fonti = ', '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in p['fonti'])
-    slow = ' Filo Corto non fa parte di Slow Food.' if 'Slow Food' in ''.join(p['cose']) else ''
-    return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a></p>'
-            f'<div class="alto-t"><div><p class="occhiello">{p["regione"]} · {p["luogo"]}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p></div>{mappa(p)}</div>'
-            f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{crediti(p["foto"])}</figcaption></figure>'
-            f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
-            f'<section><h2>Quando si trova</h2><ol class="anno-t" aria-hidden="true">{anno}</ol><p>{p["quando"]}</p></section>'
+    slow = ' Filo Corto non fa parte di Slow Food.' if 'Slow Food' in ''.join(p['cose']) + str(p['fonti']) else ''
+    return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
+            f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p></div>{mappa(p)}</div>'
+            + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
+            + f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
+            f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
             f'<section><h2>In cucina</h2><ul class="usi-t">{usi}</ul></section>'
-            f'<section><h2>Come riconoscerlo</h2><p>{p["riconosci"]}</p>{legami}</section>'
+            f'<section><h2>Come si riconosce</h2><p>{p["riconosci"]}</p>{legami}</section>'
             f'{chi_lo_fa(p, rete)}'
             f'<p class="cerchi-t">Lo vuoi nella tua cucina? <a href="../cucine.html#richiesta">Dicci cosa ti serve →</a></p>'
-            f'<section><h2>Assaggia anche</h2><div class="altri-t">{"".join(carta(x) for x in altri)}</div></section>'
+            f'<section><h2>Assaggia anche</h2><div class="altri-t">{"".join(carta(x) for x in altri)}</div><p class="tutti-t"><a href="{regione}.html">Tutti i prodotti tipici {di} →</a></p></section>'
             f'<p class="piccolo crediti-t">Fonti: {fonti}. Scritta con l\'aiuto dell\'intelligenza artificiale, su queste fonti.{slow}</p></div>')

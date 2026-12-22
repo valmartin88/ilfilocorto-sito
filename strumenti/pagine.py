@@ -2,6 +2,7 @@
 # Per cambiare un testo: modificare qui, poi `python3 build.py`.
 # Le pagine scheda.html e privacy.html sono scritte a mano in src/pagine/ e non passano da qui.
 import pathlib, json, sys
+from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import qr  # noqa: E402
 
@@ -477,14 +478,16 @@ FOTO_COMMONS = [('Costa del Cilento', 'NPVF', 'CC BY 3.0', 'Cilento-Coast.JPG'),
                 ('Padula, nel Vallo di Diano', 'Bernard Gagnon', 'CC BY 4.0', 'View_of_Padula_01.jpg'),
                 ('Il Cilento visto dall\'alto', 'Ottantafame', 'CC BY-SA 4.0', 'Cilento_(aerial_view).jpg'),
                 ('Baccello di Lathyrus cicera', 'Daniel Villafruela', 'CC BY-SA 4.0', 'Lathyrus_cicera-Gesse_chiche-Graines-20160427.jpg')]
+from tipici_schede import PRODOTTI as TIPICI  # noqa: E402
+FOTO_COMMONS += [(p['foto'][1], p['foto'][2].replace('&', '&amp;'), p['foto'][3], quote(p['foto'][4])) for p in TIPICI if p.get('foto') and p['foto'][4] and not p['foto'][0].startswith('../')]   # le foto dei prodotti tipici
 presenti = [c for c in FOTO_CREDITI if any(n.split('-')[0] == c[0] for n in FOTO_PRESENTI)]
 if presenti:
     elenco_foto = ('<div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Fonte</th></tr></thead><tbody>'
                    + ''.join(f'<tr><td>{t}</td><td>{a}</td><td><a href="https://unsplash.com/photos/{c}" rel="noopener">Unsplash</a></td></tr>' for _, t, a, c in presenti)
                    + '</tbody></table></div><p>Le foto hanno licenza libera (licenza Unsplash) e sono salvate sul nostro server: chi visita il sito non si collega a servizi esterni.</p>'
-                   + '<h2>Foto degli articoli</h2><div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Licenza e fonte</th></tr></thead><tbody>'
+                   + '<h2>Foto degli articoli e dei prodotti tipici</h2><div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Licenza e fonte</th></tr></thead><tbody>'
                    + ''.join(f'<tr><td>{t}</td><td>{a}</td><td><a href="https://commons.wikimedia.org/wiki/File:{f}" rel="noopener">{l}, Wikimedia Commons</a></td></tr>' for t, a, l, f in FOTO_COMMONS)
-                   + '</tbody></table></div><p>Le foto degli articoli vengono da Wikimedia Commons, con licenza libera Creative Commons: le abbiamo ridimensionate e ritagliate. Anche queste sono salvate sul nostro server.</p>')
+                   + '</tbody></table></div><p>Queste foto vengono da Wikimedia Commons, con licenza libera (Creative Commons o pubblico dominio): le abbiamo ridimensionate e ritagliate. Anche queste sono salvate sul nostro server.</p>')
     sotto = 'Grazie a chi ha scattato le foto di questo sito.'
 else:
     elenco_foto = '<p>Per ora il sito usa solo disegni nostri. Quando aggiungeremo delle fotografie, qui troverai i nomi di chi le ha scattate.</p>'
