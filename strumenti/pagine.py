@@ -476,7 +476,8 @@ FOTO_COMMONS = [('Costa del Cilento', 'NPVF', 'CC BY 3.0', 'Cilento-Coast.JPG'),
                 ('Ulivi secolari nel Parco del Cilento', 'Pyxous', 'CC BY-SA 4.0', 'Ancient_olive_trees.jpg'),
                 ('Padula, nel Vallo di Diano', 'Bernard Gagnon', 'CC BY 4.0', 'View_of_Padula_01.jpg'),
                 ('Il Cilento visto dall\'alto', 'Ottantafame', 'CC BY-SA 4.0', 'Cilento_(aerial_view).jpg'),
-                ('Baccello di Lathyrus cicera', 'Daniel Villafruela', 'CC BY-SA 4.0', 'Lathyrus_cicera-Gesse_chiche-Graines-20160427.jpg')]
+                ('Baccello di Lathyrus cicera', 'Daniel Villafruela', 'CC BY-SA 4.0', 'Lathyrus_cicera-Gesse_chiche-Graines-20160427.jpg'),
+                ('Pecorini su un banco', 'Marco Varisco', 'CC BY-SA 2.0', 'Pecorini.jpg')]
 presenti = [c for c in FOTO_CREDITI if any(n.split('-')[0] == c[0] for n in FOTO_PRESENTI)]
 if presenti:
     elenco_foto = ('<div class="scorri-x"><table><thead><tr><th>Foto</th><th>Autore</th><th>Fonte</th></tr></thead><tbody>'
