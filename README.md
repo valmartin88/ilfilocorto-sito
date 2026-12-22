@@ -18,8 +18,8 @@ Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime itali
 Sul server restano alcuni file che non sono in questo archivio: i caratteri (`fonts/`), `.htaccess`, `robots.txt`.
 Le cinque guide del 25/11, che prima stavano solo sul server, dal 28/11 sono in `src/guide/` come le altre.
 
-Stile (dal 22/12/2026, «la mappa», scelta da Val): testata e apertura di ogni pagina sul verde scuro del cerchio (`--bosco`), bottoni
-principali arancioni sul fondo scuro, titoli in minuscolo, niente scritte tutte maiuscole. In home: la mappa con i produttori della rete,
+Stile (dal 22/12/2026, «la mappa», scelta da Val): testata e apertura di ogni pagina su verde chiarissimo (`--alba`), bottoni
+principali arancioni in testata e apertura, verde scuro del cerchio (`--bosco`) solo in alcune fasce, titoli in minuscolo, niente scritte tutte maiuscole. In home: la mappa con i produttori della rete,
 una fascia intera per gli ultimi quattro, l'invito a candidarsi, i prodotti tipici, il filo d'oro. Le regole nuove sono nella sezione 15 di `style.css`.
 
 Anteprima per Val: `python3 strumenti/anteprima.py apri <cartella site di un ramo di prova>` mette la versione nuova in

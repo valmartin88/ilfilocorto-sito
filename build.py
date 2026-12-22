@@ -23,7 +23,7 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '30'
+CSS_V = '31'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -185,7 +185,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
           *([f'<meta property="og:image" content="{og}">'] if og else
             [f'<meta property="og:image" content="{URL}og.png">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']),
           '<meta property="og:locale" content="it_IT">', f'<meta name="twitter:card" content="{"summary" if og else "summary_large_image"}">',
-          '<meta name="theme-color" content="#12302b">', f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">', f'<link rel="apple-touch-icon" href="{r}icona.png">',
+          '<meta name="theme-color" content="#e8f0ea">', f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">', f'<link rel="apple-touch-icon" href="{r}icona.png">',
           f'<link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>',
           '<script>document.documentElement.className="js"</script>', f'<link rel="stylesheet" href="{r}style.css?v={CSS_V}">']
     for s in (ORG, *schemi):
