@@ -23,7 +23,7 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '26'
+CSS_V = '27'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -189,7 +189,7 @@ def articolo(d, nome_sezione, url_sezione, nota, coda, occhiello='', menu=None, 
              f'<p class="piccolo">A cura di Valerio Semeraro, Food Specialist e consulente HACCP · Aggiornata a {mese(d.get("aggiornata") or d["data"])}<br>'
              'Scritta con l\'aiuto dell\'intelligenza artificiale, su fonti ufficiali.</p></div></div>'
              + (banda + '<section class="sez bianca">' if banda else '<div class="filo"></div><section class="sez bianca" style="border-top:0">')
-             + f'<div class="wrap"><article class="prosa">{d["corpo"]}<div class="nota"><p><strong>Nota.</strong> {nota}</p></div></article></div></section>' + coda)
+             + f'<div class="wrap"><article class="prosa">{tipici.collega(d["corpo"])}<div class="nota"><p><strong>Nota.</strong> {nota}</p></div></article></div></section>' + coda)
     (RADICE / 'site' / url_sezione).mkdir(parents=True, exist_ok=True)
     (RADICE / 'site' / percorso).write_text(pagina(percorso, d['titolo'], d['desc'], corpo, r='../', menu=menu, schemi=schemi, articolo=True), encoding='utf-8')
 
@@ -225,6 +225,9 @@ def guide(nuove):
 # ---------- Pagine di territorio ----------
 # Intestazione di src/territori/<slug>.html: titolo, h1, desc, breve, intro, zona (es. Provincia di Viterbo), data; facoltativi: foto, foto_alt.
 
+REGIONE_DI = {'produttori-cilento-vallo-di-diano': 'campania', 'produttori-vesuvio': 'campania', 'produttori-garfagnana': 'toscana', 'produttori-tuscia': 'lazio'}   # una riga per ogni territorio nuovo
+
+
 def territori(elenco):
     if not elenco:
         return
@@ -235,7 +238,7 @@ def territori(elenco):
     for d in elenco:
         vicini = ''.join(voce(t['slug'] + '.html', t['h1'], t['breve']) for t in elenco if t['slug'] != d['slug'])
         articolo(d, 'Territori', 'territori/', 'DOP, IGP e DOC si possono scrivere su etichetta, listino e menu solo per il prodotto certificato secondo il disciplinare. In caso di dubbio fa fede il consorzio di tutela o l\'organismo di controllo.',
-                 utili + altre('Altri territori', 'Le altre zone d’Italia', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
+                 utili.replace('<div class="elenco-guide">', '<div class="elenco-guide">' + (voce(f'../prodotti-tipici/{REGIONE_DI[d["slug"]]}.html', 'I prodotti tipici della regione', 'L\'elenco completo, con DOP e IGP.') if d['slug'] in REGIONE_DI else ''), 1) + altre('Altri territori', 'Le altre zone d’Italia', vicini) + cta('../'), occhiello=d.get('zona', ''), luogo=d.get('zona', ''))
     indice('territori/', 'Territori', 'Produttori italiani per territorio | Filo Corto',
            'Le zone d’Italia dei produttori della rete: cosa si produce in ogni territorio e come proporsi a ristoranti, bar e hotel.',
            'I territori <em>d’Italia.</em>', 'Cosa si produce zona per zona, e cosa cerca la ristorazione. Per i piccoli produttori che vogliono arrivare nelle cucine.',
@@ -253,7 +256,7 @@ def per_le_cucine(elenco):
         vicini = ''.join(voce(t['slug'] + '.html', t['h1'], t['breve']) for t in elenco if t['slug'] != d['slug'])
         articolo(d, 'Per le cucine', 'per-le-cucine/', 'DOP, IGP e biologico si scrivono nel menu solo per il prodotto certificato. Le informazioni di questa pagina sono generali: per ogni prodotto fanno fede il disciplinare e l\'etichetta.',
                  altre('Sul menu', 'Racconta chi c\'è dietro il piatto', voce('../riga-menu.html', 'La riga per il menu', 'Nome e luogo del produttore, pronti da copiare.'))
-                 + altre('Altri prodotti', 'Per la tua cucina', vicini) + cta_cucine('../'), menu='cucine.html')
+                 + altre('Altri prodotti', 'Per la tua cucina', voce('../prodotti-tipici/', 'L\'Italia da assaggiare', 'Tutti i prodotti tipici, regione per regione.') + vicini) + cta_cucine('../'), menu='cucine.html')
     indice('per-le-cucine/', 'Per le cucine', 'Prodotti italiani per ristoranti: cosa chiedere | Filo Corto',
            'I prodotti italiani visti da chi cucina: denominazioni, stagioni, formati, cosa chiedere a chi li vende. Per ristoranti, bar e hotel.',
            'L\'Italia, <em>prodotto per prodotto.</em>', 'Cosa c\'è, quando c\'è, come riconoscerlo e cosa chiedere a chi lo vende. Scritto per chi cucina.',
@@ -360,7 +363,7 @@ def prodotti_tipici(rete):
             schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (regione, URL + percorso))]), encoding='utf-8')
     for p in tipici.PRODOTTI:
         percorso = base + p['slug'] + '.html'
-        testo = pagina(percorso, p['titolo'] + ' | Filo Corto', p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True,
+        testo = pagina(percorso, p['titolo'] + ' | Filo Corto', p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True, og=re.sub(r'^\.\./', URL, p['foto'][0]) if p['foto'][0].startswith('../') else URL + base + p['foto'][0],
                        schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (p['regione'], URL + base + tipici.REGIONI[p['regione']][0] + '.html'), (p['nome'], URL + percorso))])
         if p.get('pagina'):   # c'è già una pagina più completa: per Google vale quella
             testo = testo.replace(f'<link rel="canonical" href="{URL}{percorso}">', f'<link rel="canonical" href="{URL}{p["pagina"][0]}">')

@@ -7,7 +7,7 @@ i prodotti agroalimentari tradizionali del Ministero (26ª revisione, febbraio 2
 - «pagina»: se il sito ha già una pagina più lunga sullo stesso prodotto, la scheda rimanda lì (e per Google vale quella).
 Confini delle regioni in strumenti/regioni.json: dati ISTAT (CC BY 4.0) elaborati da openpolis, semplificati.
 """
-import json, pathlib
+import json, pathlib, re
 from html import escape
 from urllib.parse import quote
 
@@ -91,7 +91,8 @@ def mini(p):
 
 def carta(p, base=''):
     foto = f'<img src="{mini(p)}" alt="" width="104" height="104" loading="lazy">' if p.get('foto') else f'<i class="senza-t" aria-hidden="true">{p["nome"].strip("\'")[0].upper()}</i>'
-    return (f'<a class="carta-t" href="{base}{p["slug"]}.html">{foto}'
+    mesi = f' data-m="{" ".join(map(str, p["mesi"]))}"' if 0 < len(p['mesi'] or []) < 12 else ''
+    return (f'<a class="carta-t" href="{base}{p["slug"]}.html"{mesi}>{foto}'
             f'<span><small>{dove(p, corto=True)}</small><b>{p["nome"]}</b>{p["breve"]}</span></a>')
 
 
@@ -111,6 +112,43 @@ var c=document.getElementById("cerca-t"),st=document.getElementById("stato-t"),g
 function filtra(){var q=P(c.value),n=0;g.forEach(function(x){var k=0;x.li.forEach(function(r){var si=!q||r[1].indexOf(q)>=0;r[0].hidden=!si;k+=si});x.e.hidden=!k;if(x.e.tagName==="DETAILS")x.e.open=!!q&&k>0;n+=k});
 st.textContent=!q?"":n?n+(n===1?" prodotto trovato":" prodotti trovati"):"Qui non c'è. Prova con un nome più corto."}
 c.addEventListener("input",filtra);var v=new URLSearchParams(location.search).get("q");if(v){c.value=v;filtra()}})();</script>''')
+
+
+# «Di stagione»: copia in cima i riquadri del mese in corso, così la fascia cambia da sola.
+SCRIPT_STAGIONE = '''<script>(function(){var m=new Date().getMonth(),s=document.getElementById("stagione-t"),g=s.querySelector(".griglia-t"),
+n=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][m],
+c=[].slice.call(document.querySelectorAll(".schede-t [data-m]")).filter(function(x){return x.dataset.m.split(" ").indexOf(String(m+1))>=0});
+if(c.length<2)return;s.querySelector("h2").textContent="Di stagione a"+(/^a/.test(n)?"d ":" ")+n;
+c.sort(function(a,b){return a.dataset.m.length-b.dataset.m.length}).slice(0,9).forEach(function(x){g.appendChild(x.cloneNode(true))});s.hidden=false})();</script>'''
+
+
+def condividi(testo, percorso):
+    """Il pulsante apre WhatsApp con il testo e il link già pronti: nessun codice di altri sul sito."""
+    return f'<p class="condividi-t"><a class="btn" href="https://wa.me/?text={quote(testo + " https://ilfilocorto.it/" + CARTELLA + percorso)}" target="_blank" rel="noopener nofollow">Manda su WhatsApp</a></p>'
+
+
+# Negli articoli il primo accenno a un prodotto porta alla sua scheda (mai nei titoli, mai dentro un altro link).
+ACCENNI = {'farina di neccio': 'farina-di-neccio', 'pisello centogiorni': 'pisello-centogiorni', 'carciofo romanesco': 'carciofo-romanesco', 'pecorino romano': 'pecorino-romano',
+           'maracuoccio': 'maracuoccio', **{p['nome'].lower().strip("'"): p['slug'] for p in PRODOTTI}}
+
+
+def collega(corpo):
+    for nome, slug in ACCENNI.items():
+        if f'prodotti-tipici/{slug}.html' in corpo:
+            continue
+        pezzi, dentro = re.split(r'(<[^>]+>)', corpo), []
+        for i, x in enumerate(pezzi):
+            if x.startswith('<'):
+                tag = re.match(r'</?(\w+)', x)
+                if tag and tag[1] in ('a', 'p', 'li', 'h1', 'h2', 'h3', 'h4', 'table', 'figure', 'figcaption'):
+                    dentro.pop() if x.startswith('</') and dentro else dentro.append(tag[1])
+                continue
+            m = re.search(r'\b' + re.escape(nome) + r'\b', x, re.I)
+            if m and dentro and dentro[-1] in ('p', 'li') and not {'a', 'table', 'figure'} & set(dentro):
+                pezzi[i] = f'{x[:m.start()]}<a href="../{CARTELLA}{slug}.html">{m[0]}</a>{x[m.end():]}'
+                corpo = ''.join(pezzi)
+                break
+    return corpo
 
 
 def ricerca(etichetta, esempio):
@@ -143,9 +181,10 @@ def pagina_mappa():
             f'<p class="grande">Tutti i prodotti tipici, regione per regione: {migliaia(TOTALE)} prodotti tradizionali, più le DOP e le IGP.</p>'
             f'{ricerca("Cerca un prodotto", "Nduja, fagioli, pecorino…")}<ul id="trovati-t" class="trovati-t"></ul></div>'
             f'<div class="campo-t"><div>{mappa()}</div><div><h2>Scegli una regione</h2><ul class="regioni-t">{regioni}</ul></div></div>'
+            '<section id="stagione-t" class="stagione-t" hidden><h2>Di stagione</h2><div class="griglia-t"></div></section>'
             f'<section class="schede-t"><h2>{len(PRODOTTI)} prodotti da conoscere</h2><p>Cosa sono, quando si trovano, come si riconoscono e come si usano.</p>{schede}</section>'
             f'<p class="piccolo crediti-t">Elenco: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, prodotti agroalimentari tradizionali {ANNO}</a>. Confini delle regioni: ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>, da openpolis, semplificati.</p></div>'
-            + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA)
+            + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA + SCRIPT_STAGIONE)
 
 
 def in_home():
@@ -199,7 +238,7 @@ def pagina_prodotto(p, rete):
     fonti = ', '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in p['fonti'])
     slow = ' Filo Corto non fa parte di Slow Food.' if 'Slow Food' in ''.join(p['cose']) + str(p['fonti']) else ''
     return (f'<div class="wrap scheda-t"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
-            f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p></div>{mappa(p)}</div>'
+            f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p>{condividi(p["nome"] + ": " + p["breve"][:1].lower() + p["breve"][1:], p["slug"] + ".html")}</div>{mappa(p)}</div>'
             + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{p["foto"][1]}. {crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
             + f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
             f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
