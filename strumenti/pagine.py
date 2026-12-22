@@ -197,10 +197,10 @@ home = (
  '<p class="sotto"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p></div>'
  '<div class="dittico">' + foto('mani', 'Mani di un contadino con patate appena raccolte', 'largo', '', 'Dal campo')
  + foto('chef', 'Uno chef che impiatta', 'largo', '', 'alla cucina') + '</div></div>'
- + '<!--RETE-->'
+ + '<!--RETE--><!--TIPICI-->'
  + sez('<div class="manifesto"><p>Migliaia di piccoli produttori fanno cose straordinarie. <em>E chi compra non li trova.</em></p>'
        '<p>Filo Corto li fa trovare a chi cucina.</p>'
-       '<p style="margin-top:22px"><a href="come-funziona.html">Come funziona →</a></p></div>', cls='bianca')
+       '<p style="margin-top:22px"><a href="come-funziona.html">Come funziona →</a></p></div>')
  + '<section class="sez scura"><div class="wrap"><div class="oro">' + fili_oro(2, True)
  + '<div><p class="occhiello">La nostra guida</p><h2>Il filo d\'oro.</h2>'
    '<p class="grande">La nostra guida, riservata a chi supera l\'assaggio e la visita. A giudicare sono esperti del gusto: chef e professionisti della ristorazione.</p>'

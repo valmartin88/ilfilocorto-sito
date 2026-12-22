@@ -47,7 +47,7 @@ SCRIPT = ('<script>(function(){var t=document.querySelector(".t2"),b=t&&t.queryS
           'var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.carta-p,.copertina,.foto-p img,.oro");'
           'var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});'
           'el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();</script>')
-MENU = [('produttori.html', 'Produttori'), ('cucine.html', 'Per chi compra'), ('filo-doro.html', 'Il filo d’oro'), ('guide/', 'Guide'), ('chi-siamo.html', 'Chi siamo')]   # Come funziona e Check-up stanno nel piede
+MENU = [('produttori.html', 'Produttori'), ('cucine.html', 'Per chi compra'), ('prodotti-tipici/', 'Prodotti tipici'), ('filo-doro.html', 'Il filo d’oro'), ('guide/', 'Guide'), ('chi-siamo.html', 'Chi siamo')]   # Come funziona e Check-up stanno nel piede
 STATO = {'rete': False, 'cucine': False}   # cosa esiste già: decide alcune voci di menu e piede
 
 
@@ -349,7 +349,7 @@ def prodotti_tipici(rete):
     cartella = RADICE / 'site' / base
     cartella.mkdir(parents=True, exist_ok=True)
     (cartella / 'index.html').write_text(pagina(base + 'index.html', 'Prodotti tipici italiani: la mappa per regione | Filo Corto',
-        'Tutti i prodotti tipici italiani, regione per regione: l\'elenco completo 2026 con DOP, IGP e prodotti tradizionali, la ricerca e le schede.', tipici.pagina_mappa(), r='../',
+        'Tutti i prodotti tipici italiani, regione per regione: l\'elenco completo 2026 con DOP, IGP e prodotti tradizionali, la ricerca e le schede.', tipici.pagina_mappa(), r='../', menu='prodotti-tipici/',
         schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base))]), encoding='utf-8')
     (cartella / 'elenco.json').write_text(tipici.dati_ricerca(), encoding='utf-8')
     for regione, (slug, di, _) in tipici.REGIONI.items():
@@ -433,7 +433,7 @@ def costruisci():
     for p in (RADICE / 'src/pagine').glob('*.html'):
         d = leggi(p)
         schemi = [json.loads(d['schema'])] if d.get('schema') else []
-        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
+        corpo = d['corpo'].replace('<!--ULTIME-->', ultime).replace('<!--RETE-->', in_rete).replace('<!--TIPICI-->', tipici.in_home()).replace('<!--CUCINE-->', '<a href="per-le-cucine/">L\'Italia, prodotto per prodotto →</a>' if piatti else '')
         (RADICE / 'site' / (d['slug'] + '.html')).write_text(pagina(d['slug'] + '.html', d['titolo'], d['desc'], corpo, r=d.get('radice', ''), menu=d.get('menu') or None, noindex=d.get('noindex') == 'si', schemi=schemi), encoding='utf-8')
 
     righe = [f'<url><loc>{URL}{u}</loc></url>' for u in PAGINE_FISSE] + [f'<url><loc>{URL}guide/{s}.html</loc></url>' for s, _, _ in STORICHE] + [f'<url><loc>{URL}guide/{g["slug"]}.html</loc><lastmod>{g.get("aggiornata") or g["data"]}</lastmod></url>' for g in nuove]

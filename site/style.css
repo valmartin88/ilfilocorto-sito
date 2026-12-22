@@ -419,7 +419,7 @@ th{background:var(--tenue);color:var(--grigio);font-size:12.5px;font-weight:600;
 
 /* ---------- 14. Schermi piccoli ---------- */
 .azioni{display:none}
-@media (max-width:980px){
+@media (max-width:1170px){
   .js .t2 .wrap{gap:10px 14px}
   .js .t2 .azioni{display:flex;gap:10px;align-items:center;margin-left:auto}
   .js .t2 .azioni .btn{min-height:42px;padding:0 18px;font-size:15px}
@@ -497,6 +497,7 @@ ul.voti i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(v
 
 /* «L'Italia da assaggiare» (strumenti/tipici.py): la mappa e le schede dei prodotti tipici */
 .mappa-pagina .capo{padding-bottom:28px}
+.casa-t .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}.casa-t .mappa-t{display:block;max-width:440px;margin:0 auto}.casa-t .grande{margin-top:16px;max-width:520px}.casa-t .btns{margin-top:26px}
 .campo-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
 .mappa-t{width:100%;height:auto;overflow:visible}
 .mappa-t path{fill:#e3e8e2;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
@@ -555,7 +556,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .chi-t .btns{margin-top:20px}
 .cerchi-t{margin-top:20px}
 .altri-t{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.altri-t .carta-t{grid-template-columns:1fr;border:0;padding:0;align-content:start;gap:12px}.altri-t .carta-t img,.altri-t .senza-t{width:100%;height:auto;aspect-ratio:4/3}
-@media (max-width:860px){.campo-t{grid-template-columns:1fr}.due-t{grid-template-columns:1fr}.mappa-pagina .mappa-t{max-width:440px;margin:0 auto}}
+@media (max-width:860px){.campo-t,.casa-t .wrap{grid-template-columns:1fr}.casa-t .wrap>:first-child{order:2}.casa-t .mappa-t{max-width:340px}.due-t{grid-template-columns:1fr}.mappa-pagina .mappa-t{max-width:440px;margin:0 auto}}
 @media (max-width:640px){.alto-t{grid-template-columns:1fr 84px;gap:14px}.anno-t{grid-template-columns:repeat(6,1fr)}.usi-t li{grid-template-columns:1fr}
   .altri-t{grid-template-columns:1fr;gap:0}.altri-t .carta-t{grid-template-columns:84px 1fr;padding:12px 0;border-top:1px solid var(--linea);align-items:center;gap:16px}.altri-t .carta-t img{width:84px;height:84px}
   .alto-t h1{font-size:clamp(32px,10.4vw,44px)}

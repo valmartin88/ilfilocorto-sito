@@ -50,7 +50,7 @@ def scheda_di(nome, regione):
     return None
 
 
-def mappa(solo=None, regione=None):
+def mappa(solo=None, regione=None, base=''):
     """La mappa: ogni regione porta alla sua pagina. Con «solo» (un prodotto) o «regione» diventa la mappina in alto alla pagina."""
     dati = json.loads((QUI / 'regioni.json').read_text(encoding='utf-8'))
     piccola = solo or regione
@@ -60,7 +60,7 @@ def mappa(solo=None, regione=None):
         if piccola:
             parti += f'<path d="{forma}"' + (' class="si"' if nome == accesa else '') + '/>'
         else:
-            parti += f'<a href="{REGIONI[nome][0]}.html" aria-label="{nome}: {quanti(nome)} prodotti"><path class="si" d="{forma}"><title>{nome}</title></path></a>'
+            parti += f'<a href="{base}{REGIONI[nome][0]}.html" aria-label="{nome}: {quanti(nome)} prodotti"><path class="si" d="{forma}"><title>{nome}</title></path></a>'
     punti = ''.join(f'<circle cx="{p["xy"][0]}" cy="{p["xy"][1]}" r="{20 if solo else 5}"/>' for p in ([solo] if solo else [] if regione else PRODOTTI))
     aria = 'aria-hidden="true"' if piccola else 'role="group" aria-label="Mappa dell\'Italia: scegli una regione"'
     return f'<svg class="mappa-t{"" if piccola else " grande-t"}" viewBox="0 0 {dati["w"]} {dati["h"]}" {aria}>{parti}<g class="punti-t">{punti}</g></svg>'
@@ -139,6 +139,13 @@ def pagina_mappa():
             f'<section class="schede-t"><h2>{len(PRODOTTI)} prodotti da conoscere</h2><p>Cosa sono, quando si trovano, come si riconoscono e come si usano.</p>{schede}</section>'
             f'<p class="piccolo crediti-t">Elenco: <a href="{MASAF}" rel="noopener">Ministero dell\'agricoltura, prodotti agroalimentari tradizionali {ANNO}</a>. Confini delle regioni: ISTAT, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener">CC BY 4.0</a>, da openpolis, semplificati.</p></div>'
             + CANDIDATI_T.format('Ne fai uno tu?') + SCRIPT_MAPPA)
+
+
+def in_home():
+    """La fascia nella pagina iniziale, al posto di <!--TIPICI-->."""
+    return (f'<section class="sez bianca casa-t"><div class="wrap"><div>{mappa(base=CARTELLA)}</div><div><p class="occhiello">Prodotti tipici</p><h2>L\'Italia da assaggiare</h2>'
+            f'<p class="grande">{migliaia(TOTALE)} prodotti tipici, regione per regione. Tocca la tua e scopri cosa sono, quando si trovano e come si usano.</p>'
+            f'<div class="btns"><a class="btn verde" href="{CARTELLA}">Apri la mappa →</a></div></div></div></section>')
 
 
 def pagina_regione(r):
