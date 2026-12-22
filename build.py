@@ -7,6 +7,7 @@ Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi co
 - src/guide/<slug>.html       -> site/guide/<slug>.html          guide per i produttori
 - src/territori/<slug>.html   -> site/territori/<slug>.html      le zone d'Italia
 - src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti italiani, per chi cucina
+- strumenti/tipici.py         -> site/prodotti-tipici/          «L'Italia da assaggiare»: la mappa e le schede dei prodotti
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
   Si pubblica un produttore SOLO con il consenso scritto (vedi README). I prodotti compaiono solo dopo l'assaggio (campo assaggi).
   La visita in azienda serve per il filo d'oro.
@@ -19,9 +20,10 @@ import json, pathlib, datetime, re, runpy, sys
 RADICE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
+import tipici  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '25'
+CSS_V = '26'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -340,6 +342,24 @@ def produttori(elenco):
            '', cta('../'), menu='produttori/', griglia=f'<div class="carte-p n{min(len(elenco), 3)}">' + ''.join(carta_p(d) for d in elenco) + '</div>')
 
 
+# ---------- «L'Italia da assaggiare»: la mappa dei prodotti tipici (dati e testi in strumenti/tipici.py) ----------
+
+def prodotti_tipici(rete):
+    base = tipici.CARTELLA
+    cartella = RADICE / 'site' / base
+    cartella.mkdir(parents=True, exist_ok=True)
+    (cartella / 'index.html').write_text(pagina(base + 'index.html', 'Prodotti tipici italiani: la mappa per regione | Filo Corto',
+        'La mappa dei prodotti tipici italiani: tocca una regione e scopri cosa sono, quando si trovano, come si usano e chi li fa.', tipici.pagina_mappa(), r='../',
+        schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base))]), encoding='utf-8')
+    for p in tipici.PRODOTTI:
+        percorso = base + p['slug'] + '.html'
+        testo = pagina(percorso, p['titolo'] + ' | Filo Corto', p['desc'], tipici.pagina_prodotto(p, rete), r='../', articolo=True,
+                       schemi=[briciole_schema(('Filo Corto', URL), (tipici.NOME, URL + base), (p['nome'], URL + percorso))])
+        if p.get('pagina'):   # c'è già una pagina più completa: per Google vale quella
+            testo = testo.replace(f'<link rel="canonical" href="{URL}{percorso}">', f'<link rel="canonical" href="{URL}{p["pagina"][0]}">')
+        (cartella / (p['slug'] + '.html')).write_text(testo, encoding='utf-8')
+
+
 # ---------- Controlli prima di pubblicare ----------
 
 def controlla():
@@ -391,6 +411,7 @@ def costruisci():
     territori(zone)
     per_le_cucine(piatti)
     produttori(rete)
+    prodotti_tipici(rete)
 
     # In home: le ultime uscite (si aggiornano da sole) e, quando ci sono, i produttori della rete.
     uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: t[1].get('data', ''), reverse=True)
@@ -415,6 +436,7 @@ def costruisci():
         righe += [f'<url><loc>{URL}per-le-cucine/</loc></url>'] + [f'<url><loc>{URL}per-le-cucine/{d["slug"]}.html</loc><lastmod>{d["data"]}</lastmod></url>' for d in piatti]
     if rete:
         righe += [f'<url><loc>{URL}produttori/</loc></url>'] + [f'<url><loc>{URL}produttori/{d["slug"]}.html</loc></url>' for d in rete]
+    righe += [f'<url><loc>{URL}{tipici.CARTELLA}</loc></url>'] + [f'<url><loc>{URL}{tipici.CARTELLA}{p["slug"]}.html</loc></url>' for p in tipici.PRODOTTI if not p.get('pagina')]
     (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt

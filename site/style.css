@@ -494,3 +494,50 @@ ul.voti i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(v
 .foto-coppia{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 34px}
 .foto-coppia .foto-art{margin:0}
 @media (max-width:640px){.foto-coppia{grid-template-columns:1fr}}
+
+/* «L'Italia da assaggiare» (strumenti/tipici.py): la mappa e le schede dei prodotti tipici */
+.mappa-pagina .capo{padding-bottom:28px}
+.campo-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.mappa-t{width:100%;height:auto;overflow:visible}
+.mappa-t path{fill:#e3e8e2;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.mappa-t path.si{fill:var(--verde)}
+.mappa-t a{cursor:pointer;outline:none}
+.mappa-t a:hover path{fill:#cfd8cf}.mappa-t a:hover path.si{fill:var(--verde-scuro)}
+.mappa-t a[aria-current] path{fill:var(--bosco)}
+.mappa-t a:focus-visible path{stroke:var(--arancio);stroke-width:4}
+.punti-t{pointer-events:none}.punti-t circle{fill:#fff;stroke:var(--arancio);stroke-width:6}
+#elenco-t{scroll-margin-top:96px}
+.testa-t{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-bottom:8px}
+.testa-t h2{font-size:28px}
+.testa-t button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:600 15px/1 var(--f);cursor:pointer}
+.testa-t button[hidden],.carta-t[hidden],#vuoto-t[hidden]{display:none}
+.carta-t{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--linea);text-decoration:none;color:var(--testo);line-height:1.4}
+.carta-t img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:var(--tenue)}
+.carta-t small{display:block;font-size:14px;color:var(--grigio)}
+.carta-t b{display:block;margin:2px 0 4px;font-weight:650;font-size:22px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.carta-t:hover b{color:var(--verde)}
+#vuoto-t{border-top:1px solid var(--linea);padding:20px 0;font-size:18px}
+.crediti-t{padding:26px 0 clamp(44px,6vw,72px)}
+.scheda-t{padding-top:clamp(28px,4vw,52px);max-width:1000px}
+.scheda-t h2{font-size:clamp(25px,2.8vw,32px);margin-bottom:12px}
+.scheda-t section{margin-top:clamp(38px,5vw,56px)}
+.scheda-t section>p,.due-t p{max-width:680px;color:var(--testo)}.scheda-t section>p+p,.due-t p+p{margin-top:12px}
+.alto-t{display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:center;margin:22px 0 32px}
+.alto-t h1{margin-bottom:14px}
+.due-t{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.due-t figure{margin:0}.due-t img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--tenue)}
+.due-t figcaption{margin-top:8px;font-size:13px;color:var(--grigio)}
+.anno-t{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.anno-t li{padding:11px 0;border-radius:8px;background:var(--verde-tenue);color:var(--testo);font-size:14px;line-height:1.1;text-align:center}
+.anno-t li.si{background:var(--verde);color:#fff;font-weight:650}
+.usi-t{list-style:none;margin:0;padding:0}
+.usi-t li{display:grid;grid-template-columns:minmax(150px,.45fr) 1fr;gap:4px 24px;padding:14px 0;border-top:1px solid var(--linea)}
+.usi-t b{font-weight:650}.usi-t span{color:var(--testo)}
+.chi-t{padding:clamp(24px,4vw,40px);border-radius:var(--r);background:var(--verde-tenue)}
+.chi-t .btns{margin-top:20px}
+.cerchi-t{margin-top:20px}
+.altri-t{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.altri-t .carta-t{grid-template-columns:1fr;border:0;padding:0;align-content:start;gap:12px}.altri-t .carta-t img{width:100%;height:auto;aspect-ratio:4/3}
+@media (max-width:860px){.campo-t{grid-template-columns:1fr}.due-t{grid-template-columns:1fr}.mappa-pagina .mappa-t{max-width:440px;margin:0 auto}}
+@media (max-width:640px){.alto-t{grid-template-columns:1fr 84px;gap:14px}.anno-t{grid-template-columns:repeat(6,1fr)}.usi-t li{grid-template-columns:1fr}
+  .altri-t{grid-template-columns:1fr;gap:0}.altri-t .carta-t{grid-template-columns:84px 1fr;padding:12px 0;border-top:1px solid var(--linea);align-items:center;gap:16px}.altri-t .carta-t img{width:84px;height:84px}
+  .carta-t{grid-template-columns:84px 1fr;gap:16px}.carta-t img{width:84px;height:84px}}
