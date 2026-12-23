@@ -468,7 +468,8 @@ def filo_verde():
                 ('<a class="marchio" href="../" aria-label="Filo Corto, pagina iniziale">', '<a class="marchio" href="./" aria-label="Filo Verde, pagina iniziale">'),
                 ('<b>filo corto</b><small>Dal produttore alla cucina</small></span></a>', '<b>filo verde</b><small>di Filo Corto</small></span></a>' + due.format('su')),
                 ('</header>', '</header>' + due.format('giu')),
-                ('</head>', '<style>@view-transition{navigation:auto}</style>\n</head>')):
+                # con la rete debole una foto può non arrivare: si riprova una volta invece di lasciare il riquadro rotto
+                ('</head>', '<style>@view-transition{navigation:auto}</style>\n<script>addEventListener("error",function(e){var i=e.target;if(i.tagName==="IMG"&&!i.gia){i.gia=1;setTimeout(function(){i.src=i.src},1200)}},true)</script>\n</head>')):
             assert prima in testo, prima
             testo = testo.replace(prima, dopo, 1)
         if nome == 'index.html':   # si installa da qui; chi ha già la sua azienda ci torna dritto quando apre l'icona

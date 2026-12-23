@@ -9,10 +9,19 @@ self.addEventListener('message', function (e) { var l = e.data && e.data.tieni; 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   var pagina = e.request.mode === 'navigate';
-  e.respondWith(fetch(e.request).then(function (r) {
-    if (r.ok) { var copia = r.clone(); caches.open(CASSA).then(function (c) { c.put(e.request, copia) }) }
-    return r;
-  }).catch(function () {
-    return caches.open(CASSA).then(function (c) { return c.match(e.request, { ignoreSearch: pagina }).then(function (r) { return r || (pagina ? c.match('./') : Response.error()) }) });
+  function prendi() {
+    return fetch(e.request).then(function (r) {
+      if (r.ok) { var copia = r.clone(); caches.open(CASSA).then(function (c) { c.put(e.request, copia) }) }
+      return r;
+    });
+  }
+  e.respondWith(prendi().catch(function () {
+    return caches.open(CASSA).then(function (c) {
+      return c.match(e.request, { ignoreSearch: pagina }).then(function (r) {
+        if (r) return r;
+        // in campagna la rete va e viene: prima di arrendersi si riprova una volta
+        return (navigator.onLine === false ? Promise.reject() : new Promise(function (ok) { setTimeout(ok, 800) }).then(prendi)).catch(function () { return pagina ? c.match('./') : Response.error() });
+      });
+    });
   }));
 });
