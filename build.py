@@ -472,7 +472,8 @@ def filo_verde():
             assert prima in testo, prima
             testo = testo.replace(prima, dopo, 1)
         if nome == 'index.html':   # si installa da qui; chi ha già la sua azienda ci torna dritto quando apre l'icona
-            testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1)
+            testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1).replace('<body>', '<body>\n' + piante.apertura(), 1)
+            testo = testo.replace('<link rel="manifest"', '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Filo Verde">\n<link rel="manifest"', 1)
         (cartella / nome).write_text(testo, encoding='utf-8')
 
     def corta(inizio, lunga, breve):   # Google taglia le descrizioni oltre i 160 caratteri circa
