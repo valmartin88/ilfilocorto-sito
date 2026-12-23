@@ -1,6 +1,6 @@
 """Calcolatori gratuiti di Filo Verde per chi produce: pagine nate per la ricerca, utili anche da sole.
 
-Ogni pagina ha un conto che funziona nel telefono (site/filo-verde/calcoli.js), una spiegazione che si legge senza JavaScript e il passaggio a Filo Verde Pro.
+Ogni pagina ha un conto che funziona nel telefono (site/filo-verde/calcoli.js), una spiegazione che si legge senza JavaScript e il passaggio a «La mia azienda».
 Scelti il 23/12/2026. I numeri di ricerca non sono ancora stati controllati su Google Trends: farlo prima di aggiungerne altri.
 """
 import datetime
@@ -41,7 +41,7 @@ def tabella(testa, righe):
 
 
 def pro(titolo, testo):
-    return f'<section class="sv-invito"><div><h2>{titolo}</h2><p>{testo}</p></div><a class="btn" href="{piante.PRO}">Guarda Filo Verde Pro</a></section>'
+    return f'<section class="sv-invito"><div><h2>{titolo}</h2><p>{testo}</p></div><a class="btn" href="{piante.PRO}">Guarda l’app gratuita</a></section>'
 
 
 def righe(salta=''):
@@ -62,7 +62,7 @@ def parto():
             '<section><h2>Se la monta è il primo del mese</h2>' + tabella(['Monta', 'Mucca', 'Pecora e capra', 'Scrofa'], [(f'1º {MESI[m - 1]}', nasce(m, sp['vacca']), nasce(m, sp['pecora']), nasce(m, sp['scrofa'])) for m in range(1, 13)]) + '</section>'
             '<section class="prosa"><h2>Quando si avvicina il giorno</h2><ul><li>Prepara un posto pulito, asciutto e tranquillo, dove puoi arrivare in fretta.</li><li>Tieni a portata di mano il numero del veterinario.</li><li>Se la data è passata da più di una settimana, sentilo anche se l’animale sta bene.</li></ul>'
             '<h2>Mucca da latte: l’asciutta</h2><p>Di solito si smette di mungere circa due mesi prima del parto. Il momento giusto per ogni capo si decide con il veterinario.</p></section>'
-            + pro('Hai più di un capo?', 'Filo Verde Pro tiene le date di tutta la stalla, ti avvisa prima di ogni nascita e segna latte, cure e giorni di attesa.'), ['ter', 'wik'])
+            + pro('Hai più di un capo?', 'Filo Verde tiene le date di tutta la stalla, ti avvisa prima di ogni nascita e segna latte, cure e giorni di attesa.'), ['ter', 'wik'])
 
 
 def trattare():
@@ -72,7 +72,7 @@ def trattare():
             + '<p class="sv-dopo">Con più di 18 km/h di vento non si tratta. Tra 12 e 18 sei al limite: una parte del prodotto finisce fuori dal campo. Le 4 ore senza pioggia e le temperature sono una nostra regola prudente: se l’etichetta dice altro, vale l’etichetta.</p></section>'
             '<section class="prosa"><h2>Prima di partire</h2><ul><li>Leggi l’etichetta: dose, distanza dall’acqua, giorni di attesa prima della raccolta.</li><li>Guarda se le piante o l’erba sotto sono in fiore: in fioritura le api sono al lavoro.</li><li>Controlla da che parte va il vento e chi c’è vicino: case, strade, campi di altri.</li><li>Per i prodotti professionali serve il <a href="../guide/patentino-fitosanitario.html">patentino</a>.</li><li>Se lo fai per lavoro, segna il trattamento: dal 1° gennaio 2027 il <a href="../guide/quaderno-di-campagna-digitale.html">quaderno di campagna è digitale</a>.</li></ul>'
             '<h2>Mattina o sera?</h2><p>Di solito la mattina presto: c’è meno vento e fa più fresco. La sera va bene se le foglie fanno in tempo ad asciugarsi. Nelle ore calde le gocce evaporano prima di arrivare e lo zolfo può bruciare le foglie.</p><p>Usi il rame? Leggi <a href="verderame.html">quando dare il verderame</a>, pianta per pianta.</p></section>'
-            + pro('Poi quando posso raccogliere?', 'Filo Verde Pro segna il trattamento, conta i giorni di carenza e ti avvisa se è presto. Tiene anche il registro, in ordine per i controlli.'), ['top'])
+            + pro('Poi quando posso raccogliere?', 'Filo Verde segna il trattamento, conta i giorni di carenza e ti avvisa se è presto. Tiene anche il registro.'), ['top'])
 
 
 def satellite():
@@ -82,7 +82,7 @@ def satellite():
             '<h2>A cosa serve</h2><ul><li>Trovare la parte del campo più debole, prima di farlo tutto a piedi.</li><li>Capire dove manca acqua, dove il terreno è diverso o dove mancano piante.</li><li>Vedere se una zona peggiora da un mese all’altro.</li></ul>'
             '<h2>Cosa non può dirti</h2><ul><li>Non vede la singola pianta: ogni quadratino è largo 10 metri.</li><li>Non riconosce le malattie. Ti dice dove andare a guardare.</li><li>Nei vigneti e nei frutteti conta anche l’erba tra le file.</li><li>D’inverno le piante senza foglie sembrano deboli, ma stanno riposando.</li><li>Non vede sotto le serre e sotto le nuvole.</li></ul>'
             '<h2>Da dove arrivano le immagini</h2><p>Dai satelliti europei Sentinel-2, che ripassano sull’Italia ogni pochi giorni. Le immagini sono pubbliche e gratuite.</p></section>'
-            + pro('Vuoi sapere se sta peggiorando?', 'Filo Verde Pro usa i confini veri del tuo campo, lo confronta con un mese prima e con l’anno scorso e ti porta davanti alla zona più debole.'), ['khl'])
+            + pro('Vuoi sapere se sta peggiorando?', 'La parte Pro di Filo Verde, aperta il primo mese, usa i confini veri del tuo campo, lo confronta con un mese prima e con l’anno scorso e ti porta davanti alla zona più debole.'), ['khl'])
 
 
 def thi(c, u):
@@ -102,7 +102,7 @@ def caldo():
             '<section class="prosa"><h2>Cos’è il THI</h2><p>È un numero che mette insieme temperatura e umidità. Con l’aria umida la vacca non riesce a raffreddarsi: 28 gradi umidi possono pesare più di 32 asciutti.</p>'
             '<h2>Da cosa si capisce</h2><ul><li>Respirano in fretta, con la bocca aperta.</li><li>Stanno in piedi invece di sdraiarsi.</li><li>Mangiano meno e si affollano all’abbeveratoio.</li><li>Il latte cala dopo uno o due giorni.</li></ul>'
             '<h2>Cosa fare</h2><ul><li>Acqua fresca e pulita, sempre, in più punti.</li><li>Ombra e aria: aperture libere, ventilatori sulla corsia e sulle cuccette.</li><li>Acqua sul dorso insieme ai ventilatori: solo acqua, senza aria, aumenta l’umidità.</li><li>Mangime la sera e la mattina presto.</li><li>Se una vacca è a terra o respira a fatica chiama subito il veterinario.</li></ul></section>'
-            + pro('Te lo diciamo prima', 'Filo Verde Pro guarda il meteo della tua stalla, ti avvisa quando arriva il caldo e si accorge se il latte sta calando.'), ['thi'])
+            + pro('Te lo diciamo prima', 'Filo Verde guarda il meteo della tua stalla, ti avvisa quando arriva il caldo e si accorge se il latte sta calando.'), ['thi'])
 
 
 CORPI = {'calcolo-parto-animali': parto, 'quando-trattare-vento-pioggia': trattare, 'campo-dal-satellite': satellite, 'caldo-in-stalla-thi': caldo}

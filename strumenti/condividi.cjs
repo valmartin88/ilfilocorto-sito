@@ -19,7 +19,7 @@ const TITOLI = { index: 'L’app per piante, orto e campi', 'filo-verde-pro': 'L
       *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;display:grid;grid-template-columns:1fr 330px;background:#e8f0ea;color:#191d1a;font-family:A}
       main{padding:64px 40px 60px 72px;display:flex;flex-direction:column}.m{font:800 38px/1 M;letter-spacing:-.02em}h1{margin:auto 0;font-size:${h1.length > 34 ? 82 : h1.length > 24 ? 94 : 110}px;line-height:.98;letter-spacing:-.045em;font-weight:760;text-wrap:balance}
       p{font-size:28px;font-weight:550}aside{background:${tinta};display:grid;place-items:center}aside div{width:230px;height:230px;border-radius:50%;background:#e8f0ea;display:grid;place-items:center}aside svg{width:170px;height:170px}</style>
-      <main><div class="m">filo verde</div><h1>${h1}</h1><p>Gratis su ilfilocorto.it</p></main><aside><div>${segno}</div></aside>`.replace('Gratis su', n === 'filo-verde-pro' ? 'Un mese di prova su' : 'Gratis su'));
+      <main><div class="m">filo verde</div><h1>${h1}</h1><p>Gratis su ilfilocorto.it</p></main><aside><div>${segno}</div></aside>`);
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(C, n + '.jpg'), type: 'jpeg', quality: 86 });
   }

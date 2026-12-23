@@ -58,18 +58,18 @@
    "label": "Leggi perché e cosa fare"
   },
   {
-   "src": "foto/pro-domande.jpg",
+   "src": "foto/pro-oggi.jpg",
    "sizes": "585x1140",
    "type": "image/jpeg",
    "form_factor": "narrow",
    "label": "La mia azienda: cosa fare oggi"
   },
   {
-   "src": "foto/pro-campi.jpg",
+   "src": "foto/pro-azienda.jpg",
    "sizes": "585x1140",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Campi e animali, visti dal satellite"
+   "label": "I tuoi campi, uno per uno"
   }
  ]
 }
