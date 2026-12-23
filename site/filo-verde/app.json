@@ -1,0 +1,23 @@
+{
+ "name": "Filo Verde, le piante di casa e dell’orto",
+ "short_name": "Filo Verde",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#e8f0ea",
+ "theme_color": "#e8f0ea",
+ "description": "Sintomi, cause e rimedi per le piante di casa e dell’orto.",
+ "icons": [
+  {
+   "src": "icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

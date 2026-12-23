@@ -1,0 +1,991 @@
+{
+ "fonti": {
+  "sic": [
+   "Regione Siciliana, mal secco",
+   "https://terra.regione.sicilia.it//wp-content/uploads/2021/04/Linee-guida-per-la-lotta-al-mal-secco.pdf"
+  ],
+  "sid": [
+   "Regione Siciliana, difesa integrata 2026",
+   "https://regione.sicilia.it/sites/default/files/2026-04/allegato_al_ddg_n._2428_del_16_aprile_2026.pdf"
+  ],
+  "agr": [
+   "Cose di Casa, agrumi in vaso",
+   "https://www.cosedicasa.com/casa-in-fiore/balcone-terrazzo/curare-gli-agrumi-in-vaso-73137"
+  ],
+  "ort": [
+   "Regione Emilia-Romagna, schede dell’orto",
+   "https://agricoltura.regione.emilia-romagna.it/fattorie-progetti-didattici/pubblicazioni/le-schede-dellorto-appendice/@@download/publicationFile/IO%20COLTIVO_SCHEDE%20ORTO_Appendice%20Prodotti.pdf"
+  ],
+  "pom": [
+   "Cose di Casa, pomodori",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/pomodori-tutti-i-tipi-che-ci-sono-come-coltivarli-e-le-cure-giuste-una-ricetta-71828"
+  ],
+  "inr": [
+   "INRAE, marciume apicale",
+   "https://ephytia.inrae.fr/en/C/24046/Tropileg-Blossom-end-rot"
+  ],
+  "mpo": [
+   "Regione Marche, pomodoro 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/ortive/DIFESA_Marche_Pomodoro%20da%20mensa_2026_v1.pdf"
+  ],
+  "umb": [
+   "Regione Umbria, occhio di pavone",
+   "https://www.regione.umbria.it/documents/18/25323861/Occhio+di+pavone.pdf/bf758ec0-e55e-4ee4-832e-4da259e75748"
+  ],
+  "mol": [
+   "Regione Marche, olivo 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/arboree/DIFESA_Marche_Olivo_2026_v1.pdf"
+  ],
+  "mop": [
+   "Regione Marche, potatura dell’olivo",
+   "https://meteo.regione.marche.it/assets/notiziario/nomc206.pdf"
+  ],
+  "pie": [
+   "Regione Piemonte, Xylella",
+   "https://www.regione.piemonte.it/web/node/3141"
+  ],
+  "laz": [
+   "Regione Lazio, peronospora",
+   "https://regione.lazio.it/sites/default/files/2024-06/Avversita-piante-Plasmopara-viticola.pdf"
+  ],
+  "ars": [
+   "ARSAC Calabria, oidio",
+   "https://www.arsacweb.it/wp-content/uploads/2025/07/Oidio-vite-Scheda-Tecnica-ARSAC-REV-2025.pdf"
+  ],
+  "mvi": [
+   "Regione Marche, vite 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/arboree/DIFESA_Marche_Vite_da_vino_2026_v1.pdf"
+  ],
+  "tos": [
+   "Regione Toscana, flavescenza dorata",
+   "https://www.regione.toscana.it/it/-/flavescenza-dorata-cosa-fare-in-presenza-di-sintomi-attribuibili-alla-malattia"
+  ],
+  "tar": [
+   "Progetto Vireclì, potatura tardiva",
+   "https://orgprints.org/id/eprint/54987/15/6.-VIRECLI-Late-prunning-EPA_IT.pdf"
+  ],
+  "oid": [
+   "Regione Emilia-Romagna, mal bianco",
+   "https://agricoltura.regione.emilia-romagna.it/fitosanitario/temi/avversita/schede/orticole/file/melone/cucurbitacee-come-difenderle-dalloidio"
+  ],
+  "zuc": [
+   "Cose di Casa, zucchine",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/coltivare-le-zucchine-nellorto-46757"
+  ],
+  "ros": [
+   "Cose di Casa, rosmarino",
+   "https://www.cosedicasa.com/casa-in-fiore/piante/rosmarino-79244"
+  ]
+ },
+ "piante": {
+  "limone": {
+   "nome": "Limone",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare il limone",
+     "testo": "Da fine inverno all’estate, con tempo asciutto. Togli i rami secchi e i succhioni alla base. Mai dopo metà settembre: i tagli restano aperti alle malattie.",
+     "mesi": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il limone",
+     "testo": "In estate spesso e bene, in inverno poco ma senza smettere. Bagna quando la terra è asciutta in superficie e svuota il sottovaso.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare il limone",
+     "testo": "In primavera, passato il freddo. In vaso usa terriccio per agrumi e argilla espansa sul fondo.",
+     "mesi": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere i limoni",
+     "testo": "Dipende dalla varietà: molte danno il raccolto più grande tra autunno e primavera. Taglia il picciolo con le forbici, non tirare.",
+     "mesi": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-gialle",
+     "titolo": "Limone con le foglie gialle",
+     "breve": "Foglie gialle",
+     "grado": "",
+     "cause": [
+      [
+       "La foglia è gialla ma le nervature restano verdi",
+       "Manca il ferro",
+       "Succede con acqua o terra calcarea. Usa ferro chelato sul terriccio e acqua poco calcarea."
+      ],
+      [
+       "La terra è sempre bagnata",
+       "Troppa acqua",
+       "Le radici non respirano. Lascia asciugare, svuota il sottovaso e controlla che il vaso scoli."
+      ],
+      [
+       "Ingialliscono le foglie vecchie, le nuove sono verdi",
+       "Manca nutrimento",
+       "In primavera dai un concime per agrumi ricco di azoto."
+      ],
+      [
+       "Ingiallisce un solo lato e i rametti seccano dalla punta",
+       "Può essere mal secco",
+       "È una malattia seria: guarda «Rami che seccano»."
+      ]
+     ],
+     "fonti": [
+      "agr",
+      "sic"
+     ]
+    },
+    {
+     "id": "foglie-che-cadono",
+     "titolo": "Limone che perde le foglie",
+     "breve": "Perde le foglie",
+     "grado": "",
+     "cause": [
+      [
+       "È successo dopo il freddo o uno spostamento",
+       "Freddo o sbalzo di temperatura",
+       "Il limone regge bene fino a circa 3–5 °C. Riparalo vicino a un muro a sud e avvolgi vaso e chioma con tessuto non tessuto."
+      ],
+      [
+       "È in casa, vicino al termosifone",
+       "Aria calda e secca",
+       "Spostalo in un posto luminoso e fresco, come una veranda non riscaldata."
+      ],
+      [
+       "La terra è zuppa",
+       "Troppa acqua",
+       "Riduci le annaffiature e togli l’acqua dal sottovaso."
+      ],
+      [
+       "La foglia cade ma il gambetto resta sul ramo",
+       "Può essere mal secco",
+       "Guarda «Rami che seccano»."
+      ]
+     ],
+     "fonti": [
+      "agr",
+      "sic"
+     ]
+    },
+    {
+     "id": "rami-secchi",
+     "titolo": "Limone con i rami che seccano",
+     "breve": "Rami che seccano",
+     "grado": "g",
+     "cause": [
+      [
+       "Gratti la corteccia e il legno è rosa o arancio",
+       "Mal secco",
+       "È un fungo che entra dalle ferite. Taglia sotto la parte malata con tempo asciutto, in tarda primavera o estate. Disinfetta le forbici e allontana i rami."
+      ],
+      [
+       "È successo dopo il gelo e il legno è bruno",
+       "Danno da freddo",
+       "Aspetta la primavera: quando spuntano le gemme vedi dove tagliare."
+      ]
+     ],
+     "fonti": [
+      "sic",
+      "sid"
+     ]
+    },
+    {
+     "id": "scudetti",
+     "titolo": "Limone con scudetti e formiche",
+     "breve": "Scudetti e formiche",
+     "grado": "",
+     "cause": [
+      [
+       "Placchette rosse o marroni che si staccano con l’unghia",
+       "Cocciniglia",
+       "Se sono poche toglile con un panno umido. Blocca le formiche, che la proteggono, e sfoltisci la chioma."
+      ],
+      [
+       "Fiocchi bianchi come cotone",
+       "Cocciniglia cotonosa",
+       "Toglila con un batuffolo bagnato e ricontrolla dopo una settimana."
+      ]
+     ],
+     "fonti": [
+      "sid"
+     ]
+    },
+    {
+     "id": "foglie-accartocciate",
+     "titolo": "Limone con le foglie accartocciate",
+     "breve": "Foglie accartocciate",
+     "grado": "",
+     "cause": [
+      [
+       "Ci sono scie argentate nella foglia",
+       "Minatrice degli agrumi",
+       "Colpisce solo le foglie giovani. Su una pianta adulta di solito basta aspettare. Non esagerare con l’azoto in estate."
+      ],
+      [
+       "Ci sono insetti verdi o neri sotto",
+       "Afidi",
+       "Lava via con un getto d’acqua e controlla le formiche."
+      ],
+      [
+       "La terra è molto secca",
+       "Sete",
+       "Bagna a fondo, poi torna a un ritmo regolare."
+      ]
+     ],
+     "fonti": [
+      "agr"
+     ]
+    }
+   ]
+  },
+  "basilico": {
+   "nome": "Basilico",
+   "domande": [
+    {
+     "id": "cimare",
+     "titolo": "Quando cimare il basilico",
+     "testo": "Taglia le punte appena spuntano i fiori, sopra due foglie. Così resta tenero e si allarga.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il basilico",
+     "testo": "Spesso nei giorni caldi, poco per volta. Bagna la terra e mai le foglie.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare il basilico",
+     "testo": "A inizio primavera, quando non gela più. Poi dirada le piantine.",
+     "mesi": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere il basilico",
+     "testo": "Da giugno a settembre. Prendi le cime, non le singole foglie grandi in basso.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-gialle",
+     "titolo": "Basilico con le foglie gialle",
+     "breve": "Foglie gialle",
+     "grado": "",
+     "cause": [
+      [
+       "La terra è bagnata da giorni",
+       "Troppa acqua",
+       "È la causa più comune. Lascia asciugare la superficie e svuota il sottovaso."
+      ],
+      [
+       "Sotto la foglia c’è una muffa grigia",
+       "Peronospora",
+       "Togli le foglie colpite, distanzia le piante e non bagnarle. Se è diffusa, elimina la pianta."
+      ],
+      [
+       "È nel vasetto del supermercato",
+       "Troppe piante in poca terra",
+       "Dividile in due o tre vasi più grandi."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "foglie-nere",
+     "titolo": "Basilico con le foglie nere",
+     "breve": "Foglie nere",
+     "grado": "",
+     "cause": [
+      [
+       "È stato al freddo o in frigorifero",
+       "Danno da freddo",
+       "Tienilo in casa quando le notti rinfrescano. Le foglie nere non tornano verdi: tagliale."
+      ],
+      [
+       "Le foglie si bagnano spesso",
+       "Funghi delle foglie",
+       "Bagna solo la terra, al mattino, e fai girare l’aria."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "appassisce",
+     "titolo": "Basilico che appassisce",
+     "breve": "Appassisce",
+     "grado": "g",
+     "cause": [
+      [
+       "La terra è secca",
+       "Sete",
+       "Bagna subito, da sotto. In poche ore si riprende."
+      ],
+      [
+       "La terra è bagnata",
+       "Radici marce",
+       "Togli l’acqua e fai asciugare. Se il fusto è molle alla base, salva le cime in un bicchiere d’acqua."
+      ],
+      [
+       "Il fusto ha strisce scure",
+       "Può essere fusariosi",
+       "Elimina la pianta e cambia la terra: il fungo resta nel terreno."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    }
+   ]
+  },
+  "pomodoro": {
+   "nome": "Pomodoro",
+   "domande": [
+    {
+     "id": "sfemminellare",
+     "titolo": "Quando togliere le femminelle",
+     "testo": "Da maggio ad agosto togli i getti che nascono tra fusto e foglia. Fallo quando sono piccoli, con le dita.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il pomodoro",
+     "testo": "Poco e regolare, la mattina presto o la sera, al piede. Se dai tanta acqua dopo il secco, i frutti si spaccano.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare e trapiantare il pomodoro",
+     "testo": "Semina al riparo tra febbraio e marzo. Trapianta in maggio o giugno, a circa 50 cm sulla fila.",
+     "mesi": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere i pomodori",
+     "testo": "In piena estate, quando il colore è pieno. Non metterli in frigorifero se non sono maturi.",
+     "mesi": [
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "culo-nero",
+     "titolo": "Pomodori con il fondo nero",
+     "breve": "Fondo nero",
+     "grado": "",
+     "cause": [
+      [
+       "Il sotto del frutto è scuro, secco e infossato",
+       "Marciume apicale",
+       "Non è un fungo. L’acqua arriva a sbalzi e il calcio non arriva al frutto. Bagna poco e regolare, pacciama e non esagerare con il concime."
+      ]
+     ],
+     "fonti": [
+      "inr",
+      "pom"
+     ]
+    },
+    {
+     "id": "macchie-foglie",
+     "titolo": "Pomodoro con macchie sulle foglie",
+     "breve": "Macchie sulle foglie",
+     "grado": "g",
+     "cause": [
+      [
+       "Macchie scure e umide, che crescono in pochi giorni",
+       "Peronospora",
+       "Togli subito le foglie colpite e non bagnare la chioma. Non metterle nel compost."
+      ],
+      [
+       "Macchie ad anelli, come un bersaglio, dalle foglie basse",
+       "Alternaria",
+       "Togli le foglie basse e l’anno dopo cambia posto."
+      ],
+      [
+       "Gallerie chiare e larghe",
+       "Tuta absoluta",
+       "Stacca le foglie con le gallerie e metti una trappola a feromone."
+      ]
+     ],
+     "fonti": [
+      "mpo",
+      "ort"
+     ]
+    },
+    {
+     "id": "foglie-arricciate",
+     "titolo": "Pomodoro con le foglie arricciate",
+     "breve": "Foglie arricciate",
+     "grado": "",
+     "cause": [
+      [
+       "Le foglie si arrotolano in alto nei giorni caldi, ma sono verdi",
+       "Caldo e sete",
+       "È una difesa. Bagna regolare e pacciama la terra."
+      ],
+      [
+       "Le foglie nuove sono piccole, gialle e deformi",
+       "Può essere un virus",
+       "Non si cura. Togli la pianta e controlla gli insetti sulle altre."
+      ],
+      [
+       "Ci sono insetti sotto le foglie",
+       "Afidi",
+       "Lava via con l’acqua e togli le cime più colpite."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "frutti-spaccati",
+     "titolo": "Pomodori che si spaccano",
+     "breve": "Frutti spaccati",
+     "grado": "",
+     "cause": [
+      [
+       "È piovuto o hai bagnato molto dopo giorni di secco",
+       "Troppa acqua tutta insieme",
+       "La buccia non cresce così in fretta. Raccogli i frutti quasi maturi prima dei temporali e tieni la terra sempre un po’ umida."
+      ]
+     ],
+     "fonti": [
+      "pom"
+     ]
+    }
+   ]
+  },
+  "olivo": {
+   "nome": "Olivo",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare l’olivo",
+     "testo": "Prima che riparta la vegetazione, di solito tra febbraio e metà aprile, quando non gela più. Sempre con tempo asciutto.",
+     "mesi": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare l’olivo",
+     "testo": "Una pianta adulta in terra resiste al secco. Aiutala in estate se è giovane o in vaso.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare un olivo",
+     "testo": "In autunno dove l’inverno è mite, a inizio primavera dove gela.",
+     "mesi": [
+      2,
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere le olive",
+     "testo": "Da ottobre a dicembre, quando iniziano a cambiare colore. Portale al frantoio il prima possibile.",
+     "mesi": [
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "macchie-foglie",
+     "titolo": "Olivo con macchie sulle foglie",
+     "breve": "Macchie ad anelli",
+     "grado": "",
+     "cause": [
+      [
+       "Macchie tonde ad anelli con un bordo giallo",
+       "Occhio di pavone",
+       "È un fungo che ama pioggia e umidità. Pota ogni anno per far passare l’aria e non dare troppo azoto. Se le foglie cadono in tanti rami, chiedi a un vivaio o a un tecnico."
+      ]
+     ],
+     "fonti": [
+      "umb",
+      "mol"
+     ]
+    },
+    {
+     "id": "olive-bucate",
+     "titolo": "Olive bucate o che cadono",
+     "breve": "Olive bucate",
+     "grado": "g",
+     "cause": [
+      [
+       "Piccole punture e gallerie dentro",
+       "Mosca dell’olivo",
+       "Appendi trappole da inizio estate e raccogli presto. Allontana le olive cadute."
+      ],
+      [
+       "Cadono piccole a inizio estate",
+       "Caduta naturale",
+       "La pianta tiene solo quelle che può nutrire."
+      ]
+     ],
+     "fonti": [
+      "mol"
+     ]
+    },
+    {
+     "id": "rami-secchi",
+     "titolo": "Olivo con i rami che seccano",
+     "breve": "Rami che seccano",
+     "grado": "r",
+     "cause": [
+      [
+       "Punte delle foglie bruciate e rami secchi sparsi",
+       "Può essere Xylella",
+       "Serve un’analisi. Avvisa il Servizio fitosanitario della tua regione e non spostare rami o piante."
+      ],
+      [
+       "È successo dopo una gelata",
+       "Danno da freddo",
+       "Aspetta la ripresa in primavera, poi taglia il secco."
+      ]
+     ],
+     "fonti": [
+      "pie"
+     ]
+    },
+    {
+     "id": "noduli",
+     "titolo": "Olivo con noduli sui rami",
+     "breve": "Noduli sui rami",
+     "grado": "",
+     "cause": [
+      [
+       "Escrescenze ruvide e legnose",
+       "Rogna",
+       "È un batterio che entra dalle ferite. Taglia i rami più colpiti con tempo asciutto e disinfetta le forbici ogni volta."
+      ]
+     ],
+     "fonti": [
+      "mol"
+     ]
+    }
+   ]
+  },
+  "vite": {
+   "nome": "Vite",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare la vite",
+     "testo": "In inverno, da gennaio a marzo. Dove gela tardi conviene finire a fine marzo: la pianta parte dopo e rischia meno.",
+     "mesi": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare la vite",
+     "testo": "Una vite adulta in terra chiede poco. Bagna le giovani nel primo anno e quella in vaso.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare la vite",
+     "testo": "Quando è a riposo, tra novembre e marzo, se la terra non è gelata. Compra barbatelle certificate.",
+     "mesi": [
+      1,
+      2,
+      10
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere l’uva",
+     "testo": "Tra agosto e ottobre. Assaggia: gli acini in basso maturano per ultimi.",
+     "mesi": [
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "macchie-gialle",
+     "titolo": "Vite con macchie gialle sulle foglie",
+     "breve": "Macchie gialle",
+     "grado": "g",
+     "cause": [
+      [
+       "Sembrano macchie d’olio, con muffa bianca sotto",
+       "Peronospora",
+       "Arriva con le piogge di primavera. Togli le foglie colpite e fai passare aria tra i grappoli."
+      ]
+     ],
+     "fonti": [
+      "laz",
+      "mvi"
+     ]
+    },
+    {
+     "id": "polvere-bianca",
+     "titolo": "Uva con la polvere bianca",
+     "breve": "Polvere bianca",
+     "grado": "g",
+     "cause": [
+      [
+       "Polvere bianca o grigia, acini che si spaccano",
+       "Oidio, o mal bianco",
+       "Apri la chioma. Lo zolfo si usa in anticipo, mai sopra i 32 °C perché brucia le foglie."
+      ],
+      [
+       "Velo sottile che va via con le dita, uva sana",
+       "È la pruina",
+       "È la cera naturale dell’acino. Va bene così."
+      ]
+     ],
+     "fonti": [
+      "ars"
+     ]
+    },
+    {
+     "id": "foglie-arrotolate",
+     "titolo": "Vite con foglie rosse o gialle arrotolate",
+     "breve": "Foglie arrotolate",
+     "grado": "r",
+     "cause": [
+      [
+       "Si arrotolano verso il basso e i grappoli seccano",
+       "Può essere flavescenza dorata",
+       "La lotta è obbligatoria. Avvisa il Servizio fitosanitario della tua regione: te lo dicono loro cosa fare."
+      ]
+     ],
+     "fonti": [
+      "tos"
+     ]
+    },
+    {
+     "id": "uva-marcia",
+     "titolo": "Uva che marcisce sulla pianta",
+     "breve": "Grappoli marci",
+     "grado": "",
+     "cause": [
+      [
+       "Muffa grigia sugli acini",
+       "Botrite",
+       "Togli gli acini marci e sfoglia intorno ai grappoli. L’anno dopo dai meno azoto."
+      ]
+     ],
+     "fonti": [
+      "mvi"
+     ]
+    }
+   ]
+  },
+  "zucchina": {
+   "nome": "Zucchina",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Le zucchine si potano?",
+     "testo": "Non serve. Togli solo le foglie vecchie, gialle o che toccano terra.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare le zucchine",
+     "testo": "Molto quando ci sono i frutti: in estate anche ogni giorno, al piede. La terra resta umida, mai zuppa.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare le zucchine",
+     "testo": "Direttamente in terra da aprile a giugno, quando di notte non scende sotto i 10 °C. Lascia un metro tra le piante.",
+     "mesi": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere le zucchine",
+     "testo": "Tutti i giorni, quando sono piccole. Più raccogli, più ne fa.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-bianche",
+     "titolo": "Zucchine con le foglie bianche",
+     "breve": "Foglie bianche",
+     "grado": "",
+     "cause": [
+      [
+       "Macchie bianche come farina",
+       "Mal bianco, o oidio",
+       "Togli le foglie peggiori e lascia passare l’aria. Se usi zolfo leggi l’etichetta: non tutte le piante lo sopportano."
+      ],
+      [
+       "Disegno argentato lungo le nervature, liscio al tatto",
+       "È la varietà",
+       "Molte zucchine hanno le foglie così. Stanno bene."
+      ]
+     ],
+     "fonti": [
+      "oid"
+     ]
+    },
+    {
+     "id": "marciscono",
+     "titolo": "Zucchine che marciscono piccole",
+     "breve": "Marciscono piccole",
+     "grado": "",
+     "cause": [
+      [
+       "Ingialliscono dalla punta quando il fiore è appena chiuso",
+       "Fiore non impollinato",
+       "Mancano gli insetti. La mattina prendi un fiore maschio e strofinalo dentro quello con la zucchina alla base."
+      ],
+      [
+       "Piove da giorni e i fiori restano attaccati bagnati",
+       "Muffa",
+       "Togli i fiori appassiti e solleva i frutti da terra."
+      ]
+     ],
+     "fonti": [
+      "zuc"
+     ]
+    },
+    {
+     "id": "foglie-appiccicose",
+     "titolo": "Zucchine con foglie appiccicose",
+     "breve": "Foglie appiccicose",
+     "grado": "",
+     "cause": [
+      [
+       "Insettini verdi o neri sotto la foglia",
+       "Afidi",
+       "Lava via con l’acqua. Lascia stare le coccinelle: li mangiano."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    }
+   ]
+  },
+  "rosmarino": {
+   "nome": "Rosmarino",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare il rosmarino",
+     "testo": "Dopo la fioritura, di solito in tarda primavera. Taglia le cime verdi e non scendere nel legno vecchio, che ributta poco.",
+     "mesi": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il rosmarino",
+     "testo": "Solo quando la terra è asciutta anche in profondità. In vaso una volta a settimana, due se fa molto caldo.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "talea",
+     "titolo": "Quando fare la talea di rosmarino",
+     "testo": "In primavera o a inizio autunno. Un rametto di 10–15 cm in acqua fa radici in un paio di settimane.",
+     "mesi": [
+      3,
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere il rosmarino",
+     "testo": "Tutto l’anno, al mattino. Taglia solo quello che ti serve.",
+     "mesi": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "secca",
+     "titolo": "Rosmarino che secca",
+     "breve": "Secca",
+     "grado": "g",
+     "cause": [
+      [
+       "Punte marroni, rami molli e terra umida",
+       "Troppa acqua",
+       "È quasi sempre questo. Togli le radici marce, aggiungi sabbia alla terra e bagna molto meno."
+      ],
+      [
+       "Terra dura e asciutta da settimane, vaso piccolo",
+       "Sete",
+       "Immergi il vaso per dieci minuti, fai scolare e cambia vaso."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    },
+    {
+     "id": "polvere-bianca",
+     "titolo": "Rosmarino con la polvere bianca",
+     "breve": "Polvere bianca",
+     "grado": "",
+     "cause": [
+      [
+       "Macchie bianche e foglie che ingialliscono",
+       "Mal bianco",
+       "Mettilo al sole e all’aria, taglia i rametti colpiti e bagna solo la terra."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    },
+    {
+     "id": "insetti-lucidi",
+     "titolo": "Insetti verdi e viola sul rosmarino",
+     "breve": "Insetti lucidi",
+     "grado": "",
+     "cause": [
+      [
+       "Coleotteri lucidi a strisce",
+       "Crisolina",
+       "Mangia le foglie. Scuoti i rami sopra un telo al mattino e raccoglili a mano."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    }
+   ]
+  }
+ }
+}
