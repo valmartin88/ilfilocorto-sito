@@ -252,13 +252,13 @@ def altre(titolo_occhiello, titolo, voci):
 
 # ---------- Guide per i produttori ----------
 # Intestazione di src/guide/<slug>.html: titolo, h1, desc, breve, intro, data (AAAA-MM-GG); facoltativi: foto, foto_alt,
-# aggiornata (AAAA-MM-GG: data dell'ultima revisione, per «Aggiornata a», dateModified e sitemap).
+# nota (a chi chiedere, se non è la ASL), aggiornata (AAAA-MM-GG: data dell'ultima revisione, per «Aggiornata a», dateModified e sitemap).
 
 def guide(nuove):
     tutte = [(g['slug'], g['h1'], g['breve']) for g in nuove] + STORICHE
     for g in nuove:
         vicine = ''.join(voce(s + '.html', t, b) for s, t, b in [t for t in tutte if t[0] != g['slug']][:3])
-        articolo(g, 'Guide', 'guide/', 'Questa guida è informativa e riassume le regole generali. Per i casi particolari fa fede la norma, e l\'ufficio a cui chiedere è la ASL del tuo territorio.',
+        articolo(g, 'Guide', 'guide/', g.get('nota') or 'Questa guida è informativa e riassume le regole generali. Per i casi particolari fa fede la norma, e l\'ufficio a cui chiedere è la ASL del tuo territorio.',
                  altre('Continua a leggere', 'Altre guide', vicine) + cta('../'), menu='guide/')
     dopo = '<div class="etichette"><a href="../territori/">Territori →</a><a href="../prova.html">Sei pronto? Fai la prova →</a>' + ('<a href="../per-le-cucine/">Per chi cucina →</a>' if STATO['cucine'] else '') + '</div>'
     indice('guide/', 'Guide', 'Guide per produttori: vendere a ristoranti e hotel | Filo Corto',
