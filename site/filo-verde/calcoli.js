@@ -18,7 +18,7 @@
       const d = x.data.instant.details; return { t: +new Date(x.time), c: d.air_temperature, v: (d.wind_speed || 0) * 3.6, u: d.relative_humidity, p: x.data.next_1_hours.details?.precipitation_amount || 0 }
     });
   };
-  const FONTE = '<p class="piccolo">Previsione di <a href="https://www.met.no/en" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, rielaborata. Le ore di oggi già passate sono grigie.</p>';
+  const fonte = (n = '') => `<p class="piccolo">Previsione di <a href="https://www.met.no/en" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, rielaborata.${n}</p>`;
   const chiave = t => new Date(t).toDateString(), quale = t => { const n = Math.round((new Date(chiave(t)) - new Date(new Date().toDateString())) / 864e5); return ['oggi', 'domani', 'dopodomani'][n] || '' };
 
   const C = {
@@ -46,10 +46,13 @@
         qui = [la, lo]; const l = await meteo(la, lo), f = []; if (l.length < 6) throw 0;
         l.forEach((x, i) => { if (!ok(l, i)) return; const u = f[f.length - 1]; u && u.b === x.t ? u.b = x.t + 36e5 : f.push({ a: x.t, b: x.t + 36e5 }) });
         const F = f.filter(x => x.b - x.a >= 72e5 && x.b > Date.now() + 36e5), o = t => new Date(t).getHours() || 24, dico = x => x.a <= Date.now() ? `Adesso, fino alle ${o(x.b)}` : `${quale(x.a).replace(/^./, y => y.toUpperCase())}, dalle ${o(x.a)} alle ${o(x.b)}`;
-        const G = [...new Set(l.map(x => chiave(x.t)))].slice(0, 2);
-        const st = `<div class="sv-ore" aria-hidden="true">${G.map(g => `<div><b>${quale(l.find(x => chiave(x.t) === g).t).replace(/^./, y => y.toUpperCase())}</b>${[...Array(15)].map((_, k) => { const i = l.findIndex(x => chiave(x.t) === g && new Date(x.t).getHours() === k + 5); return `<i class="${i < 0 ? '' : ok(l, i) ? 'si' : 'no'}"></i>` }).join('')}</div>`).join('')}<div><b></b>${[...Array(15)].map((_, k) => `<span>${k % 3 === 1 ? k + 5 : ''}</span>`).join('')}</div></div>`;
+        // una riga per ogni giorno che ha ancora ore di luce: la sera si parte da domani. Il terzo giorno compare se la prima ora buona è lì
+        const T = [...new Set(l.filter(x => luce(x.t)).map(x => chiave(x.t)))], G = T.slice(0, F.length && chiave(F[0].a) === T[2] ? 3 : 2), c = (g, h) => l.findIndex(x => chiave(x.t) === g && new Date(x.t).getHours() === h);
+        const passate = G[0] === chiave(Date.now()) && c(G[0], 5) < 0, manca = c(G.at(-1), 19) < 0 && G.at(-1) !== chiave(Date.now()), W = G.some(g => quale(l.find(x => chiave(x.t) === g).t).length > 6) ? ' style="grid-template-columns:6.3em repeat(15,minmax(0,1fr))"' : '';
+        const nota = passate && manca ? ' In grigio le ore già passate e quelle ancora senza previsione.' : passate ? ' Le ore di oggi già passate sono grigie.' : manca ? ' In grigio le ore ancora senza previsione.' : '';
+        const st = `<div class="sv-ore" aria-hidden="true">${G.map(g => `<div${W}><b>${quale(l.find(x => chiave(x.t) === g).t).replace(/^./, y => y.toUpperCase())}</b>${[...Array(15)].map((_, k) => { const i = c(g, k + 5); return `<i class="${i < 0 ? '' : ok(l, i) ? 'si' : 'no'}"></i>` }).join('')}</div>`).join('')}<div${W}><b></b>${[...Array(15)].map((_, k) => `<span>${k % 3 === 1 ? k + 5 : ''}</span>`).join('')}</div></div>`;
         const P = l.reduce((a, x) => a + x.p, 0);
-        dire((F.length ? `<b class="sv-gr">${dico(F[0])}</b><p>${F.length > 1 ? `Poi ${dico(F[1]).toLowerCase()}. ` : ''}Con la luce, poco vento e niente pioggia nelle 4 ore dopo.${P >= 5 ? ` In due giorni sono però previsti ${Math.round(P)} mm: guarda in etichetta quanto il prodotto resiste alla pioggia.` : ''}</p>` : '<b class="sv-gr">Nei prossimi due giorni no</b><p>Troppo vento, pioggia o temperatura fuori misura. Riguarda domani.</p>') + st + FONTE, F.length ? 'si' : 'no')
+        dire((F.length ? `<b class="sv-gr">${dico(F[0])}</b><p>${F.length > 1 ? `Poi ${dico(F[1]).toLowerCase()}. ` : ''}Con la luce, poco vento e niente pioggia nelle 4 ore dopo.${P >= 5 ? ` In due giorni sono però previsti ${Math.round(P)} mm: guarda in etichetta quanto il prodotto resiste alla pioggia.` : ''}</p>` : '<b class="sv-gr">Nei prossimi due giorni no</b><p>Troppo vento, pioggia o temperatura fuori misura. Riguarda domani.</p>') + st + fonte(nota), F.length ? 'si' : 'no')
       })
     },
     caldo() {
@@ -59,7 +62,7 @@
       tasto.onclick = () => posizione(async (la, lo) => {
         const l = (await meteo(la, lo)).slice(0, 24).filter(x => x.u != null).map(x => ({ ...x, i: Math.round(thi(x.c, x.u)) })); if (!l.length) throw 0;
         const m = l.reduce((a, b) => b.i > a.i ? b : a), n = l.filter(x => x.i >= 72), [k, t] = T(m.i);
-        dire(`<p>THI più alto nelle prossime 24 ore</p><b class="sv-gr">${m.i}</b><p>${t}. ${n.length ? `Sarà sopra 72 per ${n.length} ${n.length > 1 ? 'ore' : 'ora'}, a partire dalle ${new Date(n[0].t).getHours()}. In stalla può fare più caldo che fuori.` : `Verso le ${new Date(m.t).getHours()}.`}</p>` + FONTE.replace(' Le ore di oggi già passate sono grigie.', ''), k)
+        dire(`<p>THI più alto nelle prossime 24 ore</p><b class="sv-gr">${m.i}</b><p>${t}. ${n.length ? `Sarà sopra 72 per ${n.length} ${n.length > 1 ? 'ore' : 'ora'}, a partire dalle ${new Date(n[0].t).getHours()}. In stalla può fare più caldo che fuori.` : `Verso le ${new Date(m.t).getHours()}.`}</p>` + fonte(), k)
       })
     },
     satellite() {
