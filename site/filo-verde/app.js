@@ -135,8 +135,14 @@
   // installazione sul telefono
   var I = $('#sv-installa'), invito, iphone = (/iphone|ipad/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)), aperta = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });
-  if (iphone && !aperta) I.hidden = false;
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invito = e; I.hidden = false });
-  addEventListener('appinstalled', function () { I.hidden = true });
-  I.querySelector('button').addEventListener('click', function () { if (invito) { invito.prompt(); invito = null; I.hidden = true } else I.querySelector('span').textContent = 'Tocca Condividi, poi «Aggiungi alla schermata Home».' });
+  var metti = $('#sv-metti'), dove = $('#sv-telefono');
+  // sul telefono il tasto c'è sempre: installa se il browser lo permette, altrimenti porta alle istruzioni
+  function mostra() { metti.hidden = !invito; I.hidden = !(invito || iphone || /android/i.test(navigator.userAgent)) }
+  function installa() { if (!invito) { dove.scrollIntoView({ behavior: 'smooth' }); return } invito.prompt(); invito = null; mostra() }
+  if (aperta) dove.hidden = true; else mostra();
+  if (iphone) dove.querySelector('.sv-passi').insertBefore($('#sv-ios'), dove.querySelector('.sv-passi').firstChild);
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invito = e; mostra() });
+  addEventListener('appinstalled', function () { I.hidden = dove.hidden = true });
+  I.querySelector('button').addEventListener('click', installa);
+  metti.querySelector('button').addEventListener('click', installa);
 })();

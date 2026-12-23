@@ -176,8 +176,12 @@ def ponte(k):
     return PONTI.get(k, INVITO)
 
 
+# in fondo a ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono
+PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Tieni Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
+
+
 def conta(voce):
-    return f'<script>try{{navigator.sendBeacon("../conta.php?p=salva-{voce}")}}catch(e){{}}</script>'
+    return (PORTALA if voce != 'index' else '') + f'<script>try{{navigator.sendBeacon("../conta.php?p=salva-{voce}")}}catch(e){{}}</script>'
 
 
 def strisce(salta=''):
@@ -248,16 +252,19 @@ def pagina_ricerca():
     return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>{NOME}</h1></div>'
             '<div class="sv-cerca"><p class="grande">Scrivi la pianta e cosa le succede. Ti diciamo perché e come curarla.</p>'
             '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="Es. limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
-            '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button><span></span></p></div></div></div>'
+            '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button></p></div></div></div>'
             '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a></nav>'
             + strisce() +
             f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa succede alla tua pianta?</h2><p class="grande">Tocca la foto che le somiglia di più.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section>'
             f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Cinque piante in difficoltà, un minuto di tempo.</p><button class="btn" type="button">Gioca</button></div></section>'
+            '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png" alt="" width="88" height="88" loading="lazy"><h2>Tienila sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
+            '<div class="sv-passi"><div><h3>Android</h3><ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home» o «Installa app».</li></ol></div>'
+            '<div id="sv-ios"><h3>iPhone e iPad</h3><ol><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, il quadrato con la freccia in su.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol></div></div></div></section>'
             '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
             + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
-            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=4" defer></script>' + conta('index'))
+            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=5" defer></script>' + conta('index'))
 
 
 def app_json():

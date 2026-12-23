@@ -1,6 +1,6 @@
 // Tiene da parte le pagine già viste: senza rete si riaprono. Con la rete si legge sempre la versione nuova.
-var CASSA = 'salva-4';
-self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CASSA).then(function (c) { return Promise.all(['./', 'app.js?v=4', 'quando-potare.html', 'cosa-piantare.html', 'foglie-gialle.html', '../style.css?v=35'].map(function (u) { return c.add(u).catch(function () { }) })) })) });
+var CASSA = 'salva-5';
+self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CASSA).then(function (c) { return Promise.all(['./', 'app.js?v=5', 'quando-potare.html', 'cosa-piantare.html', 'foglie-gialle.html', '../style.css?v=36'].map(function (u) { return c.add(u).catch(function () { }) })) })) });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('salva-') === 0 && x !== CASSA }).map(function (x) { return caches.delete(x) })) }).then(function () { return self.clients.claim() }));
 });
