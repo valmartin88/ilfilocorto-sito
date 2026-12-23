@@ -1,15 +1,15 @@
-"""«Si salva?»: la parte gratis dell'app, come pagine del sito in site/si-salva/.
+"""«Filo Verde»: la parte gratis dell'app, come pagine del sito in site/filo-verde/.
 
 - piante.json: piante, sintomi, cause, calendario e fonti (una causa = [cosa vedi, cosa può essere, cosa fare]).
-- FOTO: foto vere da Wikimedia Commons, in site/si-salva/foto/ (e mini/). Un sintomo senza foto giusta usa quella della pianta, e lo dice.
+- FOTO: foto vere da Wikimedia Commons, in site/filo-verde/foto/ (e mini/). Un sintomo senza foto giusta usa quella della pianta, e lo dice.
 - POTATURA: le pagine «Quando potare…», più complete, con fonti proprie.
 - app.json e sw.js permettono di installarla sul telefono e di riaprire senza rete le pagine già viste.
 """
 import html, json, pathlib
 from urllib.parse import quote
 
-CARTELLA = 'si-salva/'
-NOME = 'Si salva?'
+CARTELLA = 'filo-verde/'
+NOME = 'Filo Verde'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 _D = json.loads((pathlib.Path(__file__).parent / 'piante.json').read_text(encoding='utf-8'))
 PIANTE = _D['piante']
@@ -31,6 +31,7 @@ FOTO = {
     'zucchina': ('Zucchina sulla pianta', 'Pollinator', 'CC BY 2.5', 'Zuchinni 1107.JPG'),
     'rosmarino': ('Rametti di rosmarino', 'T137', 'CC BY-SA 3.0', 'Rosmarinus officinalis (1).jpg'),
     'limone-foglie-gialle': ('Foglia gialla con le nervature verdi: manca il ferro. Qui su un arancio amaro', 'Eiku en exil', 'CC BY-SA 4.0', 'Chlorose ferrique sur Citrus aurantium.jpg'),
+    'limone-foglie-che-cadono': ('Limone in vaso', 'Dacia 1410 Sport', 'CC BY-SA 4.0', 'Coup de pot.jpg'),
     'limone-scudetti': ('Scudetti rossi della cocciniglia su una foglia di agrume', 'VictorCegarra', 'CC BY-SA 4.0', 'Aonidiella aurantii.JPG'),
     'limone-foglie-accartocciate': ('Scie argentate della minatrice. Qui su un arancio', 'Eiku', 'CC BY 4.0', 'Citrus leaf miner - underside of an orange tree leaf with galleries.jpg'),
     'basilico-foglie-gialle': ('Basilico ingiallito dalla peronospora', 'Forest e Kim Starr', 'CC BY 3.0 US', 'Starr-110822-8253-Ocimum basilicum-leaves with basil downy mildew Peronospora belbahrii-Hawea Pl Olinda-Maui (25010109901).jpg'),
@@ -199,7 +200,7 @@ def pagina_pianta(k):
 
 def pagina_sintomo(k, s):
     p, n, f = PIANTE[k], len(s['cause']), nome_sintomo(k, s)
-    sotto = '<p class="sv-dom">Si salva?</p>' + risposta(s, 'p')
+    sotto = '<p class="sv-dom">Si può salvare?</p>' + risposta(s, 'p')
     cause = ''.join(f'<article><p class="sv-se">{h(a)}</p><div><h3>{h(b)}</h3><p>{h(c)}</p></div></article>' for a, b, c in s['cause'])
     altri = ''.join(carta(k, x, True) for x in p['sintomi'] if x is not s)
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, foto_grande(f, k))
@@ -252,6 +253,6 @@ def pagina_ricerca():
 
 
 def app_json():
-    return json.dumps({'name': 'Si salva? Le piante di casa e dell’orto', 'short_name': 'Si salva?', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
+    return json.dumps({'name': 'Filo Verde, le piante di casa e dell’orto', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
                        'description': 'Sintomi, cause e rimedi per le piante di casa e dell’orto.',
                        'icons': [{'src': 'icona-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'

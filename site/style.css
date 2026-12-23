@@ -674,10 +674,10 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 }
 @media (max-width:374px){.cop-h .btn{width:100%}}
 
-/* ---------- 16. «Si salva?» (strumenti/piante.py): le foto sono la pagina ---------- */
+/* ---------- 16. «Filo Verde» (strumenti/piante.py): le foto sono la pagina ---------- */
 .sv-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sv-cop{background:var(--alba)}.sv-cop .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(30px,4vw,52px)}
-.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(76px,14.5vw,190px);font-weight:750;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
+.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(70px,11.6vw,158px);font-weight:750;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
 .sv-cop .grande{margin:0 0 20px;color:var(--ink)}.sv-cop .briciole,.sv-cop .briciole a,.sv-testa .briciole,.sv-testa .briciole a{color:var(--testo)}
 .sv-cerca{position:relative}.sv-cerca input{width:100%;min-height:62px;padding:0 24px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 19px/1.2 var(--f)}
 .sv-cerca input:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}.sv-nota{margin:8px 0 0;font-size:15px}.sv-nota:empty{display:none}
@@ -719,7 +719,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-invito{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-top:30px;border-top:2px solid var(--ink)}.sv-invito h2{font-size:clamp(26px,2.8vw,38px)}.sv-invito p{max-width:34em;margin:10px 0 0;color:var(--testo)}.sv-invito .btn{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
 .sv-c .crediti-t{margin-top:44px}.sv-cred{margin-top:36px;font-size:15px;color:var(--testo)}.sv-cred summary{padding:10px 0;font-weight:600;cursor:pointer}.sv-cred ul{columns:2;padding-left:18px}
 @media(max-width:900px){.sv-piante{grid-auto-flow:row;grid-template-columns:1fr 1fr}.sv-piante a{height:170px}.sv-piante a:nth-last-child(1):nth-child(odd){grid-column:1/-1}.sv-piante b{font-size:23px;left:15px;bottom:12px}.sv-carte{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.sv-cop .wrap,.sv-testa,.sv-cause article,.sv-cal,.sv-mese .wrap,.sv-gioco{grid-template-columns:1fr}.sv-cop h1{font-size:23.5vw}.sv-carte{grid-template-columns:1fr 1fr;gap:26px 12px}.sv-carta b{font-size:17px}.sv-carta{font-size:15.5px}
+@media(max-width:760px){.sv-cop .wrap,.sv-testa,.sv-cause article,.sv-cal,.sv-mese .wrap,.sv-gioco{grid-template-columns:1fr}.sv-cop h1{font-size:20vw}.sv-carte{grid-template-columns:1fr 1fr;gap:26px 12px}.sv-carta b{font-size:17px}.sv-carta{font-size:15.5px}
 .sv-testa{min-height:0}.sv-foto{order:-1;min-height:0;height:min(92vw,430px)}.sv-t{padding:16px 24px 30px}.sv-t h1{margin-top:20px}.sv-gioco{min-height:0}.sv-gioco>img{height:300px}.sv-mesi{grid-template-columns:repeat(6,1fr)}.sv-mesi li,.sv-mesi li:first-child,.sv-mesi li:last-child{border-radius:4px}.sv-cred ul{columns:1}.sv-filtri{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.sv-filtri button{flex:none}}
 @media(prefers-reduced-motion:reduce){.sv-piante img{transition:none}}
 .sv-pota{margin-top:26px}.sv-mese .sv-pota{margin-top:0}

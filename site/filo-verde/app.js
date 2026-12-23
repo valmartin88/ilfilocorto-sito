@@ -1,4 +1,4 @@
-// «Si salva?»: ricerca, consigli del mese, gioco e installazione. I dati li scrive strumenti/piante.py nella pagina.
+// «Filo Verde»: ricerca, consigli del mese, gioco e installazione. I dati li scrive strumenti/piante.py nella pagina.
 (function () {
   var D = JSON.parse(document.getElementById('sv-dati').textContent), $ = function (q) { return document.querySelector(q) };
   var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'], mese = new Date().getMonth(), poi = (mese + 1) % 12;
@@ -63,7 +63,7 @@
       testo.appendChild(el('h2', 'Ne hai salvate ' + salvate + ' su ' + D.gioco.length));
       testo.appendChild(el('p', salvate === 5 ? 'Pollice verdissimo.' : salvate > 2 ? 'Buon pollice. Qualcuna ringrazia, qualcuna meno.' : 'Le piante ti perdonano. Guarda le schede e riprova.'));
       var r = el('div', '', 'btns'), a = el('a', 'Sfida un amico', 'btn');
-      a.href = 'https://wa.me/?text=' + encodeURIComponent('Ho salvato ' + salvate + ' piante su ' + D.gioco.length + '. E tu? https://ilfilocorto.it/si-salva/'); a.target = '_blank'; a.rel = 'noopener nofollow';
+      a.href = 'https://wa.me/?text=' + encodeURIComponent('Ho salvato ' + salvate + ' piante su ' + D.gioco.length + '. E tu? https://ilfilocorto.it/filo-verde/'); a.target = '_blank'; a.rel = 'noopener nofollow';
       r.appendChild(a); r.appendChild(bottone('Rigioca', inizia)); testo.appendChild(r); return;
     }
     var q = D.gioco[i]; foto.src = 'foto/' + q[0] + '.jpg';
