@@ -44,6 +44,23 @@ APRE = {   # una frase per il mese
     6: 'Si raccoglie, ma chi vuole i cavoli in inverno comincia adesso.', 7: 'Fa caldo e si pensa già all’autunno: cavoli, finocchi e insalate.',
     8: 'Il secondo inizio dell’orto. La terra è ancora calda e le piantine attecchiscono bene.', 9: 'Tornano aglio, fave e piselli, che passano l’inverno in terra.',
     10: 'Poche semine, ma buone: quello che metti adesso lo mangi in primavera.', 11: 'L’orto riposa. Aglio, fave e piselli si possono ancora seminare dove la terra non gela.'}
+FONTI_MESE = {
+    0: [('Cose di Casa, l’orto a gennaio', 'https://www.cosedicasa.com/casa-in-fiore/orto/cosa-piantare-seminare-e-raccogliere-nellorto-a-gennaio-26813')],
+    1: [('GreenMe, le semine di febbraio', 'https://www.greenme.it/casa-e-giardino/coltivare/semina-febbraio-cosa-piantare-nellorto-sul-davanzale/')],
+    11: [('Cose di Casa, l’orto a dicembre', 'https://www.cosedicasa.com/casa-in-fiore/orto/cosa-fare-nell-orto-a-dicembre-il-calendario-dei-lavori-e-degli-ortaggi-invernali-40244')]}
+SEMI = [('Cose di Casa, fave e piselli', 'https://www.cosedicasa.com/casa-in-fiore/orto/seminare-fave-e-piselli-da-raccogliere-a-primavera-52037'),
+        ('GreenMe, l’aglio', 'https://www.greenme.it/spazi-verdi/come-quando-e-perche-piantare-l-aglio-in-giardino/')]
+QUANTO = ('Quanto in profondità', ['Aglio: a 2-3 centimetri, uno spicchio ogni 10 centimetri.', 'Piselli: a 4 centimetri, una buca ogni 15-30 centimetri.', 'Fave: a circa 6 centimetri, una buca ogni 15-30 centimetri.'])
+SAPERE = {   # le risposte in più, per i mesi in cui la semina dipende dal gelo
+    0: [('Cosa si raccoglie a gennaio', 'Verze, cavoli, bietole, spinaci, finocchi, radicchio e carciofi. E poi arance, limoni e mandarini.'), QUANTO,
+        ('Come proteggere l’orto dal gelo', ['Copri insalate e piantine con un telo per piante (tessuto non tessuto), soprattutto di notte.', 'Se la terra è gelata o zuppa non lavorarla: aspetta che asciughi.', 'Dove va spesso sotto zero, rimanda le semine alla primavera.']),
+        ('Se hai solo un balcone', 'Usa vasi profondi almeno 25-30 centimetri, con i buchi sul fondo, e non lasciare acqua nel sottovaso. Comincia con insalate, rucola e prezzemolo.')],
+    1: [('Come seminare in casa', ['Vanno bene anche i vasetti dello yogurt o i cartoni delle uova, con un buco sul fondo.', 'Copri con la pellicola trasparente finché spuntano le piantine.', 'Tienili nel posto più luminoso e caldo che hai.', 'Bagna la terra con uno spruzzino, senza bagnare le foglie.']),
+        ('Quanto caldo serve', 'Circa 20 °C per quasi tutte le semine in casa. Melanzane e peperoni ne vogliono di più, tra 22 e 28 °C: per questo di solito si aspetta marzo.'),
+        ('Se gela ancora', 'Per seminare in terra aspetta giorni più miti. Le piantine già nate coprile con un telo per piante.')],
+    11: [('Cosa si raccoglie a dicembre', 'Cavolo nero e verza, più buoni dopo la prima gelata. E poi broccoli, cavolfiori, bietole, spinaci, finocchi, cicorie e carciofi.'), QUANTO,
+         ('Come proteggere l’orto dal gelo', ['Copri la terra tra le piante con paglia o foglie secche, in uno strato leggero.', 'Aggiungine quando si consuma.', 'Se la terra è gelata non seminare: aspetta la primavera.']),
+         ('Gli altri lavori', 'Se la terra non è gelata, girala e mescola un po’ di compost o di letame maturo. In primavera sarà più morbida.')]}
 A = ['a gennaio', 'a febbraio', 'a marzo', 'ad aprile', 'a maggio', 'a giugno', 'a luglio', 'ad agosto', 'a settembre', 'a ottobre', 'a novembre', 'a dicembre']
 TITOLI = (('Da seminare in terra', 1), ('Da seminare al riparo', 0), ('Da trapiantare', 2))
 h = piante.h
@@ -65,8 +82,8 @@ def capo(briciole, titolo, sotto, m=None):
     return f'<div class="sv-capo"><div class="wrap"><p class="briciole"><a href="../">Filo Corto</a> / {briciole}</p><h1>{titolo}</h1><p class="grande">{sotto}</p>{anno(m)}</div></div>'
 
 
-def fonti():
-    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{html.escape(u)}" rel="noopener">{n}</a>' for n, u in FONTI)
+def fonti(altre=()):
+    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{html.escape(u)}" rel="noopener">{n}</a>' for n, u in [*FONTI, *altre])
             + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti. Le date cambiano con il clima: al nord e in collina aspetta la fine del periodo, al sud puoi anticipare.</p>')
 
 
@@ -80,11 +97,14 @@ def pagina_mese(m):
                      for k, p in piante.PIANTE.items() for d in p['domande'] if m in d['mesi'] and d['id'] not in ('innaffiare', 'seminare') and len(d['mesi']) < 12)
     import domande_verdi
     lavori += ''.join(f'<a href="{f}.html"><b>{h(g["h1"])}</b><span>{h(g["breve"].split(". ")[0].rstrip("."))}</span></a>' for f, g in domande_verdi.GUIDE.items() if m in g['mesi'])
+    sapere = ''.join(f'<article><h3>{h(t)}</h3><div class="prosa">{piante.testo_o_elenco(x)}</div></article>' for t, x in SAPERE.get(m, []))
+    sapere = f'<section class="sv-cause" id="da-sapere"><h2>Da sapere</h2>{sapere}</section>' if sapere else ''
+    altre = FONTI_MESE.get(m, []) + (SEMI if QUANTO in SAPERE.get(m, []) else [])
     dopo = (m + 1) % 12
     return (capo(f'<a href="./">{piante.NOME}</a> / <a href="cosa-piantare.html">Cosa piantare</a> / {piante.MESI[m].capitalize()}', f'Cosa piantare {A[m]}', APRE[m], m)
-            + f'<div class="wrap sv-c"><div class="sv-semi">{colonne}</div>' + piante.invia(f'Cosa piantare {A[m]}', file_mese(m))
+            + f'<div class="wrap sv-c"><div class="sv-semi">{colonne}</div>' + sapere + piante.invia(f'Cosa piantare {A[m]}', file_mese(m))
             + (f'<section><h2>Gli altri lavori di {piante.MESI[m]}</h2><div class="sv-pota">{lavori}</div></section>' if lavori else '')
-            + f'<section class="sv-dopo"><a href="{file_mese(dopo)}"><span>Il mese dopo</span><b>Cosa piantare {A[dopo]} →</b></a></section>' + piante.INVITO + fonti() + '</div>' + piante.conta(file_mese(m)[:-5]))
+            + f'<section class="sv-dopo"><a href="{file_mese(dopo)}"><span>Il mese dopo</span><b>Cosa piantare {A[dopo]} →</b></a></section>' + piante.INVITO + fonti(altre) + '</div>' + piante.conta(file_mese(m)[:-5]))
 
 
 def pagina_anno():
