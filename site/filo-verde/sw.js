@@ -4,10 +4,10 @@
 // - foto e altri file: si mostrano quelli tenuti da parte e, se hanno più di una settimana, si aggiornano per la volta dopo;
 // - pagine: si legge sempre la versione nuova, ma se in tre secondi e mezzo non arriva si apre quella tenuta da parte;
 // - quello che non c'è ancora e non arriva si richiede una seconda volta.
-var CASSA = 'salva-9', ATTESA = 3500, SETTIMANA = 6048e5;
+var CASSA = 'salva-10', ATTESA = 3500, SETTIMANA = 6048e5;
 function tieni(l) { return caches.open(CASSA).then(function (c) { return Promise.all(l.map(function (u) { return c.match(u).then(function (r) { return r || c.add(u) }).catch(function () { }) })) }) }
 function pulisci() { return caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^(salva|pro)-/.test(x) && x !== CASSA }).map(function (x) { return caches.delete(x) })) }) }
-self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(tieni(['./', 'app.js?v=6', 'quando-potare.html', 'cosa-piantare.html', 'foglie-gialle.html', 'calcolo-parto-animali.html', 'calcoli.js?v=1', '../style.css?v=39', '../fonts/archivo.woff2', '../fonts/manrope.woff2'])) });
+self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(tieni(['./', 'app.js?v=6', 'quando-potare.html', 'cosa-piantare.html', 'foglie-gialle.html', 'calcolo-parto-animali.html', 'calcoli.js?v=2', '../style.css?v=39', '../fonts/archivo.woff2', '../fonts/manrope.woff2'])) });
 self.addEventListener('activate', function (e) { e.waitUntil(pulisci().then(function () { return self.clients.claim() })) });
 // «La mia azienda» chiede di tenere da parte sé stessa, i caratteri e le foto: così si apre anche nei campi senza rete
 self.addEventListener('message', function (e) { var l = e.data && e.data.tieni; if (Array.isArray(l)) e.waitUntil(pulisci().then(function () { return tieni(l) })) });

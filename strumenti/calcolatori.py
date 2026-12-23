@@ -111,7 +111,7 @@ CORPI = {'calcolo-parto-animali': parto, 'quando-trattare-vento-pioggia': tratta
 def pagina(f):
     p, (corpo, fo) = PAGINE[f], CORPI[f]()
     return (capo(p['nome'], p['h1'], p['breve']) + '<div class="wrap sv-c">' + corpo + f'<section><h2>Altri strumenti gratuiti</h2><div class="sv-pota">{righe(f)}</div></section>' + piante.invia(p['h1'], f + '.html') + fonti(fo)
-            + '</div><script src="calcoli.js?v=1" defer></script>' + piante.conta(f))
+            + '</div><script src="calcoli.js?v=2" defer></script>' + piante.conta(f))
 
 
 def voci():
