@@ -218,6 +218,10 @@ def pagina_pianta(k):
 SPIEGA = '<p class="grande">Cerca la frase che descrive la tua pianta: sotto trovi la causa e cosa fare.</p>'
 
 
+def testo_o_elenco(x):
+    return f'<p>{h(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{h(y)}</li>' for y in x) + '</ul>'
+
+
 def pagina_sintomo(k, s):
     p, n, f = PIANTE[k], len(s['cause']), nome_sintomo(k, s)
     sotto = '<p class="sv-dom">Si può salvare?</p>' + risposta(s, 'p')
@@ -225,14 +229,16 @@ def pagina_sintomo(k, s):
     altri = griglia(k, [x for x in p['sintomi'] if x is not s])
     if k == 'limone':
         cause = cause.replace('«Rami che seccano»', '<a href="limone-rami-secchi.html">Limone con i rami che seccano</a>')
+    piu = ''.join(f'<article><h3>{h(t)}</h3><div class="prosa">{testo_o_elenco(x)}</div></article>' for t, x in s.get('piu', []))
+    piu = f'<section class="sv-cause" id="da-sapere"><h2>Da sapere</h2>{piu}</section>' if piu else ''
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, foto_grande(f, k))
-            + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{SPIEGA if n > 1 else ""}{cause}</section>' + invia(s['titolo'], f + '.html')
+            + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{SPIEGA if n > 1 else ""}{cause}</section>' + piu + invia(s['titolo'], f + '.html')
             + f'<section><h2>Altri problemi {DEL[k]}</h2>{altri}</section>' + ponte(k) + fonti(s['fonti']) + '</div>' + strisce(k) + conta(f))
 
 
 def pagina_potatura(k):
     p, d = PIANTE[k], POTATURA[k]
-    sez = ''.join(f'<h2>{h(t)}</h2>' + (f'<p>{h(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{h(y)}</li>' for y in x) + '</ul>') for t, x in d['sez'])
+    sez = ''.join(f'<h2>{h(t)}</h2>' + testo_o_elenco(x) for t, x in d['sez'])
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', d['h1'], f'<p class="grande">{h(d["breve"])}</p>', foto_grande(k, k))
             + f'<div class="wrap sv-c"><section>{mesi(d["mesi"])}</section><section class="prosa">{sez}</section>' + invia(d['h1'], file_potatura(k))
             + f'<section><h2>Se qualcosa non va</h2>{griglia(k, [trova(k, i) for i in d["vedi"]])}</section>'
