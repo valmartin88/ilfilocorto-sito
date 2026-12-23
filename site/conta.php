@@ -46,3 +46,8 @@ $vera = in_array($p, ['clic-candidati', 'clic-cucina', 'clic-whatsapp'], true)
     || (preg_match('/^[a-z0-9-]{1,80}$/', $p) && is_file(__DIR__ . '/produttori/' . $p . '.html'));
 if ($vera && !$robot) conta_uno($p);
 http_response_code(204);
+// quando il sito è cambiato, avvisa Bing e gli altri motori (vedi avvisa.php). Chi visita non aspetta: la risposta è già partita
+if ($vera && !$robot) {
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    try { require_once __DIR__ . '/avvisa.php'; avvisa_motori(); } catch (Throwable $e) { }
+}

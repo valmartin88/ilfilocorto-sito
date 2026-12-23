@@ -437,11 +437,29 @@ def filo_verde():
     cartella.mkdir(parents=True, exist_ok=True)
     radice = [('Filo Corto', URL), (piante.NOME, URL + base)]
 
-    def scrivi(nome, titolo, desc, corpo, passi, foto='limone'):
-        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
+    def scrivi(nome, titolo, desc, corpo, passi, foto=None):
+        # L'immagine per Google e per chi condivide: la foto vera del problema o della pianta. Le pagine che non ne hanno una
+        # usano il cartello con il loro titolo, fatto da strumenti/condividi.cjs (da rilanciare se cambia un titolo).
+        cartello = None if foto else nome[:-5] if (cartella / f'foto/condividi/{nome[:-5]}.jpg').exists() else 'index'
+        img = f'{URL}{base}foto/' + (f'condividi/{cartello}.jpg' if cartello else f'{foto}.jpg')
+        lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
+        scheda = {'@context': 'https://schema.org', 'url': URL + base + nome.replace('index.html', ''), 'description': desc, 'image': img, 'inLanguage': 'it', 'publisher': EDITORE}
+        if nome == 'index.html' or lavoro:
+            scheda |= {'@type': 'WebApplication', 'name': {'index.html': piante.NOME, piante.PRO: 'Filo Verde Pro'}.get(nome) or titolo, 'operatingSystem': 'Android, iOS, Windows, macOS',
+                       'applicationCategory': 'BusinessApplication' if lavoro else 'LifestyleApplication', 'browserRequirements': 'Si apre nel browser, senza registrazione'}
+            if nome != piante.PRO:   # la Pro ha solo la prova gratuita: il prezzo non è deciso
+                scheda |= {'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}
+            if nome != 'index.html':
+                scheda['isPartOf'] = {'@type': 'WebApplication', 'name': piante.NOME, 'url': URL + base}
+        else:
+            scheda |= {'@type': 'Article', 'headline': re.sub('<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', corpo, re.S)[1]), 'datePublished': piante.USCITA, 'dateModified': piante.AGGIORNATA,
+                       'mainEntityOfPage': URL + base + nome, 'author': {'@type': 'Organization', 'name': 'Filo Corto', 'url': URL}}
+        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[scheda, briciole_schema(*radice, *passi)], articolo=nome != 'index.html' and not lavoro, og=img)
+        testo = testo.replace('<meta property="og:type"', '<meta name="robots" content="max-image-preview:large">\n<meta property="og:type"', 1)
+        if cartello:
+            testo = testo.replace(f'<meta property="og:image" content="{img}">', f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1).replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', 1)
         # Filo Verde è una sola app: stessa testata in «Piante» (queste pagine) e in «La mia azienda» (azienda/, montata a parte).
         # Il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo.
-        lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
         due = ''.join(f'<a href="{u}"{" aria-current=true" if qui else ""}>{n}</a>' for u, n, qui in (('./', 'Piante', not lavoro), ('azienda/', 'La mia azienda', lavoro)))
         due = '<div class="fv-due {}" role="navigation" aria-label="Le due parti di Filo Verde">' + due + '</div>'
         for prima, dopo in (
@@ -457,14 +475,17 @@ def filo_verde():
             testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1)
         (cartella / nome).write_text(testo, encoding='utf-8')
 
-    scrivi('index.html', 'Filo Verde: cura delle piante, potature e orto', 'Scrivi la pianta e cosa le succede: foglie gialle, macchie, insetti. Leggi perché e come curarla, quando potare e cosa piantare nell’orto mese per mese.', piante.pagina_ricerca(), [])
+    def corta(inizio, lunga, breve):   # Google taglia le descrizioni oltre i 160 caratteri circa
+        return inizio + (lunga if len(inizio + lunga) <= 160 else breve)
+
+    scrivi('index.html', 'Filo Verde: app gratis per piante, orto e campi', 'Scrivi la pianta e cosa le succede: ti diciamo perché e come curarla, quando potare e cosa piantare. App gratis, senza registrazione, anche per chi coltiva.', piante.pagina_ricerca(), [])
     for k, p in piante.PIANTE.items():
         qui = (p['nome'], URL + base + k + '.html')
-        scrivi(k + '.html', f'{p["nome"]}: malattie, cura e calendario', f'{p["nome"]}: ' + ', '.join(s['breve'].lower() for s in p['sintomi']) + '. Cosa può essere, cosa fare e il calendario dei lavori mese per mese.', piante.pagina_pianta(k), [qui], k)
+        scrivi(k + '.html', f'{p["nome"]}: malattie, cura e calendario', corta(f'{p["nome"]}: ' + ', '.join(s['breve'].lower() for s in p['sintomi']) + '. ', 'Cosa può essere, cosa fare e il calendario dei lavori mese per mese.', 'Cosa fare e il calendario dei lavori.'), piante.pagina_pianta(k), [qui], k)
         for s in p['sintomi']:
             f = piante.file_sintomo(k, s)
-            quali = ', '.join(dict.fromkeys(c[1][:1].lower() + c[1][1:] for c in s['cause']))
-            scrivi(f, s['titolo'] + ': cause e rimedi', f'{s["titolo"]}: {quali}. Come capire quale causa è la tua e cosa fare, in parole semplici.', piante.pagina_sintomo(k, s), [qui, (s['titolo'], URL + base + f)], f[:-5] if f[:-5] in piante.FOTO else k)
+            quali = ', '.join(('oppure ' + c if c.startswith('è ') else c.replace('può essere', 'forse', 1)) for c in dict.fromkeys(c[1][:1].lower() + c[1][1:] for c in s['cause']))
+            scrivi(f, s['titolo'] + ': cause e rimedi', corta(f'{s["titolo"]}: {quali}. ', 'Come capire quale causa è la tua e cosa fare, in parole semplici.', 'Come capire quale causa è la tua e cosa fare.'), piante.pagina_sintomo(k, s), [qui, (s['titolo'], URL + base + f)], f[:-5] if f[:-5] in piante.FOTO else k)
         if k in piante.POTATURA:
             d, f = piante.POTATURA[k], piante.file_potatura(k)
             scrivi(f, d['h1'] + ' e come si fa', d['desc'], piante.pagina_potatura(k), [qui, (d['h1'], URL + base + f)], k)
@@ -472,16 +493,16 @@ def filo_verde():
     scrivi('cosa-piantare.html', 'Cosa piantare e seminare nell’orto, mese per mese', 'Il calendario delle semine per 25 ortaggi: cosa seminare in terra, cosa tenere al riparo e cosa trapiantare, da gennaio a dicembre.', semine.pagina_anno(), [anno])
     for m, a in enumerate(semine.A):
         in_terra = ', '.join(x.lower() for x in (semine.quali(m, 1) or semine.quali(m, 0))[:5])
-        scrivi(semine.file_mese(m), f'Cosa piantare e seminare {a} nell’orto', f'Cosa piantare {a}: {in_terra} e altro. In terra, al riparo o da trapiantare, con le distanze e i consigli per ogni ortaggio.',
+        scrivi(semine.file_mese(m), f'Cosa piantare e seminare {a} nell’orto', corta(f'Cosa piantare {a}: {in_terra} e altro. ', 'In terra, al riparo o da trapiantare, con le distanze e i consigli per ogni ortaggio.', 'In terra, al riparo o da trapiantare, con le distanze.'),
                semine.pagina_mese(m), [anno, (f'Cosa piantare {a}', URL + base + semine.file_mese(m))])
-    scrivi('quando-potare.html', 'Quando potare: calendario pianta per pianta', 'Quando potare rose, ortensie, limone, olivo, melograno, fico, vite, rosmarino e lavanda. La tabella dei mesi e, per ogni pianta, dove tagliare.', domande_verdi.pagina_potare(), [('Quando potare', URL + base + 'quando-potare.html')], 'rosmarino')
+    scrivi('quando-potare.html', 'Quando potare: calendario pianta per pianta', 'Quando potare rose, ortensie, limone, olivo, melograno, fico, vite, rosmarino e lavanda. La tabella dei mesi e, per ogni pianta, dove tagliare.', domande_verdi.pagina_potare(), [('Quando potare', URL + base + 'quando-potare.html')])
     scrivi('foglie-gialle.html', 'Foglie gialle: perché succede e cosa fare', 'Troppa acqua, poco ferro, poco nutrimento o un insetto: come capire perché le foglie diventano gialle, su limone, basilico, vite, orchidea e altre piante.', domande_verdi.pagina_gialle(), [('Foglie gialle', URL + base + 'foglie-gialle.html')], 'limone-foglie-gialle')
     for f, g in domande_verdi.GUIDE.items():
         prima = [('Quando potare', URL + base + 'quando-potare.html')] if g['gruppo'] == 'potature' else []
         scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
     for f, g in calcolatori.PAGINE.items():
         scrivi(f + '.html', g['title'], g['desc'], calcolatori.pagina(f), [(g['h1'], URL + base + f + '.html')])
-    scrivi(piante.PRO, 'Filo Verde Pro: app per agricoltori, registro e conti', 'L’app per chi coltiva per lavoro: registro dei trattamenti, campi, acqua, malattie, scadenze e quanto ti costa un chilo. Un mese di prova gratuita.', piante.pagina_pro(), [('Filo Verde Pro', URL + base + piante.PRO)], 'pro-riepilogo')
+    scrivi(piante.PRO, 'App per agricoltori e allevatori: Filo Verde Pro', 'App per agricoltori e allevatori: campi dal satellite, meteo per i trattamenti, animali, registro, scadenze e conti. Un mese di prova gratuita.', piante.pagina_pro(), [('Filo Verde Pro', URL + base + piante.PRO)])
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
     return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in calcolatori.PAGINE} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 
@@ -564,8 +585,12 @@ def costruisci():
     if rete:
         righe += [f'<url><loc>{URL}produttori/</loc></url>'] + [f'<url><loc>{URL}produttori/{d["slug"]}.html</loc></url>' for d in rete]
     righe += [f'<url><loc>{URL}{tipici.CARTELLA}</loc></url>'] + [f'<url><loc>{URL}{tipici.CARTELLA}{s}.html</loc></url>' for s, _, _ in tipici.REGIONI.values()] + [f'<url><loc>{URL}{tipici.CARTELLA}{p["slug"]}.html</loc></url>' for p in tipici.PRODOTTI if not p.get('pagina')]
-    righe += [f'<url><loc>{URL}{piante.CARTELLA}{f}</loc></url>' for f in schede_piante]
-    (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
+    for f in schede_piante:   # Filo Verde: con le foto grandi della pagina, che Google Immagini mostra a chi cerca un sintomo
+        testo = (RADICE / 'site' / piante.CARTELLA / (f or 'index.html')).read_text(encoding='utf-8')
+        foto = dict.fromkeys(re.findall(r'<img [^>]*src="(foto/[\w-]+\.jpg)"', testo.split('<main id="contenuto">')[1].split('</main>')[0])) if f and not f.startswith('filo-verde-pro') else {}
+        foto = [x for x in foto if x[5:-4] in f or x[5:-4] == f.split('-')[0].removesuffix('.html')]
+        righe.append(f'<url><loc>{URL}{piante.CARTELLA}{f}</loc><lastmod>{piante.AGGIORNATA}</lastmod>' + ''.join(f'<image:image><image:loc>{URL}{piante.CARTELLA}{x}</image:loc></image:image>' for x in foto) + '</url>')
+    (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt
     # per sapere se la copia automatica (minuto :17) ha portato online l'ultima versione.
