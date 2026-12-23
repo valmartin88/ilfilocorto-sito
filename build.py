@@ -25,9 +25,10 @@ import tipici  # noqa: E402
 import piante  # noqa: E402
 import semine  # noqa: E402
 import domande_verdi  # noqa: E402
+import calcolatori  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '38'
+CSS_V = '39'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -465,9 +466,11 @@ def filo_verde():
     for f, g in domande_verdi.GUIDE.items():
         prima = [('Quando potare', URL + base + 'quando-potare.html')] if g['gruppo'] == 'potature' else []
         scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
+    for f, g in calcolatori.PAGINE.items():
+        scrivi(f + '.html', g['title'], g['desc'], calcolatori.pagina(f), [(g['h1'], URL + base + f + '.html')])
     scrivi(piante.PRO, 'Filo Verde Pro: app per agricoltori, registro e conti', 'L’app per chi coltiva per lavoro: registro dei trattamenti, campi, acqua, malattie, scadenze e quanto ti costa un chilo. Un mese di prova gratuita.', piante.pagina_pro(), [('Filo Verde Pro', URL + base + piante.PRO)], 'pro-riepilogo')
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
-    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
+    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in calcolatori.PAGINE} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 
 
 # ---------- Controlli prima di pubblicare ----------
