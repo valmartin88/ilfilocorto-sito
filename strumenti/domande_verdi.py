@@ -38,8 +38,30 @@ F = {
     'dip': ('Cose di Casa, foglie gialle della dipladenia', C + 'balcone-terrazzo/foglie-gialle-dipladenia-cosa-fare-97002'),
     'ill': ('Università dell’Illinois, foglie gialle', 'https://extension.illinois.edu/blogs/extensions-greatest-hits/2007-08-28-yellow-leaves-can-indicate-plant-problems'),
     'ste': ('Cose di Casa, stella di Natale', C + 'fiori-in-casa/come-curare-la-stella-di-natale-guida-completa-per-farla-durare-tutto-l-anno-e-rifiorire-85813'),
+    'min': ('Ministero della Salute, rame senza patentino fino al 2029', 'https://www.salute.gov.it/new/it/highlight/estensione-del-termine-di-commercializzazionevendita-e-di-utilizzo-dei-prodotti/'),
+    'dm21': ('Decreto 20 novembre 2021, prodotti per uso non professionale', 'https://agricoltura.regione.emilia-romagna.it/fitosanitario/difesa-sostenibile/uso-sostenibile/patentino/norme-e-atti/decreto-20-novembre-2021.pdf/@@download/file'),
+    'rme': ('Regione Emilia-Romagna, il rame', 'https://agricoltura.regione.emilia-romagna.it/fitosanitario/difesa-sostenibile/uso-sostenibile/prodotti-fitosanitari/Manuale-basso-impatto/documenti/9-2-1-rame-14_03_24.pdf/@@download/file'),
+    'rma': ('Regione Marche, notiziario dell’8 aprile 2026', 'https://meteo.regione.marche.it/assets/notiziario/no_mc_13_2026-04-08.pdf'),
+    'oab': ('Regione Abruzzo, bollettino del 18 marzo 2026', 'https://agroambiente.regione.abruzzo.it/node/740'),
+    'ove': ('Regione Veneto, bollettini dell’olivo 2026', 'https://www.regione.veneto.it/web/fitosanitario/bollettini-olivicoli'),
+    'bol': ('Servizio fitosanitario del Canton Ticino, bollettino 2/2024', 'https://www4.ti.ch/fileadmin/DFE/DE-SA/comunicati/fito/2024/Bolfito2-2024.pdf'),
+    'msc': ('Regione Siciliana, mal secco del limone', 'https://terra.regione.sicilia.it//wp-content/uploads/2021/04/Linee-guida-per-la-lotta-al-mal-secco.pdf'),
 }
 GUIDE = {
+    'verderame': dict(parole='rame ramato acqua ramata poltiglia bordolese solfato peronospora olivo vite pomodori limone pesco patentino', gruppo='giardino', h1='Verderame: quando darlo e su quali piante', title='Verderame: quando darlo su vite, olivo e pomodori', nome='Verderame', desc='Quando dare il verderame: prima della pioggia, mai in fioritura. Cosa cambia per vite, olivo, pomodori, limone e pesco, e chi può comprarlo senza patentino.',
+        breve='Prima della pioggia e mai in fioritura. Il rame protegge le foglie sane, non cura quelle già malate.', mesi=[],
+        sez=[('Quando darlo', ['Prima di una pioggia o di più giorni umidi: è lì che i funghi entrano nelle foglie.', 'Senza vento e senza pioggia, nelle ore fresche.', 'Mai quando la pianta è in fiore. Se sotto ci sono erbe fiorite, tagliale prima.', 'Se piove molto, la pioggia lo porta via. Per ripeterlo guarda l’etichetta: dice ogni quanti giorni e quante volte.']),
+             ('Posso comprarlo senza patentino?', ['Sì, ma solo per la vite e per l’olivo. Sulla confezione deve esserci scritto «PFnPE»: vuol dire uso non professionale, su piante da mangiare.', 'Questa possibilità scadeva alla fine del 2025. Il Ministero della Salute ha annunciato che la allunga fino al 30 giugno 2029.', 'Per tutte le altre piante serve il patentino, e quella pianta deve essere scritta in etichetta.']),
+             ('Vite', 'Serve contro la peronospora, quella delle macchie gialle che sembrano d’olio. Si comincia in primavera, quando si vedono i primi grappolini e sta per piovere. Il giorno giusto lo dice il bollettino della tua regione, che è gratuito.'),
+             ('Olivo', ['Dopo la potatura, per proteggere i tagli dalla rogna.', 'A fine inverno, prima che riparta, contro l’occhio di pavone. Le foglie già malate cadono: è normale.', 'Quando ha già i rametti nuovi, chiedi al tecnico: il rame può rallentarli.']),
+             ('Pomodori', 'È una delle domande più comuni. Nell’orto di casa, senza patentino, il rame sui pomodori non si può usare. Puoi fare molto lo stesso: bagna solo la terra, togli le foglie basse malate, lascia spazio tra le piante e coprile quando piove a lungo.'),
+             ('Limone', 'Con il patentino si usa tra autunno e inverno, per prevenire il mal secco. Non cura i rami già colpiti: quelli si tagliano.'),
+             ('Pesco', 'Con il patentino si dà contro la bolla, quella che arriccia le foglie: a fine autunno, quando sono cadute, e a fine inverno, appena si gonfiano le gemme. Con le foglie aperte può bruciarle.'),
+             ('Gli errori più comuni', ['Darlo quando la malattia si vede già: arriva tardi.', 'Metterne di più: non funziona meglio, e il rame resta nella terra per anni e fa male ai lombrichi.', 'Mescolarlo con altri prodotti senza chiedere.', 'Lavare la pompa vicino a un fosso o a un tombino: per i pesci e per la vita nell’acqua è molto tossico.', 'Raccogliere troppo presto: i giorni di attesa sono in etichetta.']),
+             ('Se coltivi per lavoro', 'Il limite è 28 chili di rame per ettaro in sette anni. Dal 2026 si contano gli ultimi sette anni, compreso quello in corso, e contano anche i concimi fogliari con il rame.')],
+        fonti=['min', 'dm21', 'rme', 'rma', 'oab', 'ove', 'bol', 'msc'], vedi=[('vite', 'macchie-gialle'), ('olivo', 'macchie-foglie'), ('olivo', 'noduli'), ('pomodoro', 'macchie-foglie')],
+        utili=[('quando-trattare-vento-pioggia.html', 'Quando trattare: le ore giuste', 'Vento e pioggia, ora per ora, dove sei tu'), ('../guide/patentino-fitosanitario.html', 'Patentino fitosanitario', 'A chi serve e come si prende')]),
+
     'cocciniglia': dict(parole='insetti bianchi insetto bianco piccoli cotone batuffoli formiche', gruppo='insetti', h1='Cocciniglia: come eliminarla', title='Cocciniglia: come riconoscerla ed eliminarla', nome='Cocciniglia', desc='Batuffoli bianchi, scudetti marroni, foglie appiccicose: è cocciniglia. Come toglierla a mano, quando usare sapone o olio e come non farla tornare.',
         breve='Toglila a mano, taglia le parti più colpite e lava la pianta. Se torna, usa un olio minerale per piante.', mesi=[],
         sez=[('Come si riconosce', ['Batuffoli bianchi, come cotone, sotto le foglie e alla base dei rami.', 'Scudetti marroni o rossi, attaccati a foglie, rami e frutti.', 'Foglie gialle e appiccicose, a volte coperte da una polvere nera.']),
@@ -86,8 +108,8 @@ GUIDE = {
         breve='È un fungo. Raccogli tutte le foglie malate, anche quelle a terra, e bagna solo la terra.', mesi=[],
         sez=[('Come si riconosce', ['Macchie tonde, marrone scuro o nere, sulla parte alta della foglia.', 'Intorno la foglia diventa gialla e poi cade.', 'Nei casi gravi la rosa resta senza foglie già in estate.']),
              ('Cosa fare subito', ['Togli le foglie macchiate.', 'Raccogli quelle cadute e buttale: il fungo passa l’inverno lì.', 'Bagna la terra, di mattina, senza toccare le foglie.', 'Se sono poche macchie, la pianta le sopporta senza problemi.']),
-             ('Tra autunno e inverno', 'Quando le foglie sono cadute pulisci bene sotto la pianta. Dopo la potatura si può usare un prodotto a base di rame autorizzato per le rose, che protegge i tagli.'),
-             ('Per non rivederla', ['Pianta le rose al sole e dove passa l’aria.', 'Apri il centro del cespuglio quando poti.', 'Se la compri nuova, chiedi una varietà resistente.'])], fonti=['tir', 'tig'], vedi=[], anche=['quando-potare-le-rose', 'afidi', 'oidio-mal-bianco']),
+             ('Tra autunno e inverno', 'Quando le foglie sono cadute pulisci bene sotto la pianta. Il verderame per chi non ha il patentino è ammesso solo su vite e olivo, non sulle rose.'),
+             ('Per non rivederla', ['Pianta le rose al sole e dove passa l’aria.', 'Apri il centro del cespuglio quando poti.', 'Se la compri nuova, chiedi una varietà resistente.'])], fonti=['tir', 'tig', 'dm21'], vedi=[], anche=['quando-potare-le-rose', 'afidi', 'oidio-mal-bianco']),
     'orchidea-foglie-gialle': dict(gruppo='casa', h1='Orchidea con le foglie gialle', title='Orchidea con le foglie gialle o molli: cosa fare', nome='Orchidea con le foglie gialle', desc='Foglie gialle, molli o rugose sull’orchidea: guarda le radici. Verdi, grigie o marroni ti dicono se manca acqua, se è troppa o se c’è troppo sole.',
         breve='Guarda le radici: grigie vuol dire sete, marroni e molli vuol dire troppa acqua.', mesi=[],
         sez=[('Cosa può essere', ['Foglie molli e radici marroni: troppa acqua, le radici stanno marcendo.', 'Foglie rugose e radici grigie: ha sete.', 'Foglie gialle dalla parte della finestra: troppo sole.', 'Batuffoli bianchi o scudetti: è cocciniglia.']),
@@ -151,6 +173,7 @@ def pagina(f):
     sez = ''.join(f'<h2>{h(t)}</h2>' + (f'<p>{h(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{h(y)}</li>' for y in x) + '</ul>') for t, x in g['sez'])
     foto = f'<section><h2>Guarda le foto</h2><div class="sv-carte">{"".join(piante.carta(k, piante.trova(k, i)) for k, i in g["vedi"])}</div></section>' if g['vedi'] else ''
     anche = ''.join(f'<a href="{x}.html"><b>{h(GUIDE[x]["h1"])}</b><span>{h(GUIDE[x]["breve"].split(". ")[0].rstrip("."))}</span></a>' for x in g.get('anche', ()))
+    anche += ''.join(f'<a href="{u}"><b>{h(t)}</b><span>{h(y)}</span></a>' for u, t, y in g.get('utili', ()))
     altre = righe(g['gruppo'], f) + (piante.potature() if g['gruppo'] == 'potature' else '')
     return (capo(f'<a href="quando-potare.html">Quando potare</a> / {g["nome"]}' if g['gruppo'] == 'potature' else g['nome'], g['h1'], g['breve']) + '<div class="wrap sv-c">'
             + (f'<section>{piante.mesi(g["mesi"])}</section>' if g['mesi'] and g['gruppo'] == 'potature' else '') + f'<section class="prosa">{sez}</section>' + piante.invia(g['h1'], f + '.html') + foto
