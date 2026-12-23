@@ -13,7 +13,7 @@ FONTI = [('Regione Emilia-Romagna, schede dell’orto', piante.FONTI['ort'][1]),
 ORTO = {
     'Aglio': ([], [0, 9, 10, 11], [], 'Pianta gli spicchi con la punta in alto.'),
     'Basilico': ([1], [2, 3, 4], [3, 4], 'Aspetta che non geli più, poi dirada le piantine.'),
-    'Bietola': ([0], [1, 2, 3], [7, 8], 'Si semina in primavera e si trapianta a fine estate per l’inverno.'),
+    'Bietola': ([0], [1, 2, 3], [7, 8], 'Si comincia al riparo già a gennaio. Per averla in inverno si trapianta a fine estate.'),
     'Carota': ([], [1, 2, 3, 4, 5], [], 'Sempre in terra, mai trapiantata. A un centimetro di profondità.'),
     'Cavoli e broccoli': ([3, 4, 5, 6, 7], [], [6, 7, 8], 'Una pianta ogni 40 centimetri, file a 60.'),
     'Ceci': ([], [2, 3, 10], [], 'Chiedono poca acqua.'),

@@ -252,12 +252,12 @@ def pagina_ricerca():
             '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a></nav>'
             + strisce() +
             f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa succede alla tua pianta?</h2><p class="grande">Tocca la foto che le somiglia di più.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section>'
-            f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}</div></section></div>'
+            f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Cinque piante in difficoltà, un minuto di tempo.</p><button class="btn" type="button">Gioca</button></div></section>'
             '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
             + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
-            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=3" defer></script>' + conta('index'))
+            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=4" defer></script>' + conta('index'))
 
 
 def app_json():

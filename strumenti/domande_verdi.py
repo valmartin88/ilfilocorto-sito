@@ -25,33 +25,66 @@ F = {
     'mos': ('Università di Washington, moscerini nei vasi', 'https://depts.washington.edu/hortlib/pal/managing-fungus-gnats-indoors'),
     'orc': ('Cose di Casa, orchidee', C + 'fiori-in-casa/come-curare-e-far-rifiorire-lorchidea-ogni-anno-la-guida-definitiva-68163'),
     'orp': ('Cose di Casa, problemi delle orchidee', C + 'orchidee-le-risposte-ai-problemi-di-coltivazione-32808'),
+    'fib': ('Cose di Casa, ficus che perde le foglie', C + 'fiori-in-casa/ficus-benjamin-che-cosa-fare-se-perde-le-foglie-25254'),
+    'fin': ('Cose di Casa, ficus da interni', C + 'fiori-in-casa/ficus-da-interni-esigenze-di-coltivazione-33827'),
+    'fig': ('GreenMe, ficus benjamina', 'https://www.greenme.it/casa-e-giardino/coltivare/ficus-benjamina/'),
+    'oid': ('Idealista, il mal bianco', 'https://www.idealista.it/news/node/301504'),
+    'oie': ('Regione Emilia-Romagna, oidio delle cucurbitacee', 'https://agricoltura.regione.emilia-romagna.it/fitosanitario/temi/avversita/schede/orticole/file/melone/cucurbitacee-come-difenderle-dalloidio'),
+    'tir': ('Servizio fitosanitario del Canton Ticino, bollettino 41/2024', 'https://www4.ti.ch/fileadmin/DFE/DE-SA/comunicati/fito/2024/Bolfito41-2024.pdf'),
+    'tig': ('GreenMe, macchia nera delle rose', 'https://www.greenme.it/?p=787404'),
+    'ger': ('Cose di Casa, la farfallina del geranio', C + 'geranio-attenzione-alla-farfallina-74576'),
+    'gec': ('Cose di Casa, gerani d’estate', C + 'balcone-terrazzo/geranei-rigogliosi-le-cure-destate-81022'),
     'ste': ('Cose di Casa, stella di Natale', C + 'fiori-in-casa/come-curare-la-stella-di-natale-guida-completa-per-farla-durare-tutto-l-anno-e-rifiorire-85813'),
 }
 GUIDE = {
-    'cocciniglia': dict(gruppo='insetti', h1='Cocciniglia: come eliminarla', title='Cocciniglia: come riconoscerla ed eliminarla', nome='Cocciniglia', desc='Batuffoli bianchi, scudetti marroni, foglie appiccicose: è cocciniglia. Come toglierla a mano, quando usare sapone o olio e come non farla tornare.',
+    'cocciniglia': dict(parole='insetti bianchi insetto bianco piccoli cotone batuffoli formiche', gruppo='insetti', h1='Cocciniglia: come eliminarla', title='Cocciniglia: come riconoscerla ed eliminarla', nome='Cocciniglia', desc='Batuffoli bianchi, scudetti marroni, foglie appiccicose: è cocciniglia. Come toglierla a mano, quando usare sapone o olio e come non farla tornare.',
         breve='Toglila a mano, taglia le parti più colpite e lava la pianta. Se torna, usa un olio minerale per piante.', mesi=[],
         sez=[('Come si riconosce', ['Batuffoli bianchi, come cotone, sotto le foglie e alla base dei rami.', 'Scudetti marroni o rossi, attaccati a foglie, rami e frutti.', 'Foglie gialle e appiccicose, a volte coperte da una polvere nera.']),
              ('Cosa fare subito', ['Allontana la pianta dalle altre.', 'Togli gli insetti con un panno o uno spazzolino. Taglia i rametti più colpiti e buttali.', 'Lava le foglie con acqua e sapone di Marsiglia, poi sciacqua.', 'Dopo una settimana ricontrolla, soprattutto all’interno della chioma.']),
              ('Se torna', 'Un olio minerale per piante soffoca gli insetti e funziona meglio su quelli giovani, di solito a maggio. Segui la dose sulla confezione e provalo prima su poche foglie. Non spruzzare sulle piante in fiore: ci lavorano le api.'),
              ('Per non rivederla', ['Controlla le piante nuove prima di metterle vicino alle altre.', 'Tieni lontane le formiche: proteggono la cocciniglia per la sua melata.', 'Pulisci le forbici con l’alcol tra una pianta e l’altra.'])], fonti=['coc', 'agb'], vedi=[('limone', 'scudetti')]),
-    'afidi': dict(gruppo='insetti', h1='Afidi: come eliminarli', title='Afidi neri, verdi e bianchi: come eliminarli', nome='Afidi', desc='Gli afidi, o pidocchi delle piante, arrivano in primavera sui germogli. Come toglierli con acqua e sapone e perché conviene lasciar lavorare le coccinelle.',
+    'afidi': dict(parole='insetti piccoli verdi neri formiche', gruppo='insetti', h1='Afidi: come eliminarli', title='Afidi neri, verdi e bianchi: come eliminarli', nome='Afidi', desc='Gli afidi, o pidocchi delle piante, arrivano in primavera sui germogli. Come toglierli con acqua e sapone e perché conviene lasciar lavorare le coccinelle.',
         breve='Lavali via con acqua e sapone molle, dal basso verso l’alto, e ripeti. Se vedi coccinelle, lasciale fare.', mesi=[],
         sez=[('Come si riconoscono', ['Insetti piccoli e molli, verdi, neri, gialli o bianchi, tutti vicini sui germogli e sui boccioli.', 'Foglie nuove arricciate e appiccicose.', 'Il periodo peggiore va da aprile a giugno, con il tempo caldo e asciutto.']),
              ('Cosa fare subito', ['Bagna i germogli con un getto d’acqua, soprattutto sotto le foglie.', 'Usa un sapone molle per piante, con la dose della confezione. Ripeti dopo qualche giorno.', 'Taglia le punte più piene.']),
              ('Prima di usare un insetticida', 'Nei giardini gli afidi di solito restano pochi, perché coccinelle, sirfidi e crisope li mangiano. L’insetticida uccide anche loro e può colpire le api. Se vedi coccinelle o le loro larve, aspetta.'),
              ('Per non rivederli', ['Non esagerare con il concime: i germogli molto teneri li attirano.', 'Controlla le piante ogni settimana in primavera.'])], fonti=['agb', 'gia'], vedi=[('zucchina', 'foglie-appiccicose')]),
-    'ragnetto-rosso': dict(gruppo='insetti', h1='Ragnetto rosso: come eliminarlo', title='Ragnetto rosso sulle piante: come riconoscerlo', nome='Ragnetto rosso', desc='Foglie a puntini chiari e ragnatele sottili: è il ragnetto rosso. Arriva con il caldo secco e in casa vicino al termosifone. Come mandarlo via.',
+    'ragnetto-rosso': dict(parole='insetti rossi puntini', gruppo='insetti', h1='Ragnetto rosso: come eliminarlo', title='Ragnetto rosso sulle piante: come riconoscerlo', nome='Ragnetto rosso', desc='Foglie a puntini chiari e ragnatele sottili: è il ragnetto rosso. Arriva con il caldo secco e in casa vicino al termosifone. Come mandarlo via.',
         breve='Ama l’aria calda e secca. Bagna bene le foglie, anche sotto, e allontana la pianta dal termosifone.', mesi=[],
         sez=[('Come si riconosce', ['Foglie con tanti puntini chiari, poi color bronzo.', 'Ragnatele sottili tra foglie e rametti.', 'Scuoti una foglia su un foglio bianco: se vedi puntini che si muovono piano, è lui.']),
              ('Cosa fare subito', ['Isola la pianta.', 'Lava le foglie con acqua, soprattutto sotto. Ripeti spesso.', 'In casa allontanala dal termosifone e pulisci le foglie con un panno umido.', 'Se non basta, usa un sapone di potassio per piante, la sera.']),
              ('Non è lui se', 'I ragnetti rosso vivo che corrono sui muri e sui davanzali al sole sono un’altra specie: alle piante non fanno niente.'),
              ('Per non rivederlo', ['In estate bagna con regolarità e copri la terra con la pacciamatura.', 'D’inverno tieni un po’ di umidità vicino alle piante di casa.'])], fonti=['rag', 'agb'], vedi=[]),
-    'moscerini-nelle-piante': dict(gruppo='insetti', h1='Moscerini nelle piante di casa', title='Moscerini nelle piante in casa: come eliminarli', nome='Moscerini nei vasi', desc='I moscerini che escono dai vasi nascono nel terriccio troppo bagnato. Come farli sparire: meno acqua, trappole gialle e terriccio nuovo.',
+    'moscerini-nelle-piante': dict(parole='insetti piccoli neri volano mosche terra', gruppo='insetti', h1='Moscerini nelle piante di casa', title='Moscerini nelle piante in casa: come eliminarli', nome='Moscerini nei vasi', desc='I moscerini che escono dai vasi nascono nel terriccio troppo bagnato. Come farli sparire: meno acqua, trappole gialle e terriccio nuovo.',
         breve='Nascono nel terriccio sempre bagnato. Lascialo asciugare tra un’annaffiatura e l’altra.', mesi=[],
         sez=[('Da dove vengono', 'Le larve vivono nel terriccio umido. A volte arrivano già con il sacco di terra. Gli adulti danno fastidio, ma il problema è sotto.'),
              ('Cosa fare', ['Aspetta che la terra sia asciutta in superficie prima di bagnare, senza far appassire la pianta.', 'Svuota sempre il sottovaso.', 'Metti le trappole gialle adesive in un punto luminoso: prendono gli adulti.', 'Se continuano, cambia il terriccio.']),
              ('Un aiuto naturale', 'Si comprano i nematodi Steinernema feltiae, vermi minuscoli che attaccano le larve nel vaso. Si danno con l’acqua.'),
              ('La sabbia serve?', 'È un consiglio molto diffuso, ma c’è chi lo sconsiglia: può fare una crosta e far scolare male l’acqua.')], fonti=['mos'], vedi=[]),
+    'oidio-mal-bianco': dict(parole='muffa polvere bianca bianche malattia', gruppo='insetti', h1='Oidio, il mal bianco: come eliminarlo', title='Oidio o mal bianco sulle piante: come eliminarlo', nome='Oidio', desc='Polvere bianca sulle foglie di zucchine, rose e vite: è l’oidio, o mal bianco. Come riconoscerlo, cosa togliere e cosa fare perché non si allarghi.',
+        breve='Togli subito le foglie colpite, dai aria alla pianta e bagna solo la terra.', mesi=[],
+        sez=[('Come si riconosce', ['Polvere bianca sulle foglie, come farina. Se passi un dito viene via.', 'Parte dalle foglie giovani, poi arriva a rametti, boccioli e frutti.', 'Le foglie si arricciano, ingialliscono e seccano.']),
+             ('Quando arriva', 'Con temperature miti o calde e umidità nell’aria, anche solo la rugiada della notte. Sulle zucchine di solito tra giugno e luglio.'),
+             ('Cosa fare subito', ['Taglia le foglie più colpite e buttale nei rifiuti, non nel compost.', 'Pulisci le forbici prima di passare a un’altra pianta.', 'Se si allarga, usa un prodotto a base di zolfo autorizzato per quella pianta. Alcune, come il cetriolo, lo sopportano male: provalo prima su poche foglie e mai nelle ore calde.']),
+             ('Per non rivederlo', ['Lascia spazio tra le piante e togli i rami che chiudono la chioma.', 'Bagna la terra e non le foglie.', 'Poco azoto: le foglie molto tenere si ammalano prima.'])], fonti=['oid', 'oie'], vedi=[('zucchina', 'foglie-bianche'), ('vite', 'polvere-bianca')]),
+    'farfallina-dei-gerani': dict(gruppo='insetti', h1='Gerani con i fusti bucati: la farfallina', title='Farfallina dei gerani: come eliminarla', nome='Farfallina dei gerani', desc='Fusti bucati, boccioli vuoti e rametti che appassiscono: è la farfallina dei gerani. Come accorgersene presto, cosa tagliare e come bagnare.',
+        breve='Taglia e butta i fusti con i fori, poi controlla boccioli e foglie ogni settimana.', mesi=[],
+        sez=[('Come si riconosce', ['Un piccolo foro tondo nel fusto: da lì esce il bruco.', 'Boccioli mangiati o vuoti.', 'Rametti che appassiscono e diventano neri, anche se la terra è bagnata.', 'Una farfallina color bronzo che vola intorno ai vasi nelle ore di sole.']),
+             ('Cosa fare subito', ['Taglia i fusti bucati fino alla parte sana e buttali.', 'Togli a mano uova e bruchi da boccioli e foglie.', 'Contro i bruchi giovani c’è il Bacillus thuringiensis, ammesso anche in agricoltura biologica. Segui l’etichetta.']),
+             ('Se le foglie sono gialle ma i fusti sono sani', 'Quasi sempre è l’acqua. Lascia asciugare la terra tra un’annaffiatura e l’altra e svuota il sottovaso.'),
+             ('Per non rivederla', ['Controlla fusti e boccioli prima di comprare la pianta.', 'Togli spesso fiori e foglie appassiti.', 'I gerani profumati sono colpiti molto meno.'])], fonti=['ger', 'gec'], vedi=[]),
+    'ficus-perde-le-foglie': dict(gruppo='casa', h1='Ficus che perde le foglie', title='Ficus che perde le foglie: perché e cosa fare', nome='Ficus', desc='Il ficus perde le foglie quando lo sposti, quando prende correnti d’aria o quando ha troppa acqua. Come capire la causa e farlo riprendere.',
+        breve='Di solito è uno spostamento, l’aria secca del termosifone o troppa acqua. Trovagli un posto luminoso e lascialo lì.', mesi=[],
+        sez=[('Cosa può essere', ['L’hai appena spostato: qualche foglia cade mentre si abitua. Non spostarlo di nuovo.', 'È vicino a un termosifone, a un condizionatore o a una finestra che si apre: soffre l’aria secca e le correnti.', 'La terra è sempre bagnata: troppa acqua.', 'È in un angolo buio: gli serve più luce.', 'Sotto le foglie ci sono scudetti, batuffoli bianchi o ragnatele: sono insetti.']),
+             ('Come bagnarlo', ['Aspetta che la terra sia asciutta in superficie.', 'In autunno e in inverno dai circa la metà dell’acqua.', 'Svuota il sottovaso. Se l’aria è secca, spruzza le foglie con acqua poco calcarea.']),
+             ('Dove metterlo', 'Tanta luce, ma niente sole diretto, nemmeno dietro il vetro. Sta bene intorno ai 20 °C e non deve scendere sotto i 10.'),
+             ('Quando si riprende', 'Lascia stare i rami vivi, anche se sono spogli: togli solo quelli secchi. In primavera ricomincia con il concime per piante verdi.')], fonti=['fib', 'fin', 'fig'], vedi=[], anche=['cocciniglia', 'ragnetto-rosso']),
+    'rose-macchie-nere': dict(gruppo='giardino', h1='Rose con le macchie nere sulle foglie', title='Rose con macchie nere sulle foglie: cosa fare', nome='Rose con le macchie nere', desc='Macchie nere, foglie che ingialliscono e cadono: è la macchia nera delle rose, o ticchiolatura. Cosa togliere, come bagnare e quando prevenirla.',
+        breve='È un fungo. Raccogli tutte le foglie malate, anche quelle a terra, e bagna solo la terra.', mesi=[],
+        sez=[('Come si riconosce', ['Macchie tonde, marrone scuro o nere, sulla parte alta della foglia.', 'Intorno la foglia diventa gialla e poi cade.', 'Nei casi gravi la rosa resta senza foglie già in estate.']),
+             ('Cosa fare subito', ['Togli le foglie macchiate.', 'Raccogli quelle cadute e buttale: il fungo passa l’inverno lì.', 'Bagna la terra, di mattina, senza toccare le foglie.', 'Se sono poche macchie, la pianta le sopporta senza problemi.']),
+             ('Tra autunno e inverno', 'Quando le foglie sono cadute pulisci bene sotto la pianta. Dopo la potatura si può usare un prodotto a base di rame autorizzato per le rose, che protegge i tagli.'),
+             ('Per non rivederla', ['Pianta le rose al sole e dove passa l’aria.', 'Apri il centro del cespuglio quando poti.', 'Se la compri nuova, chiedi una varietà resistente.'])], fonti=['tir', 'tig'], vedi=[], anche=['quando-potare-le-rose', 'afidi', 'oidio-mal-bianco']),
     'orchidea-foglie-gialle': dict(gruppo='casa', h1='Orchidea con le foglie gialle', title='Orchidea con le foglie gialle o molli: cosa fare', nome='Orchidea con le foglie gialle', desc='Foglie gialle, molli o rugose sull’orchidea: guarda le radici. Verdi, grigie o marroni ti dicono se manca acqua, se è troppa o se c’è troppo sole.',
         breve='Guarda le radici: grigie vuol dire sete, marroni e molli vuol dire troppa acqua.', mesi=[],
         sez=[('Cosa può essere', ['Foglie molli e radici marroni: troppa acqua, le radici stanno marcendo.', 'Foglie rugose e radici grigie: ha sete.', 'Foglie gialle dalla parte della finestra: troppo sole.', 'Batuffoli bianchi o scudetti: è cocciniglia.']),
@@ -70,7 +103,7 @@ GUIDE = {
         sez=[('Come tagliare', ['Taglia in obliquo, mezzo centimetro sopra una gemma, dalla parte opposta alla gemma.', 'Lascia 2 o 3 gemme per ramo. Nelle rampicanti 5 o 6.', 'Usa forbici affilate e pulite.']),
              ('Cosa togliere', ['I rami secchi, rovinati dal gelo o molto vecchi, fino alla base.', 'I rami deboli.', 'Quelli che si incrociano al centro: la rosa vuole aria e luce.']),
              ('In estate', 'Dopo la prima fioritura, verso fine giugno, togli i fiori appassiti: ne arrivano altri.'),
-             ('Gli errori più comuni', ['Potare troppo presto: il gelo rovina i tagli e le gemme.', 'Tagliare molto nei primi due anni: la pianta deve ancora riempirsi.'])], fonti=['ars', 'mtr'], vedi=[], anche=['afidi']),
+             ('Gli errori più comuni', ['Potare troppo presto: il gelo rovina i tagli e le gemme.', 'Tagliare molto nei primi due anni: la pianta deve ancora riempirsi.'])], fonti=['ars', 'mtr'], vedi=[], anche=['rose-macchie-nere', 'afidi']),
     'quando-potare-le-ortensie': dict(gruppo='potature', h1='Quando potare le ortensie', title='Quando potare le ortensie senza perdere i fiori', nome='Ortensie', desc='L’ortensia classica fiorisce sui rami dell’anno prima: se tagli troppo non fa fiori. Quando potarla, dove tagliare e cosa cambia per la paniculata.',
         breve='Tra febbraio e inizio marzo, poco. L’ortensia classica fiorisce sui rami dell’anno prima.', mesi=[1, 2],
         sez=[('Prima guarda quale hai', ['Fiori a palla rosa o blu, foglie larghe: è la classica, macrophylla. Si pota poco.', 'Fiori a pannocchia: è la paniculata. Fiorisce sui rami nuovi e si può tagliare molto.']),
@@ -94,7 +127,7 @@ GUIDE = {
              ('Se è appena piantata', 'Il primo anno taglia gli steli quando si aprono i primi fiori: la pianta fa più radici e diventa più folta.'),
              ('Se hai saltato l’estate', 'C’è chi la pota in primavera. La regola resta la stessa: solo la parte verde.')], fonti=['lav'], vedi=[]),
 }
-NOMI = {'insetti': 'Insetti e parassiti', 'casa': 'Piante di casa', 'potature': 'Potature'}
+NOMI = {'giardino': 'Da leggere anche', 'insetti': 'Insetti e malattie', 'casa': 'Piante di casa', 'potature': 'Potature'}
 
 
 def fonti(chiavi):
@@ -137,14 +170,14 @@ def pagina_gialle():
     return (capo('Foglie gialle', 'Perché le foglie diventano gialle', 'Quasi sempre è l’acqua: troppa o troppo poca. Guarda quali foglie ingialliscono e come.')
             + '<div class="wrap sv-c"><section class="prosa"><h2>Guarda come sono gialle</h2><ul><li>Terra sempre bagnata: troppa acqua. Lascia asciugare e svuota il sottovaso.</li><li>Gialle, ma con le nervature verdi: manca il ferro. Succede con acqua o terra calcarea.</li>'
             '<li>Gialle solo quelle vecchie, in basso: manca nutrimento.</li><li>A puntini chiari, con ragnatele sottili: è il <a href="ragnetto-rosso.html">ragnetto rosso</a>.</li><li>Gialle e appiccicose: cerca la <a href="cocciniglia.html">cocciniglia</a> o gli <a href="afidi.html">afidi</a>.</li><li>In casa, dalla parte della finestra: troppo sole diretto.</li></ul></section>'
-            + piante.invia('Perché le foglie diventano gialle', 'foglie-gialle.html') + f'<section><h2>Che pianta è?</h2><div class="sv-carte">{carte}</div><div class="sv-pota"><a href="orchidea-foglie-gialle.html"><b>Orchidea con le foglie gialle</b><span>Guarda le radici</span></a></div></section>'
+            + piante.invia('Perché le foglie diventano gialle', 'foglie-gialle.html') + f'<section><h2>Che pianta è?</h2><div class="sv-carte">{carte}</div><div class="sv-pota"><a href="orchidea-foglie-gialle.html"><b>Orchidea con le foglie gialle</b><span>Guarda le radici</span></a><a href="ficus-perde-le-foglie.html"><b>Ficus che perde le foglie</b><span>Spostamenti, aria secca, troppa acqua</span></a></div></section>'
             + piante.INVITO + fonti(['agb', 'coc', 'rag', 'orp']) + '</div>' + piante.strisce() + piante.conta('foglie-gialle'))
 
 
 def voci():
     """Per la ricerca e per il calendario, nello stesso formato di piante.tutte()."""
     return ([('quando-potare.html', 'Quando potare, pianta per pianta', 'potatura potare ' + ' '.join(g['nome'] for g in GUIDE.values() if g['gruppo'] == 'potature'), '', []), ('foglie-gialle.html', 'Perché le foglie diventano gialle', 'ingialliscono giallo', '', [])]
-            + [(f + '.html', g['h1'], g['nome'] + ' ' + g['desc'], '', g['mesi']) for f, g in GUIDE.items()])
+            + [(f + '.html', g['h1'], g['nome'] + ' ' + g['desc'] + ' ' + g.get('parole', ''), '', g['mesi']) for f, g in GUIDE.items()])
 
 
 def file_tutti():

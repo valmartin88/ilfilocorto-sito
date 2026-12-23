@@ -5,19 +5,53 @@
   function el(t, testo, cl) { var e = document.createElement(t); if (testo) e.textContent = testo; if (cl) e.className = cl; return e }
   function semplice(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }
 
-  // ricerca
-  var VUOTE = ['con', 'che', 'per', 'mio', 'mia', 'del', 'della', 'cosa', 'come', 'sono', 'quando', 'perche', 'delle', 'degli'];
+  // ricerca: parola per parola, con i sinonimi che la gente usa davvero e un errore di battitura perdonato
+  var VUOTE = 'con che per mio mia miei mie del della delle dei degli cosa come sono quando perche fare fanno hanno mie nel nella sul sulla dal alla una uno gli non piu mese quale pianta piante'.split(' ');
+  var UGUALI = { ulivo: 'olivo', uliv: 'olivo', vigna: 'vite', vigneto: 'vite', uva: 'vite uva', limoni: 'limone', arancio: 'limone', mandarino: 'limone', agrumi: 'limone', zucchino: 'zucchina', zucchini: 'zucchina', pidocchi: 'afidi', pidocchio: 'afidi', ragnatele: 'ragnetto', ragnatela: 'ragnetto', acari: 'ragnetto',
+    moscerino: 'moscerini', moschine: 'moscerini', mosche: 'moscerini', mosca: 'olive bucate', poinsettia: 'stella natale', phalaenopsis: 'orchidea', benjamin: 'ficus', benjamina: 'ficus', geranio: 'gerani geranio', gerani: 'gerani geranio', rosaio: 'rose', rosa: 'rose', potatura: 'potare', pota: 'potare', potano: 'potare', tagliare: 'potare',
+    semina: 'seminare', semine: 'seminare', semino: 'seminare', trapianto: 'seminare', muffa: 'polvere marcisce', farina: 'polvere bianca', biancastre: 'bianche', marroni: 'secca macchie', marrone: 'secca macchie', bruciate: 'secca', secche: 'secca seccano', secco: 'secca seccano', secchi: 'seccano secca',
+    arricciate: 'arricciate accartocciate', accartocciate: 'arricciate accartocciate', arrotolate: 'arrotolate accartocciate', cadono: 'perde cadono', perdono: 'perde', cade: 'perde', cadute: 'perde', marci: 'marcisce marciscono fondo', marce: 'marcisce marciscono', marcia: 'marcisce', marcio: 'marcisce', ingialliscono: 'gialle', ingiallite: 'gialle', gialli: 'gialle', giallo: 'gialle', giallastre: 'gialle',
+    appassite: 'appassisce', appassito: 'appassisce', moscio: 'appassisce', mosce: 'appassisce', nero: 'nere nero', neri: 'nere nero', bucate: 'bucate bucati', bucati: 'bucate bucati', buchi: 'bucate bucati', bruco: 'bucati', bruchi: 'bucati', bozzi: 'noduli', ruggine: 'macchie', ticchiolatura: 'macchie nere rose', concime: 'nutrimento concime', orto: 'orto seminare' };
+  function parole(t) { return semplice(t).split(/[^a-z]+/).filter(function (x) { return x.length > 2 }) }
+  function vicine(a, b) { // una lettera sbagliata, in più o in meno
+    if (Math.abs(a.length - b.length) > 1) return false;
+    for (var i = 0; i < a.length && a[i] === b[i];) i++;
+    return (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) || a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  }
+  function uguali(x, y) { // singolare e plurale contano uguale
+    if (x === y) return 1;
+    var n = Math.min(x.length, y.length);
+    if (n > 3 && x.slice(0, -1) === y.slice(0, -1)) return 1;
+    if (y.length > x.length && x.length > 3 && y.indexOf(x) === 0) return 0.9;
+    return n > 4 && vicine(x, y) ? 0.7 : 0;
+  }
+  var INDICE = D.voci.map(function (v) { return { v: v, a: parole(v[1] + ' ' + (D.nomi[v[3]] || '') + ' ' + v[0].replace('.html', '')), b: parole(v[2]) } }), OGGETTI = {};
+  Object.keys(D.nomi).forEach(function (k) { OGGETTI[semplice(D.nomi[k])] = 1 });
+  'ficus geranio gerani orchidea rose ortensie lavanda fico melograno stella'.split(' ').forEach(function (x) { OGGETTI[x] = 1 });
+  function meglio(x, l) { return l.reduce(function (m, y) { return Math.max(m, uguali(x, y)) }, 0) }
   function cerca(t) {
-    var w = semplice(t).split(/[^a-z]+/).filter(function (x) { return x.length > 2 && VUOTE.indexOf(x) < 0 }).map(function (x) { return x.length > 4 ? x.slice(0, -1) : x });
+    var w = parole(t).filter(function (x) { return VUOTE.indexOf(x) < 0 }), mesi = MESI.filter(function (m) { return semplice(t).indexOf(m) >= 0 });
     if (!w.length) return null;
-    return D.voci.map(function (v) {
-      var a = semplice(v[1] + ' ' + (D.nomi[v[3]] || '') + ' ' + v[0]), b = semplice(v[2]);
-      return { v: v, n: (/^cosa-piantare/.test(v[0]) && !/semin|orto|piantar/.test(semplice(t)) ? 0.5 : MESI.some(function (m) { return semplice(t).indexOf(m) >= 0 && v[0].indexOf(m) > 0 }) ? 3 : 1) * w.reduce(function (s, x) { return s + (a.indexOf(x) >= 0 ? 3 : b.indexOf(x) >= 0 ? 1 : 0) }, 0) };
-    }).filter(function (x) { return x.n }).sort(function (a, b) { var q = semplice(t).trim(); return b.n - a.n || (semplice(b.v[1]).indexOf(q + ',') === 0) - (semplice(a.v[1]).indexOf(q + ',') === 0) }).slice(0, 6);
+    var g = w.map(function (x) { return (UGUALI[x] || x).split(' ') });
+    // se la pianta è scritta, le altre piante non servono
+    var pianta = g.filter(function (l) { return l.some(function (x) { return Object.keys(OGGETTI).some(function (o) { return uguali(x, o) === 1 }) }) });
+    // una parola che c'è dappertutto («foglie») vale meno di una rara («bucate»)
+    var peso = g.map(function (l) { var k = INDICE.filter(function (q) { return l.some(function (x) { return meglio(x, q.a) || meglio(x, q.b) }) }).length; return k ? Math.log(1 + INDICE.length / k) : 0 });
+    return INDICE.map(function (q) {
+      var n = g.reduce(function (s, l, i) { return s + peso[i] * l.reduce(function (m, x) { return Math.max(m, 3 * meglio(x, q.a), meglio(x, q.b)) }, 0) }, 0);
+      if (pianta.length && !pianta.some(function (l) { return l.some(function (x) { return meglio(x, q.a) === 1 || (/^(cosa-piantare|quando-potare|foglie-gialle)\.html/.test(q.v[0]) && meglio(x, q.b) === 1) }) })) n = 0;
+      if (/^cosa-piantare-a/.test(q.v[0])) n *= mesi.length ? (mesi.some(function (m) { return q.v[0].indexOf(m) > 0 }) ? 3 : 0) : q.v[0].indexOf(MESI[mese]) > 0 && n ? 1.2 : 0.4;
+      if (q.v[0] === 'quando-potare.html' && !pianta.length) n *= 1.3;
+      return { v: q.v, n: n };
+    }).filter(function (x) { return x.n >= 0.7 }).sort(function (a, b) { return b.n - a.n }).filter(function (x, i, l) { return x.n > l[0].n * 0.45 }).slice(0, 6);
+  }
+  // parole che non troviamo in nessuna pagina: si dice, invece di proporre altro come se fosse la risposta
+  function ignote(t) {
+    return parole(t).filter(function (x) { return VUOTE.indexOf(x) < 0 && !MESI.some(function (m) { return m === x }) && !UGUALI[x] && !INDICE.some(function (q) { return meglio(x, q.a) || meglio(x, q.b) }) });
   }
   var campo = $('#sv-cerca'), lista = $('.sv-trovati'), nota = $('.sv-nota');
   campo.addEventListener('input', function () {
-    var r = cerca(campo.value); lista.textContent = ''; nota.textContent = r && !r.length ? 'Non c’è ancora. Prova con una parola sola, per esempio «limone» o «afidi».' : '';
+    var r = cerca(campo.value); lista.textContent = ''; nota.textContent = r && !r.length ? 'Questa non c’è ancora. Prova con quello che vedi, per esempio «foglie gialle» o «insetti».' : r && r.length && ignote(campo.value).length ? 'Su «' + ignote(campo.value)[0] + '» non abbiamo ancora una pagina. Forse ti serve:' : '';
     (r || []).forEach(function (x) { var li = el('li'), a = el('a', x.v[1]); a.href = x.v[0]; li.appendChild(a); lista.appendChild(li) });
   });
   campo.addEventListener('keydown', function (e) { var a = lista.querySelector('a'); if (e.key === 'Enter' && a) location.href = a.href });
@@ -99,7 +133,7 @@
   testo.querySelector('button').addEventListener('click', inizia);
 
   // installazione sul telefono
-  var I = $('#sv-installa'), invito, iphone = /iphone|ipad/i.test(navigator.userAgent), aperta = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var I = $('#sv-installa'), invito, iphone = (/iphone|ipad/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)), aperta = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });
   if (iphone && !aperta) I.hidden = false;
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invito = e; I.hidden = false });

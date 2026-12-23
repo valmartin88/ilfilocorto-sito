@@ -7,7 +7,7 @@
 /* ---------- 1. Basi ---------- */
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{--carta:#fff;--bianco:#fff;--tenue:#f5f4f0;--linea:#e4e2dc;--ink:#191d1a;--testo:#464d48;--grigio:#6c736e;
+:root{--carta:#fff;--bianco:#fff;--tenue:#f5f4f0;--linea:#e4e2dc;--ink:#191d1a;--testo:#464d48;--grigio:#666d68;
   --verde:#2f5d3a;--verde-scuro:#244a2e;--verde-tenue:#eef3ef;--bosco:#12302b;--verde-chiaro:#8fc49a;
   --miele:#c9862b;--miele-chiaro:#e9b565;--arancio:#e8692c;--arancio-t:#b5470f;--latte:#f2f4f0;
   --r:16px;--f:Archivo,"Helvetica Neue",Arial,sans-serif}
@@ -677,7 +677,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 /* ---------- 16. «Filo Verde» (strumenti/piante.py): le foto sono la pagina ---------- */
 .sv-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sv-cop{background:var(--alba)}.sv-cop .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(30px,4vw,52px)}
-.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(70px,11.6vw,158px);font-weight:750;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
+.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(56px,11.6vw,158px);font-weight:750;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
 .sv-cop .grande{margin:0 0 20px;color:var(--ink)}.sv-cop .briciole,.sv-cop .briciole a,.sv-testa .briciole,.sv-testa .briciole a{color:var(--testo)}
 .sv-cerca{position:relative}.sv-cerca input{width:100%;min-height:62px;padding:0 24px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 19px/1.2 var(--f)}
 .sv-cerca input:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}.sv-nota{margin:8px 0 0;font-size:15px}.sv-nota:empty{display:none}
@@ -738,4 +738,4 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-tab table{width:100%;min-width:0;border-collapse:separate;border-spacing:2px;table-layout:fixed}.sv-tab thead td{width:24%}.sv-tab th{font-weight:600;font-size:16px;text-align:left}.sv-tab thead th{text-align:center;color:var(--testo)}.sv-tab abbr{text-decoration:none}.sv-tab tbody td{height:36px;border-radius:4px;background:var(--tenue)}
 .sv-tab td,.sv-tab th{position:relative;padding:0}.sv-1,.sv-tab tbody td.sv-1{background:var(--verde);color:#fff}.sv-0,.sv-tab tbody td.sv-0{background:#f3b52f;color:var(--ink)}.sv-2,.sv-tab tbody td.sv-2{background:#a9cdb1;color:var(--ink)}
 #sv-ics{margin-top:22px}.sv-mese .btn{border-color:#fff;color:#fff}.sv-mese .btn:hover{background:#fff;color:var(--ink)}
-@media(max-width:760px){.sv-tre,.sv-due{grid-template-columns:1fr}.sv-tre a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px}.sv-tre span{margin:0;font-size:15px;text-align:right}.sv-tre b{font-size:22px;white-space:nowrap}.sv-anno{grid-template-columns:repeat(3,1fr)}.sv-tab thead td{width:31%}.sv-tab th{font-size:14px;line-height:1.15}.sv-tab tbody td{height:34px}.sv-tab table{border-spacing:1px 2px}}
+@media(max-width:760px){.sv-tre,.sv-due{grid-template-columns:1fr}.sv-tre a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px}.sv-tre span{margin:0;font-size:15px;text-align:right}.sv-tre b{font-size:22px}.sv-anno{grid-template-columns:repeat(3,1fr)}.sv-tab thead td{width:31%}.sv-tab th{font-size:14px;line-height:1.15}.sv-tab tbody td{height:34px}.sv-tab table{border-spacing:1px 2px}}
