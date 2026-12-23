@@ -150,7 +150,7 @@ def mesi(m):
 
 
 def fonti(chiavi):
-    return ('<p class="piccolo crediti-t">Fonti: ' + ', '.join(f'<a href="{FONTI[f][1]}" rel="noopener">{FONTI[f][0]}</a>' for f in chiavi)
+    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{FONTI[f][1]}" rel="noopener">{FONTI[f][0]}</a>' for f in chiavi)
             + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti. È un aiuto per capire, non una diagnosi: per i trattamenti usa solo prodotti autorizzati per quella pianta e leggi l’etichetta.</p>')
 
 
@@ -230,6 +230,8 @@ def pagina_sintomo(k, s):
     if k == 'limone':
         cause = cause.replace('«Rami che seccano»', '<a href="limone-rami-secchi.html">Limone con i rami che seccano</a>')
     piu = ''.join(f'<article><h3>{h(t)}</h3><div class="prosa">{testo_o_elenco(x)}</div></article>' for t, x in s.get('piu', []))
+    if s.get('vedi'):
+        piu += '<article><h3>Leggi anche</h3><div class="prosa">' + ''.join(f'<p><a href="{f}">{h(t)}</a></p>' for f, t in s['vedi']) + '</div></article>'
     piu = f'<section class="sv-cause" id="da-sapere"><h2>Da sapere</h2>{piu}</section>' if piu else ''
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, foto_grande(f, k))
             + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{SPIEGA if n > 1 else ""}{cause}</section>' + piu + invia(s['titolo'], f + '.html')
