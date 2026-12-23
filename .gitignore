@@ -1,0 +1,3 @@
+# copie che Python crea da solo: non fanno parte del sito
+__pycache__/
+*.pyc
