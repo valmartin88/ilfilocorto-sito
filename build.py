@@ -474,10 +474,9 @@ def filo_verde():
         lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
         scheda = {'@context': 'https://schema.org', 'url': URL + base + nome.replace('index.html', ''), 'description': desc, 'image': img, 'inLanguage': 'it', 'publisher': EDITORE}
         if nome == 'index.html' or lavoro:
-            scheda |= {'@type': 'WebApplication', 'name': {'index.html': piante.NOME, piante.PRO: 'Filo Verde Pro'}.get(nome) or titolo, 'operatingSystem': 'Android, iOS, Windows, macOS',
+            scheda |= {'@type': 'WebApplication', 'name': {'index.html': piante.NOME, piante.PRO: 'Filo Verde, La mia azienda'}.get(nome) or titolo, 'operatingSystem': 'Android, iOS, Windows, macOS',
                        'applicationCategory': 'BusinessApplication' if lavoro else 'LifestyleApplication', 'browserRequirements': 'Si apre nel browser, senza registrazione'}
-            if nome != piante.PRO:   # la Pro ha solo la prova gratuita: il prezzo non è deciso
-                scheda |= {'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}
+            scheda |= {'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}
             if nome != 'index.html':
                 scheda['isPartOf'] = {'@type': 'WebApplication', 'name': piante.NOME, 'url': URL + base}
         else:
@@ -533,7 +532,7 @@ def filo_verde():
         scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
     for f, g in calcolatori.PAGINE.items():
         scrivi(f + '.html', g['title'], g['desc'], calcolatori.pagina(f), [(g['h1'], URL + base + f + '.html')])
-    scrivi(piante.PRO, 'App per agricoltori e allevatori: Filo Verde Pro', 'App per agricoltori e allevatori: campi dal satellite, meteo per i trattamenti, animali, registro, scadenze e conti. Un mese di prova gratuita.', piante.pagina_pro(), [('Filo Verde Pro', URL + base + piante.PRO)])
+    scrivi(piante.PRO, 'App gratis per agricoltori e allevatori', 'App gratis per agricoltori e allevatori: campi, animali, ore per trattare, acqua, registro a voce e scadenze. Senza registrazione, con la demo.', piante.pagina_pro(), [('L’app per la tua azienda agricola', URL + base + piante.PRO)])
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
     return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in calcolatori.PAGINE} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 

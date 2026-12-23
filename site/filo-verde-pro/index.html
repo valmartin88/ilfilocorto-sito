@@ -6,7 +6,7 @@
 <style>body{margin:0;background:#e8f0ea;color:#191d1a;font:600 18px/1.5 Arial,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#2f5d3a}</style>
 </head><body><p><a href="../filo-verde/azienda/">Apri Filo Verde</a></p>
 <script>
-// Accende «La mia azienda» con i propri campi su questo telefono, poi porta dentro Filo Verde
+// Per chi è nella rete: la Pro resta aperta su questo telefono. Poi porta dentro Filo Verde
 (function () {
   try { if (!localStorage.getItem('filo-verde-prova')) localStorage.setItem('filo-verde-prova', '1') } catch (e) { }
   var via = function () { location.replace('../filo-verde/azienda/' + location.hash) }, s = navigator.serviceWorker;
