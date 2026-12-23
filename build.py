@@ -8,7 +8,7 @@ Prima riscrive le pagine principali (strumenti/pagine.py -> src/pagine/), poi co
 - src/territori/<slug>.html   -> site/territori/<slug>.html      le zone d'Italia
 - src/cucine/<slug>.html      -> site/per-le-cucine/<slug>.html  i prodotti italiani, per chi cucina
 - strumenti/tipici.py         -> site/prodotti-tipici/          «L'Italia da assaggiare»: la mappa e le schede dei prodotti
-- strumenti/piante.py         -> site/cosa-ha-la-mia-pianta/   «Cosa ha la mia pianta?»: sintomi, cause, rimedi e potature
+- strumenti/piante.py         -> site/si-salva/                «Si salva?»: sintomi, cause, rimedi e potature
 - src/produttori/<slug>.html  -> site/produttori/<slug>.html     i produttori della rete, ognuno con il suo QR
   Si pubblica un produttore SOLO con il consenso scritto (vedi README). I prodotti compaiono solo dopo l'assaggio (campo assaggi).
   La visita in azienda serve per il filo d'oro.
@@ -210,7 +210,7 @@ def pagina(percorso, titolo, desc, corpo, r='', menu=None, schemi=(), articolo=F
           '<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.</p></div>',
           f'<div><h3>Produttori</h3><a href="{r}produttori.html">Entra nella rete</a>{rete}<a href="{r}check-up.html">Il check-up</a><a href="{r}filo-doro.html">Il filo d’oro</a><a href="{r}prova.html">Sei pronto? Fai la prova</a><a href="{r}guide/">Guide per vendere ai ristoranti</a><a href="{r}territori/">Territori</a></div>',
           f'<div><h3>Per chi compra</h3><a href="{r}cucine.html">Ristoranti, hotel e aziende</a>{cucine}<a href="{r}prodotti-tipici/">Prodotti tipici, regione per regione</a><a href="{r}come-funziona.html">Come funziona</a><a href="{r}riga-menu.html">La riga per il menu</a></div>',
-          f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}cosa-ha-la-mia-pianta/">Cosa ha la mia pianta?</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
+          f'<div><h3>Filo Corto</h3><a href="{r}chi-siamo.html">Chi siamo</a><a href="{r}domande.html">Domande frequenti</a><a href="{r}si-salva/">Si salva? Cura le tue piante</a><a href="{r}enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="{r}privacy.html">Informativa privacy</a><a href="{r}crediti.html">Crediti delle immagini</a></div>', '</div>',
           '<div class="fine"><span>Un progetto <a href="https://sicurofood.com" rel="noopener">SicuroFood</a></span><span>© 2026 Filo Corto</span></div>',
           '</div></footer>', SCRIPT.replace('RADICE_SITO', json.dumps(r)) + '</body>', '</html>', '']
     return '\n'.join(h)
@@ -426,30 +426,30 @@ def prodotti_tipici(rete):
         (cartella / (p['slug'] + '.html')).write_text(testo, encoding='utf-8')
 
 
-# ---------- «Cosa ha la mia pianta?» ----------
+# ---------- «Si salva?» ----------
 
-def cosa_ha_la_mia_pianta():
+def si_salva():
     base = piante.CARTELLA
     cartella = RADICE / 'site' / base
     cartella.mkdir(parents=True, exist_ok=True)
     radice = [('Filo Corto', URL), (piante.NOME, URL + base)]
 
-    def scrivi(nome, titolo, desc, corpo, passi):
-        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html')
+    def scrivi(nome, titolo, desc, corpo, passi, foto='limone'):
+        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
         testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png"', 1) if nome == 'index.html' else testo
         (cartella / nome).write_text(testo, encoding='utf-8')
 
-    scrivi('index.html', 'Cosa ha la mia pianta? Sintomi, cause e rimedi', 'Foglie gialle, macchie, rami secchi: scegli la pianta, guarda il sintomo e leggi cosa fare. Limone, basilico, pomodoro, olivo, vite, zucchina e rosmarino.', piante.pagina_ricerca(), [])
+    scrivi('index.html', 'Si salva? Malattie delle piante: foto e rimedi', 'Foglie gialle, macchie, rami secchi: guarda le foto, trova la tua pianta e leggi cosa fare. Limone, basilico, pomodoro, olivo, vite, zucchina e rosmarino.', piante.pagina_ricerca(), [])
     for k, p in piante.PIANTE.items():
         qui = (p['nome'], URL + base + k + '.html')
-        scrivi(k + '.html', f'{p["nome"]}: malattie, cura e calendario', f'{p["nome"]}: ' + ', '.join(s['breve'].lower() for s in p['sintomi']) + '. Cosa può essere, cosa fare e il calendario dei lavori mese per mese.', piante.pagina_pianta(k), [qui])
+        scrivi(k + '.html', f'{p["nome"]}: malattie, cura e calendario', f'{p["nome"]}: ' + ', '.join(s['breve'].lower() for s in p['sintomi']) + '. Cosa può essere, cosa fare e il calendario dei lavori mese per mese.', piante.pagina_pianta(k), [qui], k)
         for s in p['sintomi']:
             f = piante.file_sintomo(k, s)
             quali = ', '.join(dict.fromkeys(c[1][:1].lower() + c[1][1:] for c in s['cause']))
-            scrivi(f, s['titolo'] + ': cause e rimedi', f'{s["titolo"]}: {quali}. Come capire quale causa è la tua e cosa fare, in parole semplici.', piante.pagina_sintomo(k, s), [qui, (s['titolo'], URL + base + f)])
+            scrivi(f, s['titolo'] + ': cause e rimedi', f'{s["titolo"]}: {quali}. Come capire quale causa è la tua e cosa fare, in parole semplici.', piante.pagina_sintomo(k, s), [qui, (s['titolo'], URL + base + f)], f[:-5] if f[:-5] in piante.FOTO else k)
         if k in piante.POTATURA:
             d, f = piante.POTATURA[k], piante.file_potatura(k)
-            scrivi(f, d['h1'] + ' e come si fa', d['desc'], piante.pagina_potatura(k), [qui, (d['h1'], URL + base + f)])
+            scrivi(f, d['h1'] + ' e come si fa', d['desc'], piante.pagina_potatura(k), [qui, (d['h1'], URL + base + f)], k)
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
     return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE})
 
@@ -506,7 +506,7 @@ def costruisci():
     per_le_cucine(piatti)
     produttori(rete)
     prodotti_tipici(rete)
-    schede_piante = cosa_ha_la_mia_pianta()
+    schede_piante = si_salva()
 
     # In home: le ultime uscite (si aggiornano da sole) e, quando ci sono, i produttori della rete.
     uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: t[1].get('data', ''), reverse=True)

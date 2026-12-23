@@ -1,23 +1,56 @@
-"""«Cosa ha la mia pianta?»: la parte gratis dell'app, come pagine del sito in site/cosa-ha-la-mia-pianta/.
+"""«Si salva?»: la parte gratis dell'app, come pagine del sito in site/si-salva/.
 
-- piante.json: piante, sintomi, cause, calendario, disegni e fonti (una causa = [cosa vedi, cosa può essere, cosa fare]).
-- POTATURA (qui sotto): le pagine «Quando potare…», più complete, con fonti proprie.
-- Una pagina per la ricerca, una per ogni pianta, una per ogni sintomo, una per ogni potatura.
+- piante.json: piante, sintomi, cause, calendario e fonti (una causa = [cosa vedi, cosa può essere, cosa fare]).
+- FOTO: foto vere da Wikimedia Commons, in site/si-salva/foto/ (e mini/). Un sintomo senza foto giusta usa quella della pianta, e lo dice.
+- POTATURA: le pagine «Quando potare…», più complete, con fonti proprie.
 - app.json e sw.js permettono di installarla sul telefono e di riaprire senza rete le pagine già viste.
 """
 import html, json, pathlib
+from urllib.parse import quote
 
-CARTELLA = 'cosa-ha-la-mia-pianta/'
-NOME = 'Cosa ha la mia pianta?'
+CARTELLA = 'si-salva/'
+NOME = 'Si salva?'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 _D = json.loads((pathlib.Path(__file__).parent / 'piante.json').read_text(encoding='utf-8'))
 PIANTE = _D['piante']
 FONTI = _D['fonti'] | {
     'tic': ['Servizio fitosanitario del Canton Ticino, potatura della vite', 'https://www4.ti.ch/fileadmin/DFE/DE-SA/comunicati/fito/2019/Bof4519.pdf'],
 }
-GRADO = {'': ('Si risolve', ''), 'g': ('Agisci presto', ' pt-g'), 'r': ('Da segnalare', ' pt-r')}
+# la risposta alla domanda del titolo
+GRADO = {'': ('Di solito sì', ''), 'g': ('Sì, se fai presto', ' sv-g'), 'r': ('Prima va segnalata', ' sv-r')}
 DEL = {'limone': 'del limone', 'basilico': 'del basilico', 'pomodoro': 'del pomodoro', 'olivo': 'dell’olivo', 'vite': 'della vite', 'zucchina': 'della zucchina', 'rosmarino': 'del rosmarino'}
-SUL = {k: v.replace('del', 'sul', 1).replace('sull’', 'sull’') for k, v in DEL.items()}
+SUL = {k: v.replace('del', 'sul', 1) for k, v in DEL.items()}
+
+# file: (descrizione, autore, licenza, nome su Wikimedia Commons)
+FOTO = {
+    'limone': ('Limoni sfusati di Amalfi sulla pianta', 'SabineWanner', 'CC BY-SA 3.0', 'Sfusato Amalfitano 20070320.JPG'),
+    'basilico': ('Basilico genovese in vaso', 'Goldlocki', 'CC BY-SA 3.0', 'BasilikumGenovesergroßblättriger.jpg'),
+    'pomodoro': ('Pomodori sulla pianta', 'Shixart1985', 'CC BY 2.0', 'Ripe and unripe tomatoes in line on one plant.jpg'),
+    'olivo': ('Olive verdi sul ramo', 'Emőke Dénes', 'CC BY-SA 4.0', 'Lamiales - Olea europaea 1.jpg'),
+    'vite': ('Grappoli di uva nera', 'Anna Massini', 'CC BY 4.0', 'Uva nera da vino - grappoli 1.jpg'),
+    'zucchina': ('Zucchina sulla pianta', 'Pollinator', 'CC BY 2.5', 'Zuchinni 1107.JPG'),
+    'rosmarino': ('Rametti di rosmarino', 'T137', 'CC BY-SA 3.0', 'Rosmarinus officinalis (1).jpg'),
+    'limone-foglie-gialle': ('Foglia gialla con le nervature verdi: manca il ferro. Qui su un arancio amaro', 'Eiku en exil', 'CC BY-SA 4.0', 'Chlorose ferrique sur Citrus aurantium.jpg'),
+    'limone-scudetti': ('Scudetti rossi della cocciniglia su una foglia di agrume', 'VictorCegarra', 'CC BY-SA 4.0', 'Aonidiella aurantii.JPG'),
+    'limone-foglie-accartocciate': ('Scie argentate della minatrice. Qui su un arancio', 'Eiku', 'CC BY 4.0', 'Citrus leaf miner - underside of an orange tree leaf with galleries.jpg'),
+    'basilico-foglie-gialle': ('Basilico ingiallito dalla peronospora', 'Forest e Kim Starr', 'CC BY 3.0 US', 'Starr-110822-8253-Ocimum basilicum-leaves with basil downy mildew Peronospora belbahrii-Hawea Pl Olinda-Maui (25010109901).jpg'),
+    'basilico-foglie-nere': ('Macchie scure di un fungo su una foglia di basilico', 'Scot Nelson', 'CC0', 'Sweet basil - Ocimum basilicum - Pseudocercospora leaf spot.jpg'),
+    'basilico-appassisce': ('Un fusto di basilico appassito per la fusariosi', 'Josef Schlaghecken', 'CC BY-SA 4.0', 'Basilikum Fusarium-Schlaghecken.jpg'),
+    'pomodoro-fondo-nero': ('Marciume apicale su un pomodoro', 'A13ean', 'CC BY-SA 3.0', 'Blossom end rot.JPG'),
+    'pomodoro-macchie-foglie': ('Peronospora su una foglia di pomodoro', 'Scot Nelson', 'CC0', 'Tomato late blight leaf sporulating lesions 1 (5816170621).jpg'),
+    'pomodoro-frutti-spaccati': ('Pomodoro spaccato sulla pianta', 'Josef Schlaghecken', 'CC BY-SA 4.0', 'Tomaten Platzer-1.jpg'),
+    'olivo-macchie-foglie': ('Foglie di olivo con l’occhio di pavone', 'Eric Coffinet', 'pubblico dominio', 'Spilocaea oleagina.jpg'),
+    'olivo-rami-secchi': ('Olivi colpiti dalla Xylella vicino a Gallipoli', 'G.steph.rocket', 'CC BY-SA 4.0', "Alberi di olivo attaccati da xylella nell'agro di Gallipoli.jpg"),
+    'olivo-noduli': ('Un nodulo di rogna su un ramo di olivo', 'Giancarlo Dessì', 'CC BY-SA 3.0', 'Pseudomonas savastanoi g1.jpg'),
+    'vite-macchie-gialle': ('Peronospora su una foglia di vite', 'Jerzy Opioła', 'CC BY-SA 4.0', 'Plasmopara viticola a1 (4).jpg'),
+    'vite-polvere-bianca': ('Oidio sugli acini', 'Maccheek', 'CC BY-SA 3.0', 'UncinulaNecatorOnGrapes.jpg'),
+    'vite-foglie-arrotolate': ('Una vite colpita dalla flavescenza dorata', 'Josef Klement', 'CC BY 2.0 AT', 'Flavescence dorée 1.jpg'),
+    'vite-uva-marcia': ('Grappoli colpiti dalla botrite', 'davitydave', 'CC BY 2.0', 'Grapes infected with botrytis.jpg'),
+    'zucchina-foglie-bianche': ('Foglia coperta di mal bianco', 'Dmitry Brant', 'CC BY-SA 4.0', 'Powdery mildew 9.jpg'),
+    'zucchina-marciscono': ('Zucchina che marcisce dalla punta', 'Josef Schlaghecken', 'CC BY-SA 4.0', 'Zucchini Frucht Weichfäule-4-JS.jpg'),
+    'zucchina-foglie-appiccicose': ('Afidi su una foglia di zucchina', 'RoRo', 'CC0', 'Cucurbita pepo \'Zucchini Grey\' (semillería Florensa) - aphids ("pulgones") on the adaxial side of the leaf.jpg'),
+    'rosmarino-insetti-lucidi': ('Crisolina su un rametto di rosmarino', 'Максим Шумских', 'CC BY 4.0', 'Chrysolina americana 86010591.jpg'),
+}
 
 # pianta: titolo, desc, risposta breve, mesi (0-11), sezioni [titolo, testo o elenco], fonti
 POTATURA = {
@@ -71,8 +104,12 @@ h = lambda t: html.escape(t, quote=False)
 NOMI_FILE = {('pomodoro', 'culo-nero'): 'pomodoro-fondo-nero'}
 
 
+def nome_sintomo(k, s):
+    return NOMI_FILE.get((k, s['id']), f'{k}-{s["id"]}')
+
+
 def file_sintomo(k, s):
-    return NOMI_FILE.get((k, s['id']), f'{k}-{s["id"]}') + '.html'
+    return nome_sintomo(k, s) + '.html'
 
 
 def file_potatura(k):
@@ -87,9 +124,25 @@ def trova(k, ids):
     return next(s for s in PIANTE[k]['sintomi'] if s['id'] == ids)
 
 
+def mini(f, alt=''):
+    return f'<img src="foto/mini/{f}.jpg" alt="{html.escape(alt)}" width="480" height="480" loading="lazy">'
+
+
+def crediti(f):
+    d, autore, licenza, nome = FOTO[f]
+    return f'{h(autore)}, <a href="https://commons.wikimedia.org/wiki/File:{quote(nome)}" rel="noopener">{licenza}</a>'
+
+
+def foto_grande(f, k):
+    """La foto del sintomo; se manca, quella della pianta sana, dichiarata."""
+    c = f if f in FOTO else k
+    testo = FOTO[c][0] if c == f else f'{PIANTE[k]["nome"]}, pianta sana'
+    return f'<figure class="sv-foto"><img src="foto/{c}.jpg" alt="{html.escape(testo)}"><figcaption>{h(testo)}. <span>Foto: {crediti(c)}, Wikimedia Commons, ridimensionata</span></figcaption></figure>'
+
+
 def mesi(m):
-    return (f'<p class="pt-solo">Mesi: {", ".join(MESI[i] for i in m)}.</p>'
-            '<ol class="anno-t" aria-hidden="true">' + ''.join(f'<li{" class=si" if i in m else ""}>{x[0].upper()}</li>' for i, x in enumerate(MESI)) + '</ol>')
+    return (f'<p class="sv-solo">Mesi: {", ".join(MESI[i] for i in m)}.</p>'
+            '<ol class="sv-mesi" aria-hidden="true">' + ''.join(f'<li{" class=si" if i in m else ""}>{x[:3]}</li>' for i, x in enumerate(MESI)) + '</ol>')
 
 
 def fonti(chiavi):
@@ -97,98 +150,108 @@ def fonti(chiavi):
             + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti. È un aiuto per capire, non una diagnosi: per i trattamenti usa solo prodotti autorizzati per quella pianta e leggi l’etichetta.</p>')
 
 
-def righe(voci):
-    """voci: (indirizzo, disegno, titolo, sotto)"""
-    return '<div class="pt-righe">' + ''.join(f'<a href="{u}">{d}<span><b>{h(t)}</b>{f"<small>{h(s)}</small>" if s else ""}</span></a>' for u, d, t, s in voci) + '</div>'
+def risposta(s, dove=''):
+    t, cl = GRADO[s['grado']]
+    return f'<{dove or "span"} class="sv-si{cl}">{t}</{dove or "span"}>'
 
 
-def testa(briciole, titolo, sotto, disegno):
-    return (f'<div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / {briciole}</p>'
-            f'<div class="pt-alto"><div><h1>{h(titolo)}</h1>{sotto}</div>{disegno}</div></div>')
+def carta(k, s, breve=False):
+    f = nome_sintomo(k, s)
+    return f'<a class="sv-carta" data-k="{k}" href="{f}.html">{mini(f if f in FOTO else k)}{'' if f in FOTO else '<i>pianta sana</i>'}<b>{h(s["breve"] if breve else s["titolo"])}</b>{risposta(s)}</a>'
 
 
-INVITO = ('<section class="chi-t"><p class="occhiello">Per chi produce</p><h2>Coltivi per vendere?</h2><p>Filo Corto cerca piccoli produttori italiani per le cucine dei ristoranti. Mandaci un campione: se ci convince, entri nella rete.</p>'
-          '<div class="btns"><a class="btn verde" href="../produttori.html#candidati">Candidati →</a></div></section>')
-PONTI = {   # pianta -> (occhiello, titolo, testo, indirizzo, bottone): dal vaso al prodotto
-    'pomodoro': ('Dal campo', 'Pomodoro del Vesuvio', 'Passate e pomodori di Le Logge del Vesuvio, assaggiati da noi.', '../produttori/le-logge.html', 'Conosci il produttore →'),
+def testa(briciole, titolo, sotto, foto):
+    return (f'<div class="sv-testa"><div class="sv-t"><p class="briciole"><a href="../">Filo Corto</a> / {briciole}</p><h1>{h(titolo)}</h1>{sotto}</div>{foto}</div>')
+
+
+INVITO = ('<section class="sv-invito"><div><h2>Coltivi per vendere?</h2><p>Filo Corto cerca piccoli produttori italiani per le cucine dei ristoranti. Mandaci un campione: se ci convince, entri nella rete.</p></div>'
+          '<a class="btn" href="../produttori.html#candidati">Candidati →</a></section>')
+PONTI = {   # pianta -> dal vaso al prodotto
+    'pomodoro': '<section class="sv-invito"><div><h2>Il pomodoro del Vesuvio</h2><p>Passate e pomodori di Le Logge del Vesuvio, assaggiati da noi.</p></div><a class="btn" href="../produttori/le-logge.html">Conosci il produttore →</a></section>',
 }
 
 
 def ponte(k):
-    if k not in PONTI:
-        return INVITO
-    o, t, x, u, b = PONTI[k]
-    return f'<section class="chi-t"><p class="occhiello">{o}</p><h2>{t}</h2><p>{x}</p><div class="btns"><a class="btn verde" href="{u}">{b}</a></div></section>'
+    return PONTI.get(k, INVITO)
 
 
 def conta(voce):
-    return f'<script>try{{navigator.sendBeacon("../conta.php?p=piante-{voce}")}}catch(e){{}}</script>'
+    return f'<script>try{{navigator.sendBeacon("../conta.php?p=salva-{voce}")}}catch(e){{}}</script>'
+
+
+def strisce(salta=''):
+    return '<nav class="sv-piante" aria-label="Le piante">' + ''.join(f'<a href="{k}.html"><img src="foto/{k}.jpg" alt=""><b>{p["nome"]}</b></a>' for k, p in PIANTE.items() if k != salta) + '</nav>'
+
+
+def invia(titolo, percorso):
+    return f'<p class="condividi-t"><a class="btn" href="https://wa.me/?text={quote(titolo + ". " + NOME + " https://ilfilocorto.it/" + CARTELLA + percorso)}" target="_blank" rel="noopener nofollow">Manda su WhatsApp</a></p>'
 
 
 def pagina_pianta(k):
     p = PIANTE[k]
-    sintomi = ''.join(f'<a href="{file_sintomo(k, s)}">{s["disegno"]}<b>{h(s["breve"])}</b></a>' for s in p['sintomi'])
     cal = ''.join(f'<section id="{q["id"]}"><h3>{h(q["titolo"])}</h3><p>{h(q["testo"])}</p>{mesi(q["mesi"])}'
                   + (f'<p><a href="{file_potatura(k)}">Come si fa, passo per passo →</a></p>' if q['id'] == 'potare' and k in POTATURA else '') + '</section>' for q in p['domande'])
-    return ('<div class="wrap scheda-t">' + testa(f'<a href="./">{NOME}</a> / {p["nome"]}', f'{p["nome"]}: cosa vedi?', '<p class="grande">Scegli il sintomo che somiglia al tuo.</p>', p['disegno'])
-            + f'<section><div class="pt-sintomi">{sintomi}</div></section><section><h2>Il calendario {DEL[k]}</h2><div class="pt-cal">{cal}</div></section>' + ponte(k)
-            + '<section><h2>Le altre piante</h2><div class="pt-piante">' + ''.join(f'<a href="{x}.html">{y["disegno"]}{y["nome"]}</a>' for x, y in PIANTE.items() if x != k) + '</div></section>'
-            + fonti(sorted({f for s in p['sintomi'] for f in s['fonti']} | set(POTATURA.get(k, {}).get('fonti', [])))) + '</div>' + conta(k))
+    return (testa(f'<a href="./">{NOME}</a> / {p["nome"]}', p['nome'], '<p class="grande">Tocca la foto che somiglia alla tua pianta.</p>', foto_grande(k, k))
+            + f'<div class="wrap sv-c"><section><h2>Cosa vedi?</h2><div class="sv-carte">{"".join(carta(k, s, True) for s in p["sintomi"])}</div></section>'
+            + f'<section><h2>Il calendario {DEL[k]}</h2><div class="sv-cal">{cal}</div></section>' + ponte(k)
+            + fonti(sorted({f for s in p['sintomi'] for f in s['fonti']} | set(POTATURA.get(k, {}).get('fonti', [])))) + '</div>' + strisce(k) + conta(k))
 
 
 def pagina_sintomo(k, s):
-    p, (grado, cl), n = PIANTE[k], GRADO[s['grado']], len(s['cause'])
-    sotto = f'<p class="pt-grado{cl}"><i></i>{grado}</p>' + (f'<p class="grande">Le cause possibili sono {n}. Guarda quale somiglia alla tua.</p>' if n > 1 else '')
-    cause = ''.join(f'<article><p class="pt-se">{h(a)}</p><div><h2>{h(b)}</h2><p>{h(c)}</p></div></article>' for a, b, c in s['cause'])
-    altri = [(file_sintomo(k, x), x['disegno'], x['titolo'], '') for x in p['sintomi'] if x is not s] + [(dove_domanda(k, q), p['disegno'], q['titolo'], '') for q in p['domande'][:2]]
-    return ('<div class="wrap scheda-t">' + testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, s['disegno'])
-            + f'<section class="pt-cause">{cause}</section>' + invia(s['titolo'], file_sintomo(k, s))
-            + f'<section><h2>Altro {SUL[k]}</h2>{righe(altri)}</section>' + ponte(k) + fonti(s['fonti']) + '</div>' + conta(file_sintomo(k, s)[:-5]))
+    p, n, f = PIANTE[k], len(s['cause']), nome_sintomo(k, s)
+    sotto = '<p class="sv-dom">Si salva?</p>' + risposta(s, 'p')
+    cause = ''.join(f'<article><p class="sv-se">{h(a)}</p><div><h3>{h(b)}</h3><p>{h(c)}</p></div></article>' for a, b, c in s['cause'])
+    altri = ''.join(carta(k, x, True) for x in p['sintomi'] if x is not s)
+    return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, foto_grande(f, k))
+            + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{cause}</section>' + invia(s['titolo'], f + '.html')
+            + f'<section><h2>Altri problemi {DEL[k]}</h2><div class="sv-carte">{altri}</div></section>' + ponte(k) + fonti(s['fonti']) + '</div>' + strisce(k) + conta(f))
 
 
 def pagina_potatura(k):
     p, d = PIANTE[k], POTATURA[k]
     sez = ''.join(f'<h2>{h(t)}</h2>' + (f'<p>{h(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{h(y)}</li>' for y in x) + '</ul>') for t, x in d['sez'])
-    altri = ([(file_sintomo(k, trova(k, i)), trova(k, i)['disegno'], trova(k, i)['titolo'], '') for i in d['vedi']]
-             + [(file_potatura(x), PIANTE[x]['disegno'], POTATURA[x]['h1'], '') for x in POTATURA if x != k])
-    return ('<div class="wrap scheda-t">' + testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', d['h1'], f'<p class="grande">{h(d["breve"])}</p>', p['disegno'])
-            + f'<section>{mesi(d["mesi"])}</section><section class="prosa">{sez}</section>' + invia(d['h1'], file_potatura(k))
-            + f'<section><h2>Guarda anche</h2>{righe(altri)}</section>' + ponte(k) + fonti(d['fonti']) + '</div>' + conta(file_potatura(k)[:-5]))
+    return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', d['h1'], f'<p class="grande">{h(d["breve"])}</p>', foto_grande(k, k))
+            + f'<div class="wrap sv-c"><section>{mesi(d["mesi"])}</section><section class="prosa">{sez}</section>' + invia(d['h1'], file_potatura(k))
+            + f'<section><h2>Se qualcosa non va</h2><div class="sv-carte">{"".join(carta(k, trova(k, i), True) for i in d["vedi"])}</div></section>'
+            + f'<section><h2>Le altre potature</h2><div class="sv-pota">{potature(k)}</div></section>' + ponte(k) + fonti(d['fonti']) + '</div>' + conta(file_potatura(k)[:-5]))
 
 
-def invia(titolo, percorso):
-    from urllib.parse import quote
-    return f'<p class="condividi-t"><a class="btn" href="https://wa.me/?text={quote(titolo + " https://ilfilocorto.it/" + CARTELLA + percorso)}" target="_blank" rel="noopener nofollow">Manda su WhatsApp</a></p>'
+def potature(salta=''):
+    return ''.join(f'<a href="{file_potatura(k)}"><b>{h(d["h1"])}</b><span>{h(d["breve"].split(",")[0].rstrip("."))}</span></a>' for k, d in POTATURA.items() if k != salta)
 
 
 def tutte():
-    """(file, titolo, parole in più per la ricerca, pianta, disegno, mesi)"""
+    """(file, titolo, parole in più per la ricerca, pianta, mesi)"""
     v = []
     for k, p in PIANTE.items():
-        v += [(file_sintomo(k, s), s['titolo'], ' '.join(c[0] + ' ' + c[1] for c in s['cause']), k, s['disegno'], []) for s in p['sintomi']]
-        v += [(dove_domanda(k, q), q['titolo'], '', k, p['disegno'], q['mesi'] if q['id'] != 'innaffiare' and len(q['mesi']) < 12 else []) for q in p['domande']]
+        v += [(file_sintomo(k, s), s['titolo'], ' '.join(c[0] + ' ' + c[1] for c in s['cause']), k, []) for s in p['sintomi']]
+        v += [(dove_domanda(k, q), q['titolo'], '', k, q['mesi'] if q['id'] != 'innaffiare' and len(q['mesi']) < 12 else []) for q in p['domande']]
     return v
 
 
 def pagina_ricerca():
-    piante = ''.join(f'<a href="{k}.html">{p["disegno"]}{p["nome"]}</a>' for k, p in PIANTE.items())
-    elenco = ''.join(f'<li><a href="{file_sintomo(k, s)}">{h(s["titolo"])}</a></li>' for k, p in PIANTE.items() for s in p['sintomi'])
-    pota = righe([(file_potatura(k), PIANTE[k]['disegno'], d['h1'], d['breve'].split(',')[0].rstrip('.')) for k, d in POTATURA.items()])
-    dati = {'voci': [[f, t, x, k, m] for f, t, x, k, _, m in tutte()], 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
-            'gioco': [[k, trova(k, i)['disegno'], d, r, g, trova(k, i)['cause'][0][2]] for k, i, d, r, g in GIOCO]}
+    # prima quelli con la foto del problema, una pianta alla volta
+    con = [[(k, s) for s in p['sintomi'] if nome_sintomo(k, s) in FOTO] for k, p in PIANTE.items()]
+    giro = [c[i] for i in range(max(map(len, con))) for c in con if i < len(c)]
+    senza = ''.join(f'<li><a href="{file_sintomo(k, s)}">{h(s["titolo"])}</a></li>' for k, p in PIANTE.items() for s in p['sintomi'] if nome_sintomo(k, s) not in FOTO)
+    filtri = '<div class="sv-filtri" hidden><button type="button" aria-pressed="true" data-k="">Tutte</button>' + ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{p["nome"]}</button>' for k, p in PIANTE.items()) + '</div>'
+    dati = {'voci': [list(v) for v in tutte()], 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
+            'gioco': [[nome_sintomo(k, trova(k, i)) if nome_sintomo(k, trova(k, i)) in FOTO else k, d, r, g, trova(k, i)['cause'][0][2]] for k, i, d, r, g in GIOCO]}
     blocco = json.dumps(dati, ensure_ascii=False).replace('<', '\\u003c')
-    return ('<div class="wrap scheda-t pt-app"><div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>{NOME}</h1><p class="grande">Scegli la pianta, guarda il sintomo, leggi cosa fare. Gratis, senza registrarti.</p>'
-            '<div class="ricerca-t"><label for="pt-cerca">Cerca</label><input id="pt-cerca" type="search" autocomplete="off" placeholder="limone foglie gialle"><p aria-live="polite"></p></div><ul class="trovati-t"></ul>'
-            f'<div class="pt-piante">{piante}</div><p id="pt-installa" hidden><button class="btn" type="button">Installa l’app sul telefono</button><span></span></p></div>'
-            '<section id="pt-mese" hidden><h2></h2><p class="pt-mie"></p><div class="pt-righe"></div></section>'
-            f'<section><h2>Quando si pota</h2>{pota}</section>'
-            '<section class="chi-t" id="pt-gioco"><h2>La salveresti?</h2><p>Cinque piante in difficoltà, un minuto. Vediamo quante ne salvi.</p><div class="btns"><button class="btn verde" type="button">Gioca</button></div></section>'
-            f'<section><h2>Tutti i sintomi</h2><ul class="nomi-t">{elenco}</ul></section>' + INVITO
-            + '<p class="piccolo crediti-t">Un aiuto per capire, non una diagnosi. Le fonti sono in fondo a ogni scheda.</p></div>'
-            f'<script type="application/json" id="pt-dati">{blocco}</script><script src="app.js?v=1" defer></script>' + conta('index'))
+    return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>{NOME}</h1></div>'
+            '<div class="sv-cerca"><p class="grande">La tua pianta sta male? Guarda le foto, trova la tua e leggi cosa fare.</p>'
+            '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
+            '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button><span></span></p></div></div></div>'
+            + strisce() +
+            f'<div class="wrap sv-c"><section><h2>Quale somiglia alla tua?</h2>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section></div>'
+            '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
+            '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Cinque piante in difficoltà, un minuto di tempo.</p><button class="btn" type="button">Gioca</button></div></section>'
+            '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
+            + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
+            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=1" defer></script>' + conta('index'))
 
 
 def app_json():
-    return json.dumps({'name': NOME, 'short_name': 'La mia pianta', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
+    return json.dumps({'name': 'Si salva? Le piante di casa e dell’orto', 'short_name': 'Si salva?', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
                        'description': 'Sintomi, cause e rimedi per le piante di casa e dell’orto.',
                        'icons': [{'src': 'icona-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'

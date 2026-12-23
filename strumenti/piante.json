@@ -80,7 +80,6 @@
  "piante": {
   "limone": {
    "nome": "Limone",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c0\"><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\"/></clipPath><path d=\"M52 14C60 0 76 0 84 6C78 18 64 20 52 14Z\" fill=\"#4f8a45\"/><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\" fill=\"#f0cf3f\"/><g clip-path=\"url(#c0)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M32 40C34 34 38 30 43 28\" stroke=\"#fff8d0\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><g clip-path=\"url(#c0)\"></g><path d=\"\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
    "domande": [
     {
      "id": "potare",
@@ -138,7 +137,6 @@
      "titolo": "Limone con le foglie gialle",
      "breve": "Foglie gialle",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c1\"><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\"/></clipPath><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c1)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c1)\"><ellipse cx=\"50\" cy=\"48\" rx=\"52\" ry=\"44.72\" fill=\"#e5d95c\"/></g><path d=\"M50 84V18M50 66L34 54M50 66L66 54M50 48L38 38M50 48L62 38\" stroke=\"#3f7d3a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "La foglia è gialla ma le nervature restano verdi",
@@ -171,7 +169,6 @@
      "titolo": "Limone che perde le foglie",
      "breve": "Perde le foglie",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c2\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c2)\"></g></svg>",
      "cause": [
       [
        "È successo dopo il freddo o uno spostamento",
@@ -204,7 +201,6 @@
      "titolo": "Limone con i rami che seccano",
      "breve": "Rami che seccano",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c3\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c3)\"><ellipse cx=\"62\" cy=\"30\" rx=\"9\" ry=\"7.74\" fill=\"#a6a39a\"/><ellipse cx=\"74\" cy=\"20\" rx=\"8\" ry=\"6.88\" fill=\"#a6a39a\"/></g></svg>",
      "cause": [
       [
        "Gratti la corteccia e il legno è rosa o arancio",
@@ -227,7 +223,6 @@
      "titolo": "Limone con scudetti e formiche",
      "breve": "Scudetti e formiche",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c4\"><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\"/></clipPath><path d=\"M52 14C60 0 76 0 84 6C78 18 64 20 52 14Z\" fill=\"#4f8a45\"/><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\" fill=\"#f0cf3f\"/><g clip-path=\"url(#c4)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M32 40C34 34 38 30 43 28\" stroke=\"#fff8d0\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><g clip-path=\"url(#c4)\"><ellipse cx=\"40\" cy=\"45\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"50\" cy=\"55\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"58\" cy=\"42\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"46\" cy=\"64\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"64\" cy=\"57\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/></g><path d=\"\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Placchette rosse o marroni che si staccano con l’unghia",
@@ -249,7 +244,6 @@
      "titolo": "Limone con le foglie accartocciate",
      "breve": "Foglie accartocciate",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c5\"><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\"/></clipPath><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c5)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c5)\"><ellipse cx=\"42\" cy=\"40\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/><ellipse cx=\"50\" cy=\"50\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/><ellipse cx=\"58\" cy=\"62\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/></g><path d=\"M50 84V18M50 66L34 54M50 66L66 54M50 48L38 38M50 48L62 38\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Ci sono scie argentate nella foglia",
@@ -275,7 +269,6 @@
   },
   "basilico": {
    "nome": "Basilico",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c6\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c6)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c6)\"></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
    "domande": [
     {
      "id": "cimare",
@@ -328,7 +321,6 @@
      "titolo": "Basilico con le foglie gialle",
      "breve": "Foglie gialle",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c7\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c7)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c7)\"><ellipse cx=\"36\" cy=\"44\" rx=\"13\" ry=\"11.18\" fill=\"#e3d35a\"/><ellipse cx=\"64\" cy=\"40\" rx=\"12\" ry=\"10.32\" fill=\"#e3d35a\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "La terra è bagnata da giorni",
@@ -355,7 +347,6 @@
      "titolo": "Basilico con le foglie nere",
      "breve": "Foglie nere",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c8\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c8)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c8)\"><ellipse cx=\"34\" cy=\"46\" rx=\"9\" ry=\"7.74\" fill=\"#33332a\"/><ellipse cx=\"62\" cy=\"38\" rx=\"8\" ry=\"6.88\" fill=\"#33332a\"/><ellipse cx=\"56\" cy=\"62\" rx=\"7\" ry=\"6.02\" fill=\"#33332a\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "È stato al freddo o in frigorifero",
@@ -377,7 +368,6 @@
      "titolo": "Basilico che appassisce",
      "breve": "Appassisce",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c9\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c9)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c9)\"><ellipse cx=\"50\" cy=\"60\" rx=\"10\" ry=\"8.6\" fill=\"#8a8a55\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "La terra è secca",
@@ -403,7 +393,6 @@
   },
   "pomodoro": {
    "nome": "Pomodoro",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c10\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c10)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c10)\"></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
    "domande": [
     {
      "id": "sfemminellare",
@@ -456,7 +445,6 @@
      "titolo": "Pomodori con il fondo nero",
      "breve": "Fondo nero",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c11\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c11)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c11)\"><ellipse cx=\"50\" cy=\"76\" rx=\"15\" ry=\"12.9\" fill=\"#3b2a20\"/></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Il sotto del frutto è scuro, secco e infossato",
@@ -474,7 +462,6 @@
      "titolo": "Pomodoro con macchie sulle foglie",
      "breve": "Macchie sulle foglie",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c12\"><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\"/></clipPath><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\" fill=\"#4b7f3e\"/><g clip-path=\"url(#c12)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c12)\"><ellipse cx=\"40\" cy=\"42\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#6d5a34\"/><ellipse cx=\"60\" cy=\"58\" rx=\"12\" ry=\"10.32\" fill=\"#6d5a34\"/></g><path d=\"M50 82V30M50 68L32 58M50 68L68 58M50 52L36 44M50 52L64 44\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Macchie scure e umide, che crescono in pochi giorni",
@@ -502,7 +489,6 @@
      "titolo": "Pomodoro con le foglie arricciate",
      "breve": "Foglie arricciate",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c13\"><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\"/></clipPath><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\" fill=\"#4b7f3e\"/><g clip-path=\"url(#c13)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c13)\"></g><path d=\"M50 82V30M50 68L32 58M50 68L68 58M50 52L36 44M50 52L64 44\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Le foglie si arrotolano in alto nei giorni caldi, ma sono verdi",
@@ -529,7 +515,6 @@
      "titolo": "Pomodori che si spaccano",
      "breve": "Frutti spaccati",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c14\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c14)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c14)\"><ellipse cx=\"44\" cy=\"42\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/><ellipse cx=\"50\" cy=\"50\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/><ellipse cx=\"56\" cy=\"58\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "È piovuto o hai bagnato molto dopo giorni di secco",
@@ -545,7 +530,6 @@
   },
   "olivo": {
    "nome": "Olivo",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c15\"><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\"/></clipPath><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\" fill=\"#7f9440\"/><g clip-path=\"url(#c15)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c15)\"></g><path d=\"M50 14V4\" stroke=\"#3f6d34\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
    "domande": [
     {
      "id": "potare",
@@ -595,7 +579,6 @@
      "titolo": "Olivo con macchie sulle foglie",
      "breve": "Macchie ad anelli",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c16\"><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\"/></clipPath><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\" fill=\"#7d9468\"/><g clip-path=\"url(#c16)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c16)\"><circle cx=\"44\" cy=\"42\" r=\"10.8\" fill=\"#dcc558\"/><circle cx=\"44\" cy=\"42\" r=\"8\" fill=\"#7a5a26\"/><circle cx=\"44\" cy=\"42\" r=\"4.96\" fill=\"none\" stroke=\"#dcb877\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"60\" r=\"12.15\" fill=\"#dcc558\"/><circle cx=\"56\" cy=\"60\" r=\"9\" fill=\"#7a5a26\"/><circle cx=\"56\" cy=\"60\" r=\"5.58\" fill=\"none\" stroke=\"#dcb877\" stroke-width=\"1.5\"/></g><path d=\"M50 88V14\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Macchie tonde ad anelli con un bordo giallo",
@@ -613,7 +596,6 @@
      "titolo": "Olive bucate o che cadono",
      "breve": "Olive bucate",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c17\"><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\"/></clipPath><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\" fill=\"#7f9440\"/><g clip-path=\"url(#c17)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c17)\"><ellipse cx=\"46\" cy=\"48\" rx=\"3\" ry=\"2.58\" fill=\"#3a2412\"/><ellipse cx=\"57\" cy=\"60\" rx=\"5\" ry=\"4.3\" fill=\"#7a4a24\"/></g><path d=\"M50 14V4\" stroke=\"#3f6d34\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Piccole punture e gallerie dentro",
@@ -635,7 +617,6 @@
      "titolo": "Olivo con i rami che seccano",
      "breve": "Rami che seccano",
      "grado": "r",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c18\"><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\"/></clipPath><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\" fill=\"#7d9468\"/><g clip-path=\"url(#c18)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c18)\"><ellipse cx=\"50\" cy=\"25\" rx=\"14\" ry=\"12.04\" fill=\"#a9793c\"/><ellipse cx=\"44\" cy=\"36\" rx=\"8\" ry=\"6.88\" fill=\"#a9793c\"/></g><path d=\"M50 88V14\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Punte delle foglie bruciate e rami secchi sparsi",
@@ -657,7 +638,6 @@
      "titolo": "Olivo con noduli sui rami",
      "breve": "Noduli sui rami",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c19\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c19)\"><ellipse cx=\"45\" cy=\"52\" rx=\"9\" ry=\"7.74\" fill=\"#7b5a3a\"/><ellipse cx=\"56\" cy=\"40\" rx=\"7\" ry=\"6.02\" fill=\"#7b5a3a\"/><ellipse cx=\"38\" cy=\"64\" rx=\"6\" ry=\"5.16\" fill=\"#7b5a3a\"/></g></svg>",
      "cause": [
       [
        "Escrescenze ruvide e legnose",
@@ -673,7 +653,6 @@
   },
   "vite": {
    "nome": "Vite",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c20\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c20)\"></g></svg>",
    "domande": [
     {
      "id": "potare",
@@ -722,7 +701,6 @@
      "titolo": "Vite con macchie gialle sulle foglie",
      "breve": "Macchie gialle",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c21\"><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\"/></clipPath><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\" fill=\"#5d8f45\"/><g clip-path=\"url(#c21)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c21)\"><ellipse cx=\"38\" cy=\"40\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#d9cf5a\"/><ellipse cx=\"63\" cy=\"52\" rx=\"13\" ry=\"11.18\" fill=\"#d9cf5a\"/><ellipse cx=\"50\" cy=\"70\" rx=\"8\" ry=\"6.88\" fill=\"#c9a94a\"/></g><path d=\"M50 80V28M50 78L24 54M50 78L76 54M50 60L34 36M50 60L66 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Sembrano macchie d’olio, con muffa bianca sotto",
@@ -740,7 +718,6 @@
      "titolo": "Uva con la polvere bianca",
      "breve": "Polvere bianca",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c22\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c22)\"><ellipse cx=\"42\" cy=\"42\" rx=\"9\" ry=\"7.74\" fill=\"#e9ebe4\"/><ellipse cx=\"56\" cy=\"55\" rx=\"10\" ry=\"8.6\" fill=\"#e9ebe4\"/><ellipse cx=\"48\" cy=\"70\" rx=\"8\" ry=\"6.88\" fill=\"#dfe2da\"/></g></svg>",
      "cause": [
       [
        "Polvere bianca o grigia, acini che si spaccano",
@@ -762,7 +739,6 @@
      "titolo": "Vite con foglie rosse o gialle arrotolate",
      "breve": "Foglie arrotolate",
      "grado": "r",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c23\"><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\"/></clipPath><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\" fill=\"#5d8f45\"/><g clip-path=\"url(#c23)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c23)\"><ellipse cx=\"38\" cy=\"42\" rx=\"14\" ry=\"12.04\" fill=\"#c9553a\"/><ellipse cx=\"62\" cy=\"46\" rx=\"15\" ry=\"12.9\" fill=\"#c9553a\"/><ellipse cx=\"50\" cy=\"68\" rx=\"10\" ry=\"8.6\" fill=\"#e4c93f\"/></g><path d=\"M50 80V28M50 78L24 54M50 78L76 54M50 60L34 36M50 60L66 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Si arrotolano verso il basso e i grappoli seccano",
@@ -779,7 +755,6 @@
      "titolo": "Uva che marcisce sulla pianta",
      "breve": "Grappoli marci",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c24\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c24)\"><ellipse cx=\"52\" cy=\"48\" rx=\"14\" ry=\"12.04\" fill=\"#a59a8c\"/><ellipse cx=\"44\" cy=\"62\" rx=\"9\" ry=\"7.74\" fill=\"#8d8072\"/></g></svg>",
      "cause": [
       [
        "Muffa grigia sugli acini",
@@ -795,7 +770,6 @@
   },
   "zucchina": {
    "nome": "Zucchina",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c25\"><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\"/></clipPath><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\" fill=\"#4f8a3e\"/><g clip-path=\"url(#c25)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M80 24L92 8L96 14L86 32Z\" fill=\"#7a9a4a\"/><g clip-path=\"url(#c25)\"></g><path d=\"M24 74L74 30M32 80L82 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
    "domande": [
     {
      "id": "potare",
@@ -849,7 +823,6 @@
      "titolo": "Zucchine con le foglie bianche",
      "breve": "Foglie bianche",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c26\"><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\"/></clipPath><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c26)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c26)\"><ellipse cx=\"38\" cy=\"42\" rx=\"10\" ry=\"8.6\" fill=\"#eef0ea\"/><ellipse cx=\"62\" cy=\"48\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#eef0ea\"/><ellipse cx=\"50\" cy=\"68\" rx=\"9\" ry=\"7.74\" fill=\"#eef0ea\"/></g><path d=\"M50 82V26M50 78L22 50M50 78L78 50M50 56L34 34M50 56L66 34\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Macchie bianche come farina",
@@ -871,7 +844,6 @@
      "titolo": "Zucchine che marciscono piccole",
      "breve": "Marciscono piccole",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c27\"><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\"/></clipPath><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\" fill=\"#4f8a3e\"/><g clip-path=\"url(#c27)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M80 24L92 8L96 14L86 32Z\" fill=\"#7a9a4a\"/><g clip-path=\"url(#c27)\"><ellipse cx=\"80\" cy=\"22\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#8a7440\"/></g><path d=\"M24 74L74 30M32 80L82 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Ingialliscono dalla punta quando il fiore è appena chiuso",
@@ -893,7 +865,6 @@
      "titolo": "Zucchine con foglie appiccicose",
      "breve": "Foglie appiccicose",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c28\"><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\"/></clipPath><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c28)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c28)\"><ellipse cx=\"42\" cy=\"44\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"48\" cy=\"50\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"58\" cy=\"46\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"54\" cy=\"60\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"44\" cy=\"62\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/></g><path d=\"M50 82V26M50 78L22 50M50 78L78 50M50 56L34 34M50 56L66 34\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
      "cause": [
       [
        "Insettini verdi o neri sotto la foglia",
@@ -909,7 +880,6 @@
   },
   "rosmarino": {
    "nome": "Rosmarino",
-   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c29\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c29)\"></g></svg>",
    "domande": [
     {
      "id": "potare",
@@ -967,7 +937,6 @@
      "titolo": "Rosmarino che secca",
      "breve": "Secca",
      "grado": "g",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c30\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c30)\"><ellipse cx=\"50\" cy=\"18\" rx=\"10\" ry=\"8.6\" fill=\"#9a7348\"/><ellipse cx=\"36\" cy=\"40\" rx=\"8\" ry=\"6.88\" fill=\"#9a7348\"/></g></svg>",
      "cause": [
       [
        "Punte marroni, rami molli e terra umida",
@@ -989,7 +958,6 @@
      "titolo": "Rosmarino con la polvere bianca",
      "breve": "Polvere bianca",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c31\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c31)\"><ellipse cx=\"42\" cy=\"34\" rx=\"8\" ry=\"6.88\" fill=\"#eef0ea\"/><ellipse cx=\"60\" cy=\"52\" rx=\"9\" ry=\"7.74\" fill=\"#eef0ea\"/></g></svg>",
      "cause": [
       [
        "Macchie bianche e foglie che ingialliscono",
@@ -1006,7 +974,6 @@
      "titolo": "Insetti verdi e viola sul rosmarino",
      "breve": "Insetti lucidi",
      "grado": "",
-     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c32\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c32)\"><ellipse cx=\"44\" cy=\"38\" rx=\"4\" ry=\"3.44\" fill=\"#3d2a7a\"/><ellipse cx=\"58\" cy=\"50\" rx=\"4\" ry=\"3.44\" fill=\"#1f7a4a\"/><ellipse cx=\"48\" cy=\"62\" rx=\"4\" ry=\"3.44\" fill=\"#3d2a7a\"/></g></svg>",
      "cause": [
       [
        "Coleotteri lucidi a strisce",
