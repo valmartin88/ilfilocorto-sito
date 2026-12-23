@@ -6,8 +6,8 @@
  "start_url": "./?app",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e8f0ea",
- "theme_color": "#e8f0ea",
+ "background_color": "#2f5d3a",
+ "theme_color": "#2f5d3a",
  "description": "Cura le piante di casa e dell’orto, e tieni sul telefono campi e animali della tua azienda.",
  "shortcuts": [
   {

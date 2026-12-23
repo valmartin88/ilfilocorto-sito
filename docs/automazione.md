@@ -37,7 +37,8 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 - **Google**: legge `sitemap.xml` (per Filo Verde c'è anche la data e le foto della pagina). Le pagine importanti si segnalano a mano
   da Search Console, dal computer di Val.
 - **Bing** (e chi usa il suo archivio, come DuckDuckGo): ci pensa `site/avvisa.php` con IndexNow. Parte da solo alla prima visita dopo che il
-  sito è cambiato e manda solo le pagine nuove o cambiate. Per vedere com'è andata si apre `https://ilfilocorto.it/avvisa.php`.
+  sito è cambiato e manda solo le pagine nuove o cambiate. Se il servizio rifiuta, riprova da solo dopo 10 minuti, un'ora, sei ore e un giorno.
+  Per vedere com'è andata, e il motivo se è andata male, si apre `https://ilfilocorto.it/avvisa.php`.
 - **Filo Verde**: le pagine senza una foto loro hanno un cartello con il titolo, fatto da `strumenti/condividi.cjs`. Se cambia un titolo va
   rilanciato, poi di nuovo `python3 build.py`. Se cambiano i testi si aggiorna `AGGIORNATA` in `strumenti/piante.py`.
 
