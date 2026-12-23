@@ -1,13 +1,24 @@
 {
- "name": "Filo Verde, le piante di casa e dell’orto",
+ "id": "/filo-verde/",
+ "name": "Filo Verde",
  "short_name": "Filo Verde",
  "lang": "it",
- "start_url": "./",
+ "start_url": "./?app",
  "scope": "./",
  "display": "standalone",
  "background_color": "#e8f0ea",
  "theme_color": "#e8f0ea",
- "description": "Sintomi, cause e rimedi per le piante di casa e dell’orto.",
+ "description": "Cura le piante di casa e dell’orto, e tieni sul telefono campi e animali della tua azienda.",
+ "shortcuts": [
+  {
+   "name": "La mia azienda",
+   "url": "azienda/"
+  },
+  {
+   "name": "Cerca una pianta",
+   "url": "./#sv-cerca"
+  }
+ ],
  "icons": [
   {
    "src": "icona-192.png?v=2",

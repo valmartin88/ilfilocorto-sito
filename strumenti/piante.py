@@ -175,15 +175,16 @@ def testa(briciole, titolo, sotto, foto):
     return (f'<div class="sv-testa"><div class="sv-t"><p class="briciole"><a href="../">Filo Corto</a> / {briciole}</p><h1>{h(titolo)}</h1>{sotto}</div>{foto}</div>')
 
 
-INVITO = ('<section class="sv-invito"><div><h2>Coltivi per vendere?</h2><p>Filo Corto cerca piccoli produttori italiani per le cucine dei ristoranti. Mandaci un campione: se ci convince, entri nella rete.</p></div>'
-          '<a class="btn" href="../produttori.html#candidati">Candidati →</a></section>')
+PRO = 'filo-verde-pro.html'
+INVITO = ('<section class="sv-invito"><div><h2>Coltivi per lavoro?</h2><p>Con Filo Verde Pro tieni sul telefono campi, trattamenti, acqua e conti. E se il tuo prodotto ci convince, entri nella rete di Filo Corto.</p></div>'
+          f'<div class="sv-due-b"><a class="btn" href="{PRO}">Guarda gli strumenti →</a><a href="../produttori.html#candidati">Candida il tuo prodotto</a></div></section>')
 PONTI = {   # pianta -> dal vaso al prodotto
     'pomodoro': '<section class="sv-invito"><div><h2>Il pomodoro del Vesuvio</h2><p>Passate e pomodori di Le Logge del Vesuvio, assaggiati da noi.</p></div><a class="btn" href="../produttori/le-logge.html">Conosci il produttore →</a></section>',
 }
 
 
 def ponte(k):
-    return PONTI.get(k, INVITO)
+    return PONTI.get(k, '') + INVITO
 
 
 # in fondo a ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono
@@ -255,24 +256,60 @@ def tutte():
     return v
 
 
+def telefono(f, testo, pigra=True):
+    return f'<img class="sv-schermo" src="foto/{f}.jpg" alt="{h(testo)}" width="585" height="1140"{" loading=lazy" if pigra else ""}>'
+
+
+def fascia_pro():
+    return ('<section class="sv-pro"><div class="wrap"><div><h2>Se coltivi per lavoro, c’è molto di più</h2><p class="grande">Filo Verde Pro guarda i campi dal satellite, ti dà le ore per trattare e ti dice quanto ti resta in tasca.</p>'
+            f'<p><a class="btn" href="{PRO}">Guarda gli strumenti</a></p></div>' + telefono('pro-domande', 'Filo Verde Pro sul telefono: si può trattare, raccogliere, dare acqua?') + '</div></section>')
+
+
+def pagina_pro():
+    prova = 'mailto:info@ilfilocorto.it?subject=' + quote('Vorrei provare Filo Verde Pro')
+    fa = [('«A che ora posso trattare?»', 'Guarda vento e pioggia ora per ora, dove sei tu, e ti dà le ore giuste di oggi e domani.'),
+          ('«Come stanno le piante?»', 'Guarda il campo dal satellite, lo confronta con un mese prima e ti porta davanti alla zona più debole.'),
+          ('«Quando posso raccogliere?»', 'Conta al posto tuo i giorni di carenza dopo ogni trattamento.'),
+          ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.'),
+          ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.'),
+          ('«Quanta acqua serve?»', 'Ti dà i litri per ogni campo, con il caldo e la pioggia degli ultimi giorni. Per vite, limone, olivo e pomodoro.'),
+          ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro. Poi lo stampi o lo apri con Excel.'),
+          ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.')]
+    dom = [('Devo scaricare un’altra app?', 'No, è sempre Filo Verde. In alto passi da «Piante» a «La mia azienda».'),
+           ('Quanto costa?', 'La prova è gratuita per un mese. Alla fine l’app ti mostra cosa hai raccolto, venduto e guadagnato, e decidi tu se continuare. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto resta gratis.'),
+           ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Puoi scaricarli quando vuoi e portarli su un altro.'),
+           ('Funziona nei campi senza rete?', 'Sì. Senza rete mancano solo il meteo nuovo e le immagini dal satellite.'),
+           ('Manda il registro agli enti?', 'No. Ti prepara i dati in ordine, da stampare o da dare al tuo CAA, che ti dice come trasmetterli.'),
+           ('Sostituisce il tecnico?', 'No. Ti aiuta a riconoscere un problema in tempo. Per i trattamenti contano l’etichetta e il tuo tecnico, per gli animali la ricetta e il veterinario.')]
+    return ('<div class="sv-pro sv-pro-t"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + NOME + '</a> / Pro</p><h1>Filo Verde Pro</h1><p class="grande">La tua azienda agricola sul telefono: campi, animali, satellite, registro e conti.</p>'
+            f'<p class="sv-due-b"><a class="btn" href="{prova}">Chiedi la prova gratuita</a><a href="azienda/">Aprila con un’azienda di esempio</a></p></div>' + telefono('pro-domande', 'La pagina Oggi: si può trattare, raccogliere, dare acqua?', False) + '</div></div>'
+            '<div class="wrap sv-c"><section class="sv-cause"><h2>Tu chiedi, lei risponde</h2>' + ''.join(f'<article><p class="sv-se">{a}</p><div><p>{b}</p></div></article>' for a, b in fa) + '</section>'
+            '<section class="sv-schermi"><figure>' + telefono('pro-campi', 'I campi e gli animali con il loro stato: tutto bene o da guardare') + '<figcaption><b>Campi e animali</b>A colpo d’occhio, visti dal satellite.</figcaption></figure><figure>'
+            + telefono('pro-riepilogo', 'Il riepilogo di 12 mesi: incassato, costi e guadagno') + '<figcaption><b>Il riepilogo</b>Raccolto, venduto, guadagnato. I numeri qui sono di esempio.</figcaption></figure></section>'
+            '<section><h2>Prima di provarla</h2>' + ''.join(f'<details class="sv-dd"><summary>{a}</summary><p>{b}</p></details>' for a, b in dom) + '</section>'
+            f'<section class="sv-invito"><div><h2>Un mese gratis, poi decidi</h2><p>Scrivici cosa coltivi o allevi, e dove. Ti mandiamo il link che accende la tua azienda dentro Filo Verde.</p></div><a class="btn" href="{prova}">Chiedi la prova gratuita</a></section></div>' + conta(PRO[:-5]))
+
+
 def pagina_ricerca():
     # prima quelli con la foto del problema, una pianta alla volta
     con = [[(k, s) for s in p['sintomi'] if nome_sintomo(k, s) in FOTO] for k, p in PIANTE.items()]
     giro = [c[i] for i in range(max(map(len, con))) for c in con if i < len(c)]
     senza = ''.join(f'<li><a href="{file_sintomo(k, s)}">{h(s["titolo"])}</a></li>' for k, p in PIANTE.items() for s in p['sintomi'] if nome_sintomo(k, s) not in FOTO)
     filtri = '<div class="sv-filtri" hidden><button type="button" aria-pressed="true" data-k="">Tutte</button>' + ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{p["nome"]}</button>' for k, p in PIANTE.items()) + '</div>'
-    dati = {'voci': [list(v) for v in tutte() + __import__('domande_verdi').voci() + nota_semine()], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
+    dati = {'voci': [list(v) for v in tutte() + __import__('domande_verdi').voci() + __import__('calcolatori').voci() + nota_semine() + [(PRO, 'Filo Verde Pro, per chi coltiva per lavoro', 'azienda agricola campo campi registro trattamenti trattamento quaderno campagna app allevatore allevamento stalla satellite agricoltore produttore vigneto oliveto limoneto irrigazione costi guadagno raccolto vendere', '', [])]], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
             'gioco': [[nome_sintomo(k, trova(k, i)) if nome_sintomo(k, trova(k, i)) in FOTO else k, d, r, g, trova(k, i)['cause'][0][2]] for k, i, d, r, g in GIOCO]}
     blocco = json.dumps(dati, ensure_ascii=False).replace('<', '\\u003c')
-    return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>{NOME}</h1></div>'
-            '<div class="sv-cerca"><p class="grande">Scrivi la pianta e cosa le succede. Ti diciamo perché e come curarla.</p>'
+    return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>Cura le tue piante</h1></div>'
+            '<div class="sv-cerca"><p class="grande">Scrivi la pianta e cosa le succede. Ti diciamo perché e cosa fare.</p>'
             '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="Es. limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
             '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button></p></div></div></div>'
-            '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a></nav>'
+            '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a>' + f'<a href="{PRO}"><b>Coltivi o allevi?</b><span>Meteo, satellite, animali</span></a></nav>'
             + '<div class="wrap sv-titolo"><h2>Che pianta hai?</h2></div>' + strisce() +
             f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa le succede?</h2><p class="grande">Tocca la foto che somiglia di più alla tua pianta.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p id="sv-piu" hidden><button class="btn" type="button">Mostra tutte le foto</button></p><p class="sv-altri">Altri problemi, senza foto</p><ul class="sv-elenco">{senza}</ul></section>'
             f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
+            + '<div class="wrap sv-c"><section><h2>Per chi coltiva e alleva</h2><div class="sv-pota sv-due">' + __import__('calcolatori').righe() + '</div></section></div>'
+            + fascia_pro() +
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Un gioco da un minuto: cinque piante che stanno male, scegli tu cosa fare.</p><button class="btn" type="button">Gioca</button></div></section>'
             '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png?v=2" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
             '<div class="sv-passi"><div><h3>Android</h3><ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home» o «Installa app».</li></ol></div>'
@@ -283,6 +320,8 @@ def pagina_ricerca():
 
 
 def app_json():
-    return json.dumps({'name': 'Filo Verde, le piante di casa e dell’orto', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
-                       'description': 'Sintomi, cause e rimedi per le piante di casa e dell’orto.',
+    # id fisso: chi l'ha già installata resta con la stessa app anche se cambia la pagina di partenza
+    return json.dumps({'id': '/filo-verde/', 'name': 'Filo Verde', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './?app', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
+                       'description': 'Cura le piante di casa e dell’orto, e tieni sul telefono campi e animali della tua azienda.',
+                       'shortcuts': [{'name': 'La mia azienda', 'url': 'azienda/'}, {'name': 'Cerca una pianta', 'url': './#sv-cerca'}],
                        'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'

@@ -25,9 +25,10 @@ import tipici  # noqa: E402
 import piante  # noqa: E402
 import semine  # noqa: E402
 import domande_verdi  # noqa: E402
+import calcolatori  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '37'
+CSS_V = '39'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -438,9 +439,22 @@ def filo_verde():
 
     def scrivi(nome, titolo, desc, corpo, passi, foto='limone'):
         testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
-        # qui si arriva per una pianta: il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo
-        testo = testo.replace('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca">Cerca una pianta</a>', 1)
-        testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1) if nome == 'index.html' else testo
+        # Filo Verde è una sola app: stessa testata in «Piante» (queste pagine) e in «La mia azienda» (azienda/, montata a parte).
+        # Il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo.
+        lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
+        due = ''.join(f'<a href="{u}"{" aria-current=true" if qui else ""}>{n}</a>' for u, n, qui in (('./', 'Piante', not lavoro), ('azienda/', 'La mia azienda', lavoro)))
+        due = '<div class="fv-due {}" role="navigation" aria-label="Le due parti di Filo Verde">' + due + '</div>'
+        for prima, dopo in (
+                ('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca" aria-label="Cerca una pianta"><span class="fv-l">Cerca una pianta</span><span class="fv-c">Cerca</span></a>'),
+                ('<header class="testata t2">', '<header class="testata t2 fv">'),
+                ('<a class="marchio" href="../" aria-label="Filo Corto, pagina iniziale">', '<a class="marchio" href="./" aria-label="Filo Verde, pagina iniziale">'),
+                ('<b>filo corto</b><small>Dal produttore alla cucina</small></span></a>', '<b>filo verde</b><small>di Filo Corto</small></span></a>' + due.format('su')),
+                ('</header>', '</header>' + due.format('giu')),
+                ('</head>', '<style>@view-transition{navigation:auto}</style>\n</head>')):
+            assert prima in testo, prima
+            testo = testo.replace(prima, dopo, 1)
+        if nome == 'index.html':   # si installa da qui; chi ha già la sua azienda ci torna dritto quando apre l'icona
+            testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1)
         (cartella / nome).write_text(testo, encoding='utf-8')
 
     scrivi('index.html', 'Filo Verde: cura delle piante, potature e orto', 'Scrivi la pianta e cosa le succede: foglie gialle, macchie, insetti. Leggi perché e come curarla, quando potare e cosa piantare nell’orto mese per mese.', piante.pagina_ricerca(), [])
@@ -465,8 +479,11 @@ def filo_verde():
     for f, g in domande_verdi.GUIDE.items():
         prima = [('Quando potare', URL + base + 'quando-potare.html')] if g['gruppo'] == 'potature' else []
         scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
+    for f, g in calcolatori.PAGINE.items():
+        scrivi(f + '.html', g['title'], g['desc'], calcolatori.pagina(f), [(g['h1'], URL + base + f + '.html')])
+    scrivi(piante.PRO, 'Filo Verde Pro: app per agricoltori, registro e conti', 'L’app per chi coltiva per lavoro: registro dei trattamenti, campi, acqua, malattie, scadenze e quanto ti costa un chilo. Un mese di prova gratuita.', piante.pagina_pro(), [('Filo Verde Pro', URL + base + piante.PRO)], 'pro-riepilogo')
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
-    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html'} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
+    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in calcolatori.PAGINE} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 
 
 # ---------- Controlli prima di pubblicare ----------
@@ -552,6 +569,9 @@ def costruisci():
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt
     # per sapere se la copia automatica (minuto :17) ha portato online l'ultima versione.
+    # Filo Verde senza rete: la copia di scorta deve chiedere lo stesso foglio di stile delle pagine
+    sw = RADICE / 'site/filo-verde/sw.js'
+    sw.write_text(re.sub(r'style\.css\?v=\d+', f'style.css?v={CSS_V}', sw.read_text(encoding='utf-8')), encoding='utf-8')
     adesso = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     (RADICE / 'site/versione.txt').write_text(f'costruito {adesso}\n', encoding='utf-8')
 
