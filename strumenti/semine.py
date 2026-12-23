@@ -66,7 +66,7 @@ def capo(briciole, titolo, sotto, m=None):
 
 
 def fonti():
-    return ('<p class="piccolo crediti-t">Fonti: ' + ', '.join(f'<a href="{html.escape(u)}" rel="noopener">{n}</a>' for n, u in FONTI)
+    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{html.escape(u)}" rel="noopener">{n}</a>' for n, u in FONTI)
             + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti. Le date cambiano con il clima: al nord e in collina aspetta la fine del periodo, al sud puoi anticipare.</p>')
 
 

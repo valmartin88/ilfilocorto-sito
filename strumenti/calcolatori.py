@@ -33,7 +33,7 @@ MESI = piante.MESI
 
 
 def fonti(chiavi):
-    return ('<p class="piccolo crediti-t">Fonti: ' + ', '.join(f'<a href="{h(F[k][1])}" rel="noopener">{F[k][0]}</a>' for k in chiavi) + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti.</p>')
+    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{h(F[k][1])}" rel="noopener">{F[k][0]}</a>' for k in chiavi) + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti.</p>')
 
 
 def tabella(testa, righe):

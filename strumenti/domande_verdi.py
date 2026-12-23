@@ -34,6 +34,9 @@ F = {
     'tig': ('GreenMe, macchia nera delle rose', 'https://www.greenme.it/?p=787404'),
     'ger': ('Cose di Casa, la farfallina del geranio', C + 'geranio-attenzione-alla-farfallina-74576'),
     'gec': ('Cose di Casa, gerani d’estate', C + 'balcone-terrazzo/geranei-rigogliosi-le-cure-destate-81022'),
+    'rhs': ('Royal Horticultural Society, foglie rovinate', 'https://www.rhs.org.uk/prevention-protection/leaf-damage-on-houseplants'),
+    'dip': ('Cose di Casa, foglie gialle della dipladenia', C + 'balcone-terrazzo/foglie-gialle-dipladenia-cosa-fare-97002'),
+    'ill': ('Università dell’Illinois, foglie gialle', 'https://extension.illinois.edu/blogs/extensions-greatest-hits/2007-08-28-yellow-leaves-can-indicate-plant-problems'),
     'ste': ('Cose di Casa, stella di Natale', C + 'fiori-in-casa/come-curare-la-stella-di-natale-guida-completa-per-farla-durare-tutto-l-anno-e-rifiorire-85813'),
 }
 GUIDE = {
@@ -131,7 +134,7 @@ NOMI = {'giardino': 'Da leggere anche', 'insetti': 'Insetti e malattie', 'casa':
 
 
 def fonti(chiavi):
-    return ('<p class="piccolo crediti-t">Fonti: ' + ', '.join(f'<a href="{html.escape(F[k][1])}" rel="noopener">{F[k][0]}</a>' for k in chiavi)
+    return ('<p class="piccolo crediti-t">Fonti: ' + '; '.join(f'<a href="{html.escape(F[k][1])}" rel="noopener">{F[k][0]}</a>' for k in chiavi)
             + '. Scritta con l’aiuto dell’intelligenza artificiale, su queste fonti. Usa solo prodotti autorizzati per quella pianta e leggi l’etichetta.</p>')
 
 
@@ -167,11 +170,22 @@ def pagina_potare():
 
 def pagina_gialle():
     carte = ''.join(piante.carta(p, s) for p, d in piante.PIANTE.items() for s in d['sintomi'] if 'giall' in s['titolo'].lower())
+    segni = [('La terra è sempre bagnata', 'Troppa acqua', 'È la causa più comune. Lascia asciugare e svuota il sottovaso. Se le radici sono marroni e molli toglile, e cambia la terra.'),
+             ('La terra è dura e asciutta', 'Sete', 'Bagna a fondo. Poi bagna di nuovo quando la terra è asciutta in superficie.'),
+             ('Le foglie nuove sono gialle, ma le nervature restano verdi', 'Manca il ferro', 'Succede con acqua o terra calcarea. Dai del ferro per piante (sulla confezione c’è scritto «ferro chelato») e bagna con acqua piovana, se puoi.'),
+             ('Ingialliscono solo le foglie vecchie, in basso', 'Manca nutrimento, o è normale', 'Una foglia ogni tanto, su una pianta grande, è normale. Se sono tante, in primavera dai un concime.'),
+             ('Hanno puntini chiari e ragnatele sottili', 'Ragnetto rosso', 'Arriva con il caldo e l’aria secca: <a href="ragnetto-rosso.html">come eliminarlo</a>.'),
+             ('Sono anche appiccicose', 'Cocciniglia o afidi', 'Guarda sotto le foglie, poi leggi come togliere la <a href="cocciniglia.html">cocciniglia</a> o gli <a href="afidi.html">afidi</a>.'),
+             ('La pianta è vicino a una porta, a un vetro freddo o al termosifone', 'Freddo, correnti o sbalzi', 'Spostala in un posto luminoso e riparato.'),
+             ('Sta in un angolo buio, oppure al sole forte', 'Poca luce, o troppa', 'Mettila vicino a una finestra, ma non al sole diretto nelle ore calde.')]
+    sapere = [('Vanno tolte?', 'Quelle tutte gialle sì. Staccale o tagliale con forbici pulite: la pianta userà le forze per le foglie nuove.'),
+              ('E d’inverno?', 'Bagna molto meno e non dare concime. In casa le piante stanno meglio vicino a una finestra luminosa, lontano dal termosifone.'),
+              ('Quando preoccuparsi', 'Se in pochi giorni ingialliscono anche le foglie nuove, togli la pianta dal vaso e guarda le radici. Marroni e molli vuol dire che sono marce: troppa acqua.')]
     return (capo('Foglie gialle', 'Perché le foglie diventano gialle', 'Quasi sempre è l’acqua: troppa o troppo poca. Guarda quali foglie ingialliscono e come.')
-            + '<div class="wrap sv-c"><section class="prosa"><h2>Guarda come sono gialle</h2><ul><li>Terra sempre bagnata: troppa acqua. Lascia asciugare e svuota il sottovaso.</li><li>Gialle, ma con le nervature verdi: manca il ferro. Succede con acqua o terra calcarea.</li>'
-            '<li>Gialle solo quelle vecchie, in basso: manca nutrimento.</li><li>A puntini chiari, con ragnatele sottili: è il <a href="ragnetto-rosso.html">ragnetto rosso</a>.</li><li>Gialle e appiccicose: cerca la <a href="cocciniglia.html">cocciniglia</a> o gli <a href="afidi.html">afidi</a>.</li><li>In casa, dalla parte della finestra: troppo sole diretto.</li></ul></section>'
+            + '<div class="wrap sv-c"><section class="sv-cause"><h2>Quale somiglia alla tua?</h2>' + piante.SPIEGA + ''.join(f'<article><p class="sv-se">{x}</p><div><h3>{y}</h3><p>{z}</p></div></article>' for x, y, z in segni) + '</section>'
+            '<section class="sv-cause" id="da-sapere"><h2>Da sapere</h2>' + ''.join(f'<article><h3>{x}</h3><div class="prosa"><p>{y}</p></div></article>' for x, y in sapere) + '</section>'
             + piante.invia('Perché le foglie diventano gialle', 'foglie-gialle.html') + f'<section><h2>Cerca la tua pianta</h2><div class="sv-carte">{carte}</div><div class="sv-pota"><a href="orchidea-foglie-gialle.html"><b>Orchidea con le foglie gialle</b><span>Guarda le radici</span></a><a href="ficus-perde-le-foglie.html"><b>Ficus che perde le foglie</b><span>Spostamenti, aria secca, troppa acqua</span></a></div></section>'
-            + piante.INVITO + fonti(['agb', 'coc', 'rag', 'orp']) + '</div>' + piante.strisce() + piante.conta('foglie-gialle'))
+            + piante.INVITO + fonti(['agb', 'rhs', 'dip', 'ill', 'coc', 'rag']) + '</div>' + piante.strisce() + piante.conta('foglie-gialle'))
 
 
 def voci():
