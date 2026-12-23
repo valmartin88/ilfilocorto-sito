@@ -673,3 +673,28 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
   .prossimo .cer-g{width:64px;height:64px;border-width:17px}.prossimo .wrap>div{flex-basis:100%}
 }
 @media (max-width:374px){.cop-h .btn{width:100%}}
+
+/* ---------- 16. «Cosa ha la mia pianta?» (strumenti/piante.py) ---------- */
+.pt-piante{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:28px}
+.pt-piante a,.capo .pt-piante a{text-align:center;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}
+.pt-piante svg{display:block;width:100%;aspect-ratio:1;margin-bottom:8px;border-radius:50%;background:var(--alba)}.capo .pt-piante svg{background:#fff}.pt-piante a:hover svg{background:#fbe3d6}
+.pt-alto{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-top:14px}.pt-alto>svg{width:100%;height:clamp(200px,26vw,310px)}
+.pt-grado{display:inline-flex;align-items:center;gap:9px;margin:18px 0 0;padding:7px 16px 7px 10px;border-radius:99px;background:#fff;color:var(--ink);font-weight:650}
+.pt-grado i{width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:5px solid var(--verde)}.pt-g i{border-color:#e0a21b}.pt-r i{border-color:#c8321c}
+.pt-sintomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.pt-sintomi a{padding-bottom:16px;border-radius:20px;background:var(--alba);color:var(--ink);text-decoration:none}.pt-sintomi a:hover{background:var(--salvia)}
+.pt-sintomi svg{display:block;width:100%;height:160px}.pt-sintomi b{display:block;padding:0 16px;font-size:18px;font-weight:650;line-height:1.2}
+.pt-cal{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.pt-cal section{margin:0;padding:20px 0;border-top:1px solid var(--linea);scroll-margin-top:90px}.pt-cal h3{font-size:20px;margin:0 0 8px}
+.pt-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pt-cause article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px 34px;padding:24px 0;border-top:1px solid var(--linea)}.pt-cause article:first-child{border:0;padding-top:0}
+.pt-cause .pt-se{margin:0;font-size:20px;font-weight:600;line-height:1.25;color:var(--ink)}.pt-cause h2{margin:0 0 6px;font-size:21px;color:var(--verde)}.pt-cause p{margin:0}
+.pt-righe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 34px}
+.pt-righe a{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;padding:15px 0;border-top:1px solid var(--linea);color:var(--ink);text-decoration:none}.pt-righe a:hover b{color:var(--verde)}
+.pt-righe svg{width:58px;height:58px;border-radius:50%;background:var(--alba)}.pt-righe b{display:block;font-weight:650;font-size:17px;line-height:1.25}.pt-righe small{font-size:15px;color:var(--testo)}
+.pt-mie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}.pt-mie button{min-height:44px;padding:0 16px;border:1.5px solid var(--linea);border-radius:99px;background:#fff;color:var(--ink);font:600 15px/1 var(--f);cursor:pointer}
+.pt-mie button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+#pt-installa{margin:24px 0 0}#pt-installa[hidden]{display:none}#pt-installa span{display:block;margin-top:10px}
+#pt-gioco{margin-top:clamp(40px,5vw,64px)}#pt-gioco p{margin-top:12px}.pt-dis svg{width:100%;height:190px;margin:16px 0;border-radius:18px;background:#fff}
+.pt-op{display:grid;gap:8px}.pt-op .btn{justify-content:flex-start;background:#fff}.pt-op .btn.si{background:var(--verde);border-color:var(--verde);color:#fff}.pt-op .btn.no{border-color:#c8321c;color:#8f2110}
+@media(max-width:760px){.pt-piante{grid-template-columns:repeat(4,1fr);gap:14px 10px}.pt-piante a,.capo .pt-piante a{font-size:14.5px}.pt-alto,.pt-cal,.pt-cause article{grid-template-columns:1fr}.pt-alto>svg{order:-1;height:180px}.pt-sintomi{grid-template-columns:1fr 1fr;gap:10px}.pt-sintomi svg{height:120px}.pt-sintomi b{font-size:16.5px;padding:0 13px}}
+.pt-app h1{margin-top:14px}.pt-alto h1+.grande,.pt-app h1+.grande,.pt-grado+.grande{margin-top:16px}.pt-cal .anno-t{margin-top:14px}.pt-cal .anno-t+p{margin-top:12px}.pt-mie{max-width:none}

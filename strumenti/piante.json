@@ -1,0 +1,1024 @@
+{
+ "fonti": {
+  "sic": [
+   "Regione Siciliana, mal secco",
+   "https://terra.regione.sicilia.it//wp-content/uploads/2021/04/Linee-guida-per-la-lotta-al-mal-secco.pdf"
+  ],
+  "sid": [
+   "Regione Siciliana, difesa integrata 2026",
+   "https://regione.sicilia.it/sites/default/files/2026-04/allegato_al_ddg_n._2428_del_16_aprile_2026.pdf"
+  ],
+  "agr": [
+   "Cose di Casa, agrumi in vaso",
+   "https://www.cosedicasa.com/casa-in-fiore/balcone-terrazzo/curare-gli-agrumi-in-vaso-73137"
+  ],
+  "ort": [
+   "Regione Emilia-Romagna, schede dell’orto",
+   "https://agricoltura.regione.emilia-romagna.it/fattorie-progetti-didattici/pubblicazioni/le-schede-dellorto-appendice/@@download/publicationFile/IO%20COLTIVO_SCHEDE%20ORTO_Appendice%20Prodotti.pdf"
+  ],
+  "pom": [
+   "Cose di Casa, pomodori",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/pomodori-tutti-i-tipi-che-ci-sono-come-coltivarli-e-le-cure-giuste-una-ricetta-71828"
+  ],
+  "inr": [
+   "INRAE, marciume apicale",
+   "https://ephytia.inrae.fr/en/C/24046/Tropileg-Blossom-end-rot"
+  ],
+  "mpo": [
+   "Regione Marche, pomodoro 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/ortive/DIFESA_Marche_Pomodoro%20da%20mensa_2026_v1.pdf"
+  ],
+  "umb": [
+   "Regione Umbria, occhio di pavone",
+   "https://www.regione.umbria.it/documents/18/25323861/Occhio+di+pavone.pdf/bf758ec0-e55e-4ee4-832e-4da259e75748"
+  ],
+  "mol": [
+   "Regione Marche, olivo 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/arboree/DIFESA_Marche_Olivo_2026_v1.pdf"
+  ],
+  "mop": [
+   "Regione Marche, potatura dell’olivo",
+   "https://meteo.regione.marche.it/assets/notiziario/nomc206.pdf"
+  ],
+  "pie": [
+   "Regione Piemonte, Xylella",
+   "https://www.regione.piemonte.it/web/node/3141"
+  ],
+  "laz": [
+   "Regione Lazio, peronospora",
+   "https://regione.lazio.it/sites/default/files/2024-06/Avversita-piante-Plasmopara-viticola.pdf"
+  ],
+  "ars": [
+   "ARSAC Calabria, oidio",
+   "https://www.arsacweb.it/wp-content/uploads/2025/07/Oidio-vite-Scheda-Tecnica-ARSAC-REV-2025.pdf"
+  ],
+  "mvi": [
+   "Regione Marche, vite 2026",
+   "https://meteo.regione.marche.it/assets/pi/doc/difesaintegrata/difesa/arboree/DIFESA_Marche_Vite_da_vino_2026_v1.pdf"
+  ],
+  "tos": [
+   "Regione Toscana, flavescenza dorata",
+   "https://www.regione.toscana.it/it/-/flavescenza-dorata-cosa-fare-in-presenza-di-sintomi-attribuibili-alla-malattia"
+  ],
+  "tar": [
+   "Progetto Vireclì, potatura tardiva",
+   "https://orgprints.org/id/eprint/54987/15/6.-VIRECLI-Late-prunning-EPA_IT.pdf"
+  ],
+  "oid": [
+   "Regione Emilia-Romagna, mal bianco",
+   "https://agricoltura.regione.emilia-romagna.it/fitosanitario/temi/avversita/schede/orticole/file/melone/cucurbitacee-come-difenderle-dalloidio"
+  ],
+  "zuc": [
+   "Cose di Casa, zucchine",
+   "https://www.cosedicasa.com/casa-in-fiore/orto/coltivare-le-zucchine-nellorto-46757"
+  ],
+  "ros": [
+   "Cose di Casa, rosmarino",
+   "https://www.cosedicasa.com/casa-in-fiore/piante/rosmarino-79244"
+  ]
+ },
+ "piante": {
+  "limone": {
+   "nome": "Limone",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c0\"><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\"/></clipPath><path d=\"M52 14C60 0 76 0 84 6C78 18 64 20 52 14Z\" fill=\"#4f8a45\"/><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\" fill=\"#f0cf3f\"/><g clip-path=\"url(#c0)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M32 40C34 34 38 30 43 28\" stroke=\"#fff8d0\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><g clip-path=\"url(#c0)\"></g><path d=\"\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare il limone",
+     "testo": "Da fine inverno all’estate, con tempo asciutto. Togli i rami secchi e i succhioni alla base. Mai dopo metà settembre: i tagli restano aperti alle malattie.",
+     "mesi": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il limone",
+     "testo": "In estate spesso e bene, in inverno poco ma senza smettere. Bagna quando la terra è asciutta in superficie e svuota il sottovaso.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare il limone",
+     "testo": "In primavera, passato il freddo. In vaso usa terriccio per agrumi e argilla espansa sul fondo.",
+     "mesi": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere i limoni",
+     "testo": "Dipende dalla varietà: molte danno il raccolto più grande tra autunno e primavera. Taglia il picciolo con le forbici, non tirare.",
+     "mesi": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-gialle",
+     "titolo": "Limone con le foglie gialle",
+     "breve": "Foglie gialle",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c1\"><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\"/></clipPath><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c1)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c1)\"><ellipse cx=\"50\" cy=\"48\" rx=\"52\" ry=\"44.72\" fill=\"#e5d95c\"/></g><path d=\"M50 84V18M50 66L34 54M50 66L66 54M50 48L38 38M50 48L62 38\" stroke=\"#3f7d3a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "La foglia è gialla ma le nervature restano verdi",
+       "Manca il ferro",
+       "Succede con acqua o terra calcarea. Usa ferro chelato sul terriccio e acqua poco calcarea."
+      ],
+      [
+       "La terra è sempre bagnata",
+       "Troppa acqua",
+       "Le radici non respirano. Lascia asciugare, svuota il sottovaso e controlla che il vaso scoli."
+      ],
+      [
+       "Ingialliscono le foglie vecchie, le nuove sono verdi",
+       "Manca nutrimento",
+       "In primavera dai un concime per agrumi ricco di azoto."
+      ],
+      [
+       "Ingiallisce un solo lato e i rametti seccano dalla punta",
+       "Può essere mal secco",
+       "È una malattia seria: guarda «Rami che seccano»."
+      ]
+     ],
+     "fonti": [
+      "agr",
+      "sic"
+     ]
+    },
+    {
+     "id": "foglie-che-cadono",
+     "titolo": "Limone che perde le foglie",
+     "breve": "Perde le foglie",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c2\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c2)\"></g></svg>",
+     "cause": [
+      [
+       "È successo dopo il freddo o uno spostamento",
+       "Freddo o sbalzo di temperatura",
+       "Il limone regge bene fino a circa 3–5 °C. Riparalo vicino a un muro a sud e avvolgi vaso e chioma con tessuto non tessuto."
+      ],
+      [
+       "È in casa, vicino al termosifone",
+       "Aria calda e secca",
+       "Spostalo in un posto luminoso e fresco, come una veranda non riscaldata."
+      ],
+      [
+       "La terra è zuppa",
+       "Troppa acqua",
+       "Riduci le annaffiature e togli l’acqua dal sottovaso."
+      ],
+      [
+       "La foglia cade ma il gambetto resta sul ramo",
+       "Può essere mal secco",
+       "Guarda «Rami che seccano»."
+      ]
+     ],
+     "fonti": [
+      "agr",
+      "sic"
+     ]
+    },
+    {
+     "id": "rami-secchi",
+     "titolo": "Limone con i rami che seccano",
+     "breve": "Rami che seccano",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c3\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c3)\"><ellipse cx=\"62\" cy=\"30\" rx=\"9\" ry=\"7.74\" fill=\"#a6a39a\"/><ellipse cx=\"74\" cy=\"20\" rx=\"8\" ry=\"6.88\" fill=\"#a6a39a\"/></g></svg>",
+     "cause": [
+      [
+       "Gratti la corteccia e il legno è rosa o arancio",
+       "Mal secco",
+       "È un fungo che entra dalle ferite. Taglia sotto la parte malata con tempo asciutto, in tarda primavera o estate. Disinfetta le forbici e allontana i rami."
+      ],
+      [
+       "È successo dopo il gelo e il legno è bruno",
+       "Danno da freddo",
+       "Aspetta la primavera: quando spuntano le gemme vedi dove tagliare."
+      ]
+     ],
+     "fonti": [
+      "sic",
+      "sid"
+     ]
+    },
+    {
+     "id": "scudetti",
+     "titolo": "Limone con scudetti e formiche",
+     "breve": "Scudetti e formiche",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c4\"><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\"/></clipPath><path d=\"M52 14C60 0 76 0 84 6C78 18 64 20 52 14Z\" fill=\"#4f8a45\"/><path d=\"M50 12C56 16 58 20 62 24C82 34 82 68 60 80C56 84 54 88 50 90C46 88 44 84 40 80C18 68 18 34 38 24C42 20 44 16 50 12Z\" fill=\"#f0cf3f\"/><g clip-path=\"url(#c4)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M32 40C34 34 38 30 43 28\" stroke=\"#fff8d0\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><g clip-path=\"url(#c4)\"><ellipse cx=\"40\" cy=\"45\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"50\" cy=\"55\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"58\" cy=\"42\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"46\" cy=\"64\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/><ellipse cx=\"64\" cy=\"57\" rx=\"3.5\" ry=\"3.01\" fill=\"#a8431f\"/></g><path d=\"\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Placchette rosse o marroni che si staccano con l’unghia",
+       "Cocciniglia",
+       "Se sono poche toglile con un panno umido. Blocca le formiche, che la proteggono, e sfoltisci la chioma."
+      ],
+      [
+       "Fiocchi bianchi come cotone",
+       "Cocciniglia cotonosa",
+       "Toglila con un batuffolo bagnato e ricontrolla dopo una settimana."
+      ]
+     ],
+     "fonti": [
+      "sid"
+     ]
+    },
+    {
+     "id": "foglie-accartocciate",
+     "titolo": "Limone con le foglie accartocciate",
+     "breve": "Foglie accartocciate",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c5\"><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\"/></clipPath><path d=\"M50 94V84C24 74 24 36 50 10C76 36 76 74 50 84Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c5)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c5)\"><ellipse cx=\"42\" cy=\"40\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/><ellipse cx=\"50\" cy=\"50\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/><ellipse cx=\"58\" cy=\"62\" rx=\"6\" ry=\"5.16\" fill=\"#dfe6d3\"/></g><path d=\"M50 84V18M50 66L34 54M50 66L66 54M50 48L38 38M50 48L62 38\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Ci sono scie argentate nella foglia",
+       "Minatrice degli agrumi",
+       "Colpisce solo le foglie giovani. Su una pianta adulta di solito basta aspettare. Non esagerare con l’azoto in estate."
+      ],
+      [
+       "Ci sono insetti verdi o neri sotto",
+       "Afidi",
+       "Lava via con un getto d’acqua e controlla le formiche."
+      ],
+      [
+       "La terra è molto secca",
+       "Sete",
+       "Bagna a fondo, poi torna a un ritmo regolare."
+      ]
+     ],
+     "fonti": [
+      "agr"
+     ]
+    }
+   ]
+  },
+  "basilico": {
+   "nome": "Basilico",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c6\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c6)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c6)\"></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+   "domande": [
+    {
+     "id": "cimare",
+     "titolo": "Quando cimare il basilico",
+     "testo": "Taglia le punte appena spuntano i fiori, sopra due foglie. Così resta tenero e si allarga.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il basilico",
+     "testo": "Spesso nei giorni caldi, poco per volta. Bagna la terra e mai le foglie.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare il basilico",
+     "testo": "A inizio primavera, quando non gela più. Poi dirada le piantine.",
+     "mesi": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere il basilico",
+     "testo": "Da giugno a settembre. Prendi le cime, non le singole foglie grandi in basso.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-gialle",
+     "titolo": "Basilico con le foglie gialle",
+     "breve": "Foglie gialle",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c7\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c7)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c7)\"><ellipse cx=\"36\" cy=\"44\" rx=\"13\" ry=\"11.18\" fill=\"#e3d35a\"/><ellipse cx=\"64\" cy=\"40\" rx=\"12\" ry=\"10.32\" fill=\"#e3d35a\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "La terra è bagnata da giorni",
+       "Troppa acqua",
+       "È la causa più comune. Lascia asciugare la superficie e svuota il sottovaso."
+      ],
+      [
+       "Sotto la foglia c’è una muffa grigia",
+       "Peronospora",
+       "Togli le foglie colpite, distanzia le piante e non bagnarle. Se è diffusa, elimina la pianta."
+      ],
+      [
+       "È nel vasetto del supermercato",
+       "Troppe piante in poca terra",
+       "Dividile in due o tre vasi più grandi."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "foglie-nere",
+     "titolo": "Basilico con le foglie nere",
+     "breve": "Foglie nere",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c8\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c8)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c8)\"><ellipse cx=\"34\" cy=\"46\" rx=\"9\" ry=\"7.74\" fill=\"#33332a\"/><ellipse cx=\"62\" cy=\"38\" rx=\"8\" ry=\"6.88\" fill=\"#33332a\"/><ellipse cx=\"56\" cy=\"62\" rx=\"7\" ry=\"6.02\" fill=\"#33332a\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "È stato al freddo o in frigorifero",
+       "Danno da freddo",
+       "Tienilo in casa quando le notti rinfrescano. Le foglie nere non tornano verdi: tagliale."
+      ],
+      [
+       "Le foglie si bagnano spesso",
+       "Funghi delle foglie",
+       "Bagna solo la terra, al mattino, e fai girare l’aria."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "appassisce",
+     "titolo": "Basilico che appassisce",
+     "breve": "Appassisce",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c9\"><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\"/></clipPath><path d=\"M50 92V70C34 78 14 66 14 46C32 40 46 48 50 60C54 48 68 40 86 46C86 66 66 78 50 70ZM50 58C36 50 34 26 50 10C66 26 64 50 50 58Z\" fill=\"#4d9443\"/><g clip-path=\"url(#c9)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c9)\"><ellipse cx=\"50\" cy=\"60\" rx=\"10\" ry=\"8.6\" fill=\"#8a8a55\"/></g><path d=\"M50 92V18M50 66L22 50M50 66L78 50\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "La terra è secca",
+       "Sete",
+       "Bagna subito, da sotto. In poche ore si riprende."
+      ],
+      [
+       "La terra è bagnata",
+       "Radici marce",
+       "Togli l’acqua e fai asciugare. Se il fusto è molle alla base, salva le cime in un bicchiere d’acqua."
+      ],
+      [
+       "Il fusto ha strisce scure",
+       "Può essere fusariosi",
+       "Elimina la pianta e cambia la terra: il fungo resta nel terreno."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    }
+   ]
+  },
+  "pomodoro": {
+   "nome": "Pomodoro",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c10\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c10)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c10)\"></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+   "domande": [
+    {
+     "id": "sfemminellare",
+     "titolo": "Quando togliere le femminelle",
+     "testo": "Da maggio ad agosto togli i getti che nascono tra fusto e foglia. Fallo quando sono piccoli, con le dita.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il pomodoro",
+     "testo": "Poco e regolare, la mattina presto o la sera, al piede. Se dai tanta acqua dopo il secco, i frutti si spaccano.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare e trapiantare il pomodoro",
+     "testo": "Semina al riparo tra febbraio e marzo. Trapianta in maggio o giugno, a circa 50 cm sulla fila.",
+     "mesi": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere i pomodori",
+     "testo": "In piena estate, quando il colore è pieno. Non metterli in frigorifero se non sono maturi.",
+     "mesi": [
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "culo-nero",
+     "titolo": "Pomodori con il fondo nero",
+     "breve": "Fondo nero",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c11\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c11)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c11)\"><ellipse cx=\"50\" cy=\"76\" rx=\"15\" ry=\"12.9\" fill=\"#3b2a20\"/></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Il sotto del frutto è scuro, secco e infossato",
+       "Marciume apicale",
+       "Non è un fungo. L’acqua arriva a sbalzi e il calcio non arriva al frutto. Bagna poco e regolare, pacciama e non esagerare con il concime."
+      ]
+     ],
+     "fonti": [
+      "inr",
+      "pom"
+     ]
+    },
+    {
+     "id": "macchie-foglie",
+     "titolo": "Pomodoro con macchie sulle foglie",
+     "breve": "Macchie sulle foglie",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c12\"><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\"/></clipPath><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\" fill=\"#4b7f3e\"/><g clip-path=\"url(#c12)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c12)\"><ellipse cx=\"40\" cy=\"42\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#6d5a34\"/><ellipse cx=\"60\" cy=\"58\" rx=\"12\" ry=\"10.32\" fill=\"#6d5a34\"/></g><path d=\"M50 82V30M50 68L32 58M50 68L68 58M50 52L36 44M50 52L64 44\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Macchie scure e umide, che crescono in pochi giorni",
+       "Peronospora",
+       "Togli subito le foglie colpite e non bagnare la chioma. Non metterle nel compost."
+      ],
+      [
+       "Macchie ad anelli, come un bersaglio, dalle foglie basse",
+       "Alternaria",
+       "Togli le foglie basse e l’anno dopo cambia posto."
+      ],
+      [
+       "Gallerie chiare e larghe",
+       "Tuta absoluta",
+       "Stacca le foglie con le gallerie e metti una trappola a feromone."
+      ]
+     ],
+     "fonti": [
+      "mpo",
+      "ort"
+     ]
+    },
+    {
+     "id": "foglie-arricciate",
+     "titolo": "Pomodoro con le foglie arricciate",
+     "breve": "Foglie arricciate",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c13\"><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\"/></clipPath><path d=\"M50 94V82C42 88 34 84 36 76C24 80 18 70 26 62C14 60 16 46 28 46C22 34 34 28 41 36C40 20 60 20 59 36C66 28 78 34 72 46C84 46 86 60 74 62C82 70 76 80 64 76C66 84 58 88 50 82Z\" fill=\"#4b7f3e\"/><g clip-path=\"url(#c13)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c13)\"></g><path d=\"M50 82V30M50 68L32 58M50 68L68 58M50 52L36 44M50 52L64 44\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Le foglie si arrotolano in alto nei giorni caldi, ma sono verdi",
+       "Caldo e sete",
+       "È una difesa. Bagna regolare e pacciama la terra."
+      ],
+      [
+       "Le foglie nuove sono piccole, gialle e deformi",
+       "Può essere un virus",
+       "Non si cura. Togli la pianta e controlla gli insetti sulle altre."
+      ],
+      [
+       "Ci sono insetti sotto le foglie",
+       "Afidi",
+       "Lava via con l’acqua e togli le cime più colpite."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    },
+    {
+     "id": "frutti-spaccati",
+     "titolo": "Pomodori che si spaccano",
+     "breve": "Frutti spaccati",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c14\"><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\"/></clipPath><path d=\"M50 24C84 14 94 50 78 74C68 90 32 90 22 74C6 50 16 14 50 24Z\" fill=\"#d8432b\"/><g clip-path=\"url(#c14)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c14)\"><ellipse cx=\"44\" cy=\"42\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/><ellipse cx=\"50\" cy=\"50\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/><ellipse cx=\"56\" cy=\"58\" rx=\"4\" ry=\"3.44\" fill=\"#7d2416\"/></g><path d=\"M50 24L34 18M50 24L66 18M50 24L42 34M50 24L58 34M50 24V10\" stroke=\"#3f6d34\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "È piovuto o hai bagnato molto dopo giorni di secco",
+       "Troppa acqua tutta insieme",
+       "La buccia non cresce così in fretta. Raccogli i frutti quasi maturi prima dei temporali e tieni la terra sempre un po’ umida."
+      ]
+     ],
+     "fonti": [
+      "pom"
+     ]
+    }
+   ]
+  },
+  "olivo": {
+   "nome": "Olivo",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c15\"><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\"/></clipPath><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\" fill=\"#7f9440\"/><g clip-path=\"url(#c15)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c15)\"></g><path d=\"M50 14V4\" stroke=\"#3f6d34\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare l’olivo",
+     "testo": "Prima che riparta la vegetazione, di solito tra febbraio e metà aprile, quando non gela più. Sempre con tempo asciutto.",
+     "mesi": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare l’olivo",
+     "testo": "Una pianta adulta in terra resiste al secco. Aiutala in estate se è giovane o in vaso.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare un olivo",
+     "testo": "In autunno dove l’inverno è mite, a inizio primavera dove gela.",
+     "mesi": [
+      2,
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere le olive",
+     "testo": "Da ottobre a dicembre, quando iniziano a cambiare colore. Portale al frantoio il prima possibile.",
+     "mesi": [
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "macchie-foglie",
+     "titolo": "Olivo con macchie sulle foglie",
+     "breve": "Macchie ad anelli",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c16\"><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\"/></clipPath><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\" fill=\"#7d9468\"/><g clip-path=\"url(#c16)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c16)\"><circle cx=\"44\" cy=\"42\" r=\"10.8\" fill=\"#dcc558\"/><circle cx=\"44\" cy=\"42\" r=\"8\" fill=\"#7a5a26\"/><circle cx=\"44\" cy=\"42\" r=\"4.96\" fill=\"none\" stroke=\"#dcb877\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"60\" r=\"12.15\" fill=\"#dcc558\"/><circle cx=\"56\" cy=\"60\" r=\"9\" fill=\"#7a5a26\"/><circle cx=\"56\" cy=\"60\" r=\"5.58\" fill=\"none\" stroke=\"#dcb877\" stroke-width=\"1.5\"/></g><path d=\"M50 88V14\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Macchie tonde ad anelli con un bordo giallo",
+       "Occhio di pavone",
+       "È un fungo che ama pioggia e umidità. Pota ogni anno per far passare l’aria e non dare troppo azoto. Se le foglie cadono in tanti rami, chiedi a un vivaio o a un tecnico."
+      ]
+     ],
+     "fonti": [
+      "umb",
+      "mol"
+     ]
+    },
+    {
+     "id": "olive-bucate",
+     "titolo": "Olive bucate o che cadono",
+     "breve": "Olive bucate",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c17\"><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\"/></clipPath><path d=\"M50 14C74 18 76 78 50 88C24 78 26 18 50 14Z\" fill=\"#7f9440\"/><g clip-path=\"url(#c17)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c17)\"><ellipse cx=\"46\" cy=\"48\" rx=\"3\" ry=\"2.58\" fill=\"#3a2412\"/><ellipse cx=\"57\" cy=\"60\" rx=\"5\" ry=\"4.3\" fill=\"#7a4a24\"/></g><path d=\"M50 14V4\" stroke=\"#3f6d34\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Piccole punture e gallerie dentro",
+       "Mosca dell’olivo",
+       "Appendi trappole da inizio estate e raccogli presto. Allontana le olive cadute."
+      ],
+      [
+       "Cadono piccole a inizio estate",
+       "Caduta naturale",
+       "La pianta tiene solo quelle che può nutrire."
+      ]
+     ],
+     "fonti": [
+      "mol"
+     ]
+    },
+    {
+     "id": "rami-secchi",
+     "titolo": "Olivo con i rami che seccano",
+     "breve": "Rami che seccano",
+     "grado": "r",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c18\"><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\"/></clipPath><path d=\"M50 96V88C36 68 36 32 50 8C64 32 64 68 50 88Z\" fill=\"#7d9468\"/><g clip-path=\"url(#c18)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c18)\"><ellipse cx=\"50\" cy=\"25\" rx=\"14\" ry=\"12.04\" fill=\"#a9793c\"/><ellipse cx=\"44\" cy=\"36\" rx=\"8\" ry=\"6.88\" fill=\"#a9793c\"/></g><path d=\"M50 88V14\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Punte delle foglie bruciate e rami secchi sparsi",
+       "Può essere Xylella",
+       "Serve un’analisi. Avvisa il Servizio fitosanitario della tua regione e non spostare rami o piante."
+      ],
+      [
+       "È successo dopo una gelata",
+       "Danno da freddo",
+       "Aspetta la ripresa in primavera, poi taglia il secco."
+      ]
+     ],
+     "fonti": [
+      "pie"
+     ]
+    },
+    {
+     "id": "noduli",
+     "titolo": "Olivo con noduli sui rami",
+     "breve": "Noduli sui rami",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c19\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M18 92C36 72 44 54 58 36S76 18 84 8\" stroke=\"#8a6a48\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 60C32 52 26 50 14 52M34 72C46 74 56 70 64 62\" stroke=\"#8a6a48\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#5d8f45\"><path d=\"M14 52C2 48 2 36 8 32C18 36 20 44 14 52ZM64 62C76 66 88 58 88 50C76 46 66 52 64 62ZM28 52C24 40 30 32 38 32C42 42 36 50 28 52Z\"/></g><g clip-path=\"url(#c19)\"><ellipse cx=\"45\" cy=\"52\" rx=\"9\" ry=\"7.74\" fill=\"#7b5a3a\"/><ellipse cx=\"56\" cy=\"40\" rx=\"7\" ry=\"6.02\" fill=\"#7b5a3a\"/><ellipse cx=\"38\" cy=\"64\" rx=\"6\" ry=\"5.16\" fill=\"#7b5a3a\"/></g></svg>",
+     "cause": [
+      [
+       "Escrescenze ruvide e legnose",
+       "Rogna",
+       "È un batterio che entra dalle ferite. Taglia i rami più colpiti con tempo asciutto e disinfetta le forbici ogni volta."
+      ]
+     ],
+     "fonti": [
+      "mol"
+     ]
+    }
+   ]
+  },
+  "vite": {
+   "nome": "Vite",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c20\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c20)\"></g></svg>",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare la vite",
+     "testo": "In inverno, da gennaio a marzo. Dove gela tardi conviene finire a fine marzo: la pianta parte dopo e rischia meno.",
+     "mesi": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare la vite",
+     "testo": "Una vite adulta in terra chiede poco. Bagna le giovani nel primo anno e quella in vaso.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "piantare",
+     "titolo": "Quando piantare la vite",
+     "testo": "Quando è a riposo, tra novembre e marzo, se la terra non è gelata. Compra barbatelle certificate.",
+     "mesi": [
+      1,
+      2,
+      10
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere l’uva",
+     "testo": "Tra agosto e ottobre. Assaggia: gli acini in basso maturano per ultimi.",
+     "mesi": [
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "macchie-gialle",
+     "titolo": "Vite con macchie gialle sulle foglie",
+     "breve": "Macchie gialle",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c21\"><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\"/></clipPath><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\" fill=\"#5d8f45\"/><g clip-path=\"url(#c21)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c21)\"><ellipse cx=\"38\" cy=\"40\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#d9cf5a\"/><ellipse cx=\"63\" cy=\"52\" rx=\"13\" ry=\"11.18\" fill=\"#d9cf5a\"/><ellipse cx=\"50\" cy=\"70\" rx=\"8\" ry=\"6.88\" fill=\"#c9a94a\"/></g><path d=\"M50 80V28M50 78L24 54M50 78L76 54M50 60L34 36M50 60L66 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Sembrano macchie d’olio, con muffa bianca sotto",
+       "Peronospora",
+       "Arriva con le piogge di primavera. Togli le foglie colpite e fai passare aria tra i grappoli."
+      ]
+     ],
+     "fonti": [
+      "laz",
+      "mvi"
+     ]
+    },
+    {
+     "id": "polvere-bianca",
+     "titolo": "Uva con la polvere bianca",
+     "breve": "Polvere bianca",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c22\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c22)\"><ellipse cx=\"42\" cy=\"42\" rx=\"9\" ry=\"7.74\" fill=\"#e9ebe4\"/><ellipse cx=\"56\" cy=\"55\" rx=\"10\" ry=\"8.6\" fill=\"#e9ebe4\"/><ellipse cx=\"48\" cy=\"70\" rx=\"8\" ry=\"6.88\" fill=\"#dfe2da\"/></g></svg>",
+     "cause": [
+      [
+       "Polvere bianca o grigia, acini che si spaccano",
+       "Oidio, o mal bianco",
+       "Apri la chioma. Lo zolfo si usa in anticipo, mai sopra i 32 °C perché brucia le foglie."
+      ],
+      [
+       "Velo sottile che va via con le dita, uva sana",
+       "È la pruina",
+       "È la cera naturale dell’acino. Va bene così."
+      ]
+     ],
+     "fonti": [
+      "ars"
+     ]
+    },
+    {
+     "id": "foglie-arrotolate",
+     "titolo": "Vite con foglie rosse o gialle arrotolate",
+     "breve": "Foglie arrotolate",
+     "grado": "r",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c23\"><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\"/></clipPath><path d=\"M50 92V80C40 90 26 84 27 72C12 72 8 56 18 50C8 38 20 24 32 28C34 14 46 12 50 22C54 12 66 14 68 28C80 24 92 38 82 50C92 56 88 72 73 72C74 84 60 90 50 80Z\" fill=\"#5d8f45\"/><g clip-path=\"url(#c23)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c23)\"><ellipse cx=\"38\" cy=\"42\" rx=\"14\" ry=\"12.04\" fill=\"#c9553a\"/><ellipse cx=\"62\" cy=\"46\" rx=\"15\" ry=\"12.9\" fill=\"#c9553a\"/><ellipse cx=\"50\" cy=\"68\" rx=\"10\" ry=\"8.6\" fill=\"#e4c93f\"/></g><path d=\"M50 80V28M50 78L24 54M50 78L76 54M50 60L34 36M50 60L66 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Si arrotolano verso il basso e i grappoli seccano",
+       "Può essere flavescenza dorata",
+       "La lotta è obbligatoria. Avvisa il Servizio fitosanitario della tua regione: te lo dicono loro cosa fare."
+      ]
+     ],
+     "fonti": [
+      "tos"
+     ]
+    },
+    {
+     "id": "uva-marcia",
+     "titolo": "Uva che marcisce sulla pianta",
+     "breve": "Grappoli marci",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c24\"><path d=\"M20 22H80V94H20Z\"/></clipPath><path d=\"M50 30V10M50 14C62 4 74 8 78 16\" stroke=\"#6b5a36\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"36\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"33.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"32\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"29.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"64\" cy=\"34\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"61.5\" cy=\"31.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"30\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"27.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"70\" cy=\"46\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"67.5\" cy=\"43.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"37\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"34.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"63\" cy=\"59\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"60.5\" cy=\"56.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"43\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"40.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"57\" cy=\"72\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"54.5\" cy=\"69.5\" r=\"2.4\" fill=\"#8a6b94\"/><circle cx=\"50\" cy=\"84\" r=\"8.2\" fill=\"#5a3d63\"/><circle cx=\"47.5\" cy=\"81.5\" r=\"2.4\" fill=\"#8a6b94\"/><g clip-path=\"url(#c24)\"><ellipse cx=\"52\" cy=\"48\" rx=\"14\" ry=\"12.04\" fill=\"#a59a8c\"/><ellipse cx=\"44\" cy=\"62\" rx=\"9\" ry=\"7.74\" fill=\"#8d8072\"/></g></svg>",
+     "cause": [
+      [
+       "Muffa grigia sugli acini",
+       "Botrite",
+       "Togli gli acini marci e sfoglia intorno ai grappoli. L’anno dopo dai meno azoto."
+      ]
+     ],
+     "fonti": [
+      "mvi"
+     ]
+    }
+   ]
+  },
+  "zucchina": {
+   "nome": "Zucchina",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c25\"><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\"/></clipPath><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\" fill=\"#4f8a3e\"/><g clip-path=\"url(#c25)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M80 24L92 8L96 14L86 32Z\" fill=\"#7a9a4a\"/><g clip-path=\"url(#c25)\"></g><path d=\"M24 74L74 30M32 80L82 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Le zucchine si potano?",
+     "testo": "Non serve. Togli solo le foglie vecchie, gialle o che toccano terra.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare le zucchine",
+     "testo": "Molto quando ci sono i frutti: in estate anche ogni giorno, al piede. La terra resta umida, mai zuppa.",
+     "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "seminare",
+     "titolo": "Quando seminare le zucchine",
+     "testo": "Direttamente in terra da aprile a giugno, quando di notte non scende sotto i 10 °C. Lascia un metro tra le piante.",
+     "mesi": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere le zucchine",
+     "testo": "Tutti i giorni, quando sono piccole. Più raccogli, più ne fa.",
+     "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "foglie-bianche",
+     "titolo": "Zucchine con le foglie bianche",
+     "breve": "Foglie bianche",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c26\"><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\"/></clipPath><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c26)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c26)\"><ellipse cx=\"38\" cy=\"42\" rx=\"10\" ry=\"8.6\" fill=\"#eef0ea\"/><ellipse cx=\"62\" cy=\"48\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#eef0ea\"/><ellipse cx=\"50\" cy=\"68\" rx=\"9\" ry=\"7.74\" fill=\"#eef0ea\"/></g><path d=\"M50 82V26M50 78L22 50M50 78L78 50M50 56L34 34M50 56L66 34\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Macchie bianche come farina",
+       "Mal bianco, o oidio",
+       "Togli le foglie peggiori e lascia passare l’aria. Se usi zolfo leggi l’etichetta: non tutte le piante lo sopportano."
+      ],
+      [
+       "Disegno argentato lungo le nervature, liscio al tatto",
+       "È la varietà",
+       "Molte zucchine hanno le foglie così. Stanno bene."
+      ]
+     ],
+     "fonti": [
+      "oid"
+     ]
+    },
+    {
+     "id": "marciscono",
+     "titolo": "Zucchine che marciscono piccole",
+     "breve": "Marciscono piccole",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c27\"><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\"/></clipPath><path d=\"M14 82C6 72 14 64 24 58L70 22C80 14 94 26 86 38L44 80C34 90 22 92 14 82Z\" fill=\"#4f8a3e\"/><g clip-path=\"url(#c27)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><path d=\"M80 24L92 8L96 14L86 32Z\" fill=\"#7a9a4a\"/><g clip-path=\"url(#c27)\"><ellipse cx=\"80\" cy=\"22\" rx=\"11\" ry=\"9.459999999999999\" fill=\"#8a7440\"/></g><path d=\"M24 74L74 30M32 80L82 36\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Ingialliscono dalla punta quando il fiore è appena chiuso",
+       "Fiore non impollinato",
+       "Mancano gli insetti. La mattina prendi un fiore maschio e strofinalo dentro quello con la zucchina alla base."
+      ],
+      [
+       "Piove da giorni e i fiori restano attaccati bagnati",
+       "Muffa",
+       "Togli i fiori appassiti e solleva i frutti da terra."
+      ]
+     ],
+     "fonti": [
+      "zuc"
+     ]
+    },
+    {
+     "id": "foglie-appiccicose",
+     "titolo": "Zucchine con foglie appiccicose",
+     "breve": "Foglie appiccicose",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c28\"><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\"/></clipPath><path d=\"M50 94V82C30 90 10 74 14 52C8 34 26 16 42 24C46 12 54 12 58 24C74 16 92 34 86 52C90 74 70 90 50 82Z\" fill=\"#4f8a45\"/><g clip-path=\"url(#c28)\"><path d=\"M50 0H100V100H50Z\" fill=\"#12302b\" opacity=\".09\"/></g><g clip-path=\"url(#c28)\"><ellipse cx=\"42\" cy=\"44\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"48\" cy=\"50\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"58\" cy=\"46\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"54\" cy=\"60\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/><ellipse cx=\"44\" cy=\"62\" rx=\"3\" ry=\"2.58\" fill=\"#1e2a18\"/></g><path d=\"M50 82V26M50 78L22 50M50 78L78 50M50 56L34 34M50 56L66 34\" stroke=\"#ffffff80\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+     "cause": [
+      [
+       "Insettini verdi o neri sotto la foglia",
+       "Afidi",
+       "Lava via con l’acqua. Lascia stare le coccinelle: li mangiano."
+      ]
+     ],
+     "fonti": [
+      "ort"
+     ]
+    }
+   ]
+  },
+  "rosmarino": {
+   "nome": "Rosmarino",
+   "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c29\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c29)\"></g></svg>",
+   "domande": [
+    {
+     "id": "potare",
+     "titolo": "Quando potare il rosmarino",
+     "testo": "Dopo la fioritura, di solito in tarda primavera. Taglia le cime verdi e non scendere nel legno vecchio, che ributta poco.",
+     "mesi": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "innaffiare",
+     "titolo": "Quanto innaffiare il rosmarino",
+     "testo": "Solo quando la terra è asciutta anche in profondità. In vaso una volta a settimana, due se fa molto caldo.",
+     "mesi": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "talea",
+     "titolo": "Quando fare la talea di rosmarino",
+     "testo": "In primavera o a inizio autunno. Un rametto di 10–15 cm in acqua fa radici in un paio di settimane.",
+     "mesi": [
+      3,
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "raccogliere",
+     "titolo": "Quando raccogliere il rosmarino",
+     "testo": "Tutto l’anno, al mattino. Taglia solo quello che ti serve.",
+     "mesi": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sintomi": [
+    {
+     "id": "secca",
+     "titolo": "Rosmarino che secca",
+     "breve": "Secca",
+     "grado": "g",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c30\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c30)\"><ellipse cx=\"50\" cy=\"18\" rx=\"10\" ry=\"8.6\" fill=\"#9a7348\"/><ellipse cx=\"36\" cy=\"40\" rx=\"8\" ry=\"6.88\" fill=\"#9a7348\"/></g></svg>",
+     "cause": [
+      [
+       "Punte marroni, rami molli e terra umida",
+       "Troppa acqua",
+       "È quasi sempre questo. Togli le radici marce, aggiungi sabbia alla terra e bagna molto meno."
+      ],
+      [
+       "Terra dura e asciutta da settimane, vaso piccolo",
+       "Sete",
+       "Immergi il vaso per dieci minuti, fai scolare e cambia vaso."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    },
+    {
+     "id": "polvere-bianca",
+     "titolo": "Rosmarino con la polvere bianca",
+     "breve": "Polvere bianca",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c31\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c31)\"><ellipse cx=\"42\" cy=\"34\" rx=\"8\" ry=\"6.88\" fill=\"#eef0ea\"/><ellipse cx=\"60\" cy=\"52\" rx=\"9\" ry=\"7.74\" fill=\"#eef0ea\"/></g></svg>",
+     "cause": [
+      [
+       "Macchie bianche e foglie che ingialliscono",
+       "Mal bianco",
+       "Mettilo al sole e all’aria, taglia i rametti colpiti e bagna solo la terra."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    },
+    {
+     "id": "insetti-lucidi",
+     "titolo": "Insetti verdi e viola sul rosmarino",
+     "breve": "Insetti lucidi",
+     "grado": "",
+     "disegno": "<svg viewBox=\"-22 -10 144 120\" aria-hidden=\"true\"><clipPath id=\"c32\"><path d=\"M0 0H100V100H0Z\"/></clipPath><path d=\"M50 96V12\" stroke=\"#7a6446\" stroke-width=\"3.5\"/><path d=\"M50 22L32 12M50 22L68 12M50 30L31.4 20M50 30L68.6 20M50 38L30.8 28M50 38L69.2 28M50 46L30.2 36M50 46L69.8 36M50 54L29.6 44M50 54L70.4 44M50 62L29 52M50 62L71 52M50 70L28.4 60M50 70L71.6 60M50 78L27.8 68M50 78L72.2 68M50 86L27.2 76M50 86L72.8 76M50 18V4\" stroke=\"#4f7d58\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><g clip-path=\"url(#c32)\"><ellipse cx=\"44\" cy=\"38\" rx=\"4\" ry=\"3.44\" fill=\"#3d2a7a\"/><ellipse cx=\"58\" cy=\"50\" rx=\"4\" ry=\"3.44\" fill=\"#1f7a4a\"/><ellipse cx=\"48\" cy=\"62\" rx=\"4\" ry=\"3.44\" fill=\"#3d2a7a\"/></g></svg>",
+     "cause": [
+      [
+       "Coleotteri lucidi a strisce",
+       "Crisolina",
+       "Mangia le foglie. Scuoti i rami sopra un telo al mattino e raccoglili a mano."
+      ]
+     ],
+     "fonti": [
+      "ros"
+     ]
+    }
+   ]
+  }
+ }
+}
