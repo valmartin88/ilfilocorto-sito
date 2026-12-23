@@ -278,9 +278,10 @@ def fascia_pro():
 def pagina_pro():
     fa = [('«A che ora posso trattare?»', 'Guarda vento e pioggia ora per ora, dove sei tu, e ti dà le ore giuste di oggi e domani.', 0),
           ('«Quando posso raccogliere?»', 'Conta al posto tuo i giorni di carenza dopo ogni trattamento.', 0),
-          ('«Quanta acqua serve?»', 'Ti dà i litri per ogni campo, con il caldo e la pioggia degli ultimi giorni. Per vite, limone, olivo e pomodoro.', 0),
+          ('«Quanta acqua serve?»', 'Ti dà i litri per ogni campo, con il caldo e la pioggia degli ultimi giorni. Per vite, olivo, agrumi, frutteto e molti ortaggi.', 0),
           ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.', 0),
           ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro.', 0),
+          ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
           ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
           ('«Come stanno le piante?»', 'Guarda il campo dal satellite, lo confronta con un mese prima e ti porta davanti alla zona più debole.', 1),
           ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1),
