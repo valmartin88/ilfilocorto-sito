@@ -282,6 +282,7 @@ def pagina_pro():
           ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.', 0),
           ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro.', 0),
           ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
+          ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
           ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
           ('«Come stanno le piante?»', 'Guarda il campo dal satellite, lo confronta con un mese prima e ti porta davanti alla zona più debole.', 1),
           ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1),

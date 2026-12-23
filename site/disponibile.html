@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disponibile oggi dai produttori | Filo Corto</title>
+<meta name="description" content="Quello che i produttori di Filo Corto hanno pronto adesso, per la tua cucina.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Filo Corto">
+<meta property="og:title" content="Disponibile oggi dai produttori | Filo Corto">
+<meta property="og:description" content="Quello che i produttori di Filo Corto hanno pronto adesso, per la tua cucina.">
+<meta property="og:url" content="https://ilfilocorto.it/disponibile.html">
+<meta property="og:image" content="https://ilfilocorto.it/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8f0ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="style.css?v=39">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Filo Corto", "url": "https://ilfilocorto.it/", "logo": "https://ilfilocorto.it/icona.png", "email": "info@ilfilocorto.it", "areaServed": "Italia", "slogan": "Dal produttore alla cucina", "description": "Filo Corto dà visibilità ai piccoli produttori e porta il prodotto vero delle nostre terre in ristoranti, bar e hotel. Solo materie prime italiane.", "founder": {"@type": "Person", "name": "Valerio Semeraro"}}</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata t2"><div class="wrap">
+<a class="marchio" href="./" aria-label="Filo Corto, pagina iniziale"><svg width="46" height="46" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="38" r="16.85" fill="#F2F4F0" stroke="#E8692C" stroke-width="6.3"/><circle cx="30" cy="38" r="5.85" fill="#12302B"/><path d="M30 21 C 30 11, 37 5, 48 5 C 48 15, 41 21, 30 21 Z" fill="#2f5d3a"/></svg><span><b>filo corto</b><small>Dal produttore alla cucina</small></span></a>
+<div class="azioni"><a class="btn verde" href="produttori.html#candidati">Candidati</a><button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu<i></i></button></div>
+<nav class="menu" id="menu" aria-label="Menu principale">
+<a href="produttori.html">Produttori</a>
+<a href="cucine.html" aria-current="page">Per chi compra</a>
+<a href="produttori/">La rete</a>
+<a href="prodotti-tipici/">Prodotti tipici</a>
+<a href="filo-doro.html">Il filo d’oro</a>
+<a href="guide/">Guide</a>
+<a href="chi-siamo.html">Chi siamo</a>
+<a class="btn verde" href="produttori.html#candidati">Candidati</a>
+</nav>
+</div></header>
+<main id="contenuto">
+<style>.disp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}.disp-c{background:var(--alba);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.disp-c h2{font-size:28px;margin:0}.disp-c p{margin:0}.disp-q{font-size:22px;font-weight:650;color:var(--ink)}.disp-c .btn{margin-top:14px}.disp-v{grid-column:1/-1}.disp-v p{margin:8px 0 20px}</style><div class="wrap"><div class="capo"><p class="briciole"><a href="./">Filo Corto</a> / Disponibile oggi</p><h1>Disponibile <em>oggi.</em></h1><p class="grande">Quello che i nostri produttori hanno pronto adesso. Chiedi con un tocco, ti rispondiamo noi.</p></div></div><section class="sez bianca"><div class="wrap"><div class="disp" id="lista"><p>Un attimo…</p></div><p class="piccolo" style="margin-top:28px">Sono prodotti che abbiamo già assaggiato. Quantità e date le scrive il produttore: prezzo e consegna si concordano con lui.</p></div></section><script>(function(){var L=document.getElementById('lista'),E=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function data(s){var p=s.split('-');return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+function mostra(v){L.textContent='';if(!v.length){var d=E('div','disp-v');d.append(E('h2','','Oggi la lista è vuota.'),E('p','','Dicci cosa cerchi: lo chiediamo noi ai produttori.'));var a=E('a','btn','Scrivi cosa cerchi');a.href='cucine.html#richiesta';d.append(a);L.append(d);return}
+v.forEach(function(x){var s=E('article','disp-c'),a=E('a','btn','Lo voglio in cucina');s.append(E('p','piccolo',x.azienda+(x.comune?', '+x.comune:'')),E('h2','',x.nome),E('p','disp-q',x.q));s.append(E('p','','Fino al '+data(x.fino)+(x.nota?'. '+x.nota:'')));a.href='cucine.html?prodotto='+encodeURIComponent(x.nome+' ('+x.azienda+')')+'#richiesta';s.append(a);L.append(s)})}
+fetch('pronto.php?lista=1').then(function(r){return r.json()}).then(function(j){mostra(j.voci||[])}).catch(function(){mostra([])})})();</script>
+</main>
+<footer class="piede"><div class="wrap">
+<div class="col">
+<div><b class="w">filo corto</b><p>Dal produttore alla cucina.<br>Solo materie prime italiane.</p></div>
+<div><h3>Produttori</h3><a href="produttori.html">Entra nella rete</a><a href="produttori/">I produttori della rete</a><a href="check-up.html">Il check-up</a><a href="filo-doro.html">Il filo d’oro</a><a href="prova.html">Sei pronto? Fai la prova</a><a href="guide/">Guide per vendere ai ristoranti</a><a href="territori/">Territori</a></div>
+<div><h3>Per chi compra</h3><a href="cucine.html">Ristoranti, hotel e aziende</a><a href="per-le-cucine/">Per le cucine</a><a href="prodotti-tipici/">Prodotti tipici, regione per regione</a><a href="come-funziona.html">Come funziona</a><a href="riga-menu.html">La riga per il menu</a></div>
+<div><h3>Filo Corto</h3><a href="chi-siamo.html">Chi siamo</a><a href="domande.html">Domande frequenti</a><a href="filo-verde/">Filo Verde, cura le piante</a><a href="enti.html">Per consorzi e territori</a><a href="mailto:info@ilfilocorto.it">info@ilfilocorto.it</a><a href="privacy.html">Informativa privacy</a><a href="crediti.html">Crediti delle immagini</a></div>
+</div>
+<div class="fine"><span>Un progetto <a href="https://sicurofood.com" rel="noopener">SicuroFood</a></span><span>© 2026 Filo Corto</span></div>
+</div></footer>
+<script>(function(){var t=document.querySelector(".t2"),b=t&&t.querySelector(".apri");if(b){var chiudi=function(){t.classList.remove("aperto");b.setAttribute("aria-expanded","false")};b.addEventListener("click",function(){b.setAttribute("aria-expanded",t.classList.toggle("aperto")?"true":"false")});t.querySelectorAll(".menu a").forEach(function(a){a.addEventListener("click",chiudi)});document.addEventListener("keydown",function(e){if(e.key==="Escape")chiudi()})}if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var el=document.querySelectorAll(".porta2,.tessera,ol.passi li,.fili>div,.elenco-guide a,.modulo,.riquadro,.manifesto p,.tappe,.gettoni,.testa,.pilastri>div,.carta-s,.passi-h>div,.cat,.foto,.diverso,.passaporto,.carta-menu,.carta-p,.copertina,.foto-p img,.oro");var o=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});el.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");o.observe(x)}})})();document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href"),v=/#candidati$/.test(h)?"candidati":/#richiesta$/.test(h)?"cucina":/^https:\/\/wa\.me\//.test(h)?"whatsapp":"";if(v)try{navigator.sendBeacon(""+"conta.php?p=clic-"+v)}catch(x){}});</script></body>
+</html>
