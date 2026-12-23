@@ -12,18 +12,18 @@
     if (!w.length) return null;
     return D.voci.map(function (v) {
       var a = semplice(v[1] + ' ' + (D.nomi[v[3]] || '') + ' ' + v[0]), b = semplice(v[2]);
-      return { v: v, n: (/^cosa-seminare/.test(v[0]) && !/semin|orto|piantar/.test(semplice(t)) ? 0.5 : MESI.some(function (m) { return semplice(t).indexOf(m) >= 0 && v[0].indexOf(m) > 0 }) ? 3 : 1) * w.reduce(function (s, x) { return s + (a.indexOf(x) >= 0 ? 3 : b.indexOf(x) >= 0 ? 1 : 0) }, 0) };
-    }).filter(function (x) { return x.n }).sort(function (a, b) { return b.n - a.n }).slice(0, 6);
+      return { v: v, n: (/^cosa-piantare/.test(v[0]) && !/semin|orto|piantar/.test(semplice(t)) ? 0.5 : MESI.some(function (m) { return semplice(t).indexOf(m) >= 0 && v[0].indexOf(m) > 0 }) ? 3 : 1) * w.reduce(function (s, x) { return s + (a.indexOf(x) >= 0 ? 3 : b.indexOf(x) >= 0 ? 1 : 0) }, 0) };
+    }).filter(function (x) { return x.n }).sort(function (a, b) { var q = semplice(t).trim(); return b.n - a.n || (semplice(b.v[1]).indexOf(q + ',') === 0) - (semplice(a.v[1]).indexOf(q + ',') === 0) }).slice(0, 6);
   }
   var campo = $('#sv-cerca'), lista = $('.sv-trovati'), nota = $('.sv-nota');
   campo.addEventListener('input', function () {
-    var r = cerca(campo.value); lista.textContent = ''; nota.textContent = r && !r.length ? 'Non c’è ancora. Prova con la pianta, per esempio «limone».' : '';
+    var r = cerca(campo.value); lista.textContent = ''; nota.textContent = r && !r.length ? 'Non c’è ancora. Prova con una parola sola, per esempio «limone» o «afidi».' : '';
     (r || []).forEach(function (x) { var li = el('li'), a = el('a', x.v[1]); a.href = x.v[0]; li.appendChild(a); lista.appendChild(li) });
   });
   campo.addEventListener('keydown', function (e) { var a = lista.querySelector('a'); if (e.key === 'Enter' && a) location.href = a.href });
 
   // il tasto delle semine porta al mese in corso
-  var S = $('#sv-semina'); S.href = 'cosa-seminare-a-' + MESI[mese] + '.html'; S.querySelector('b').textContent = 'Cosa seminare ' + D.a[mese];
+  var S = $('#sv-semina'); S.href = 'cosa-piantare-a-' + MESI[mese] + '.html'; S.querySelector('b').textContent = 'Cosa piantare ' + D.a[mese];
 
   // filtro per pianta
   var filtri = $('.sv-filtri'); filtri.hidden = false;

@@ -224,7 +224,7 @@ def potature(salta=''):
 def nota_semine():
     """Le semine dell'orto nella ricerca: «quando seminare le carote» porta al mese giusto."""
     import semine
-    return [('cosa-seminare.html', 'Cosa seminare, mese per mese', ' '.join(semine.ORTO), '', [])] + [(semine.file_mese(m), f'Cosa seminare {a}', 'semina orto ' + ' '.join(n for n, v in semine.ORTO.items() if m in v[1]), '', []) for m, a in enumerate(semine.A)]
+    return [('cosa-piantare.html', 'Cosa piantare e seminare, mese per mese', ' '.join(semine.ORTO), '', [])] + [(semine.file_mese(m), f'Cosa piantare {a}', 'semina seminare orto ' + ' '.join(n for n, v in semine.ORTO.items() if m in v[1]), '', []) for m, a in enumerate(semine.A)]
 
 
 def tutte():
@@ -242,21 +242,22 @@ def pagina_ricerca():
     giro = [c[i] for i in range(max(map(len, con))) for c in con if i < len(c)]
     senza = ''.join(f'<li><a href="{file_sintomo(k, s)}">{h(s["titolo"])}</a></li>' for k, p in PIANTE.items() for s in p['sintomi'] if nome_sintomo(k, s) not in FOTO)
     filtri = '<div class="sv-filtri" hidden><button type="button" aria-pressed="true" data-k="">Tutte</button>' + ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{p["nome"]}</button>' for k, p in PIANTE.items()) + '</div>'
-    dati = {'voci': [list(v) for v in tutte() + nota_semine()], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
+    dati = {'voci': [list(v) for v in tutte() + __import__('domande_verdi').voci() + nota_semine()], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
             'gioco': [[nome_sintomo(k, trova(k, i)) if nome_sintomo(k, trova(k, i)) in FOTO else k, d, r, g, trova(k, i)['cause'][0][2]] for k, i, d, r, g in GIOCO]}
     blocco = json.dumps(dati, ensure_ascii=False).replace('<', '\\u003c')
     return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>{NOME}</h1></div>'
-            '<div class="sv-cerca"><p class="grande">La tua pianta sta male? Guarda le foto, trova la tua e leggi cosa fare.</p>'
-            '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
+            '<div class="sv-cerca"><p class="grande">Scrivi la pianta e cosa le succede. Ti diciamo perché e come curarla.</p>'
+            '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="Es. limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
             '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button><span></span></p></div></div></div>'
+            '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a></nav>'
             + strisce() +
-            f'<div class="wrap sv-c"><section><h2>Quale somiglia alla tua?</h2>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section>'
-            '<a class="sv-semina" id="sv-semina" href="cosa-seminare.html"><b>Cosa seminare</b><span>Venticinque ortaggi, mese per mese.</span><i aria-hidden="true">→</i></a></div>'
+            f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa succede alla tua pianta?</h2><p class="grande">Tocca la foto che le somiglia di più.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section>'
+            f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Cinque piante in difficoltà, un minuto di tempo.</p><button class="btn" type="button">Gioca</button></div></section>'
             '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
             + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
-            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=2" defer></script>' + conta('index'))
+            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=3" defer></script>' + conta('index'))
 
 
 def app_json():

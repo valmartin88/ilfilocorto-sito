@@ -24,9 +24,10 @@ import qr  # noqa: E402
 import tipici  # noqa: E402
 import piante  # noqa: E402
 import semine  # noqa: E402
+import domande_verdi  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '33'
+CSS_V = '34'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -440,7 +441,7 @@ def filo_verde():
         testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png"', 1) if nome == 'index.html' else testo
         (cartella / nome).write_text(testo, encoding='utf-8')
 
-    scrivi('index.html', 'Filo Verde: malattie delle piante, foto e rimedi', 'Foglie gialle, macchie, rami secchi: guarda le foto, trova la tua pianta e leggi cosa fare. Limone, basilico, pomodoro, olivo, vite, zucchina e rosmarino.', piante.pagina_ricerca(), [])
+    scrivi('index.html', 'Filo Verde: cura delle piante, potature e orto', 'Scrivi la pianta e cosa le succede: foglie gialle, macchie, insetti. Leggi perché e come curarla, quando potare e cosa piantare nell’orto mese per mese.', piante.pagina_ricerca(), [])
     for k, p in piante.PIANTE.items():
         qui = (p['nome'], URL + base + k + '.html')
         scrivi(k + '.html', f'{p["nome"]}: malattie, cura e calendario', f'{p["nome"]}: ' + ', '.join(s['breve'].lower() for s in p['sintomi']) + '. Cosa può essere, cosa fare e il calendario dei lavori mese per mese.', piante.pagina_pianta(k), [qui], k)
@@ -451,14 +452,19 @@ def filo_verde():
         if k in piante.POTATURA:
             d, f = piante.POTATURA[k], piante.file_potatura(k)
             scrivi(f, d['h1'] + ' e come si fa', d['desc'], piante.pagina_potatura(k), [qui, (d['h1'], URL + base + f)], k)
-    anno = ('Cosa seminare', URL + base + 'cosa-seminare.html')
-    scrivi('cosa-seminare.html', 'Cosa seminare nell’orto: calendario mese per mese', 'Il calendario delle semine per 25 ortaggi: cosa seminare in terra, cosa tenere al riparo e cosa trapiantare, da gennaio a dicembre.', semine.pagina_anno(), [anno])
+    anno = ('Cosa piantare', URL + base + 'cosa-piantare.html')
+    scrivi('cosa-piantare.html', 'Cosa piantare e seminare nell’orto, mese per mese', 'Il calendario delle semine per 25 ortaggi: cosa seminare in terra, cosa tenere al riparo e cosa trapiantare, da gennaio a dicembre.', semine.pagina_anno(), [anno])
     for m, a in enumerate(semine.A):
         in_terra = ', '.join(x.lower() for x in (semine.quali(m, 1) or semine.quali(m, 0))[:5])
-        scrivi(semine.file_mese(m), f'Cosa seminare {a} nell’orto', f'Cosa seminare {a}: {in_terra} e altro. In terra, al riparo o da trapiantare, con le distanze e i consigli per ogni ortaggio.',
-               semine.pagina_mese(m), [anno, (f'Cosa seminare {a}', URL + base + semine.file_mese(m))])
+        scrivi(semine.file_mese(m), f'Cosa piantare e seminare {a} nell’orto', f'Cosa piantare {a}: {in_terra} e altro. In terra, al riparo o da trapiantare, con le distanze e i consigli per ogni ortaggio.',
+               semine.pagina_mese(m), [anno, (f'Cosa piantare {a}', URL + base + semine.file_mese(m))])
+    scrivi('quando-potare.html', 'Quando potare: calendario pianta per pianta', 'Quando potare rose, ortensie, limone, olivo, melograno, fico, vite, rosmarino e lavanda. La tabella dei mesi e, per ogni pianta, dove tagliare.', domande_verdi.pagina_potare(), [('Quando potare', URL + base + 'quando-potare.html')], 'rosmarino')
+    scrivi('foglie-gialle.html', 'Foglie gialle: perché succede e cosa fare', 'Troppa acqua, poco ferro, poco nutrimento o un insetto: come capire perché le foglie diventano gialle, su limone, basilico, vite, orchidea e altre piante.', domande_verdi.pagina_gialle(), [('Foglie gialle', URL + base + 'foglie-gialle.html')], 'limone-foglie-gialle')
+    for f, g in domande_verdi.GUIDE.items():
+        prima = [('Quando potare', URL + base + 'quando-potare.html')] if g['gruppo'] == 'potature' else []
+        scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
-    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-seminare.html'} | {semine.file_mese(m) for m in range(12)})
+    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html'} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 
 
 # ---------- Controlli prima di pubblicare ----------

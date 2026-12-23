@@ -45,12 +45,12 @@ APRE = {   # una frase per il mese
     8: 'Il secondo inizio dell’orto. La terra è ancora calda e le piantine attecchiscono bene.', 9: 'Tornano aglio, fave e piselli, che passano l’inverno in terra.',
     10: 'Poche semine, ma buone: quello che metti adesso lo mangi in primavera.', 11: 'L’orto riposa. Aglio, fave e piselli si possono ancora seminare dove la terra non gela.'}
 A = ['a gennaio', 'a febbraio', 'a marzo', 'ad aprile', 'a maggio', 'a giugno', 'a luglio', 'ad agosto', 'a settembre', 'a ottobre', 'a novembre', 'a dicembre']
-TITOLI = (('In terra', 1), ('Al riparo', 0), ('Da trapiantare', 2))
+TITOLI = (('Da seminare in terra', 1), ('Da seminare al riparo', 0), ('Da trapiantare', 2))
 h = piante.h
 
 
 def file_mese(m):
-    return f'cosa-seminare-a-{piante.MESI[m]}.html'
+    return f'cosa-piantare-a-{piante.MESI[m]}.html'
 
 
 def quali(m, modo):
@@ -78,11 +78,13 @@ def pagina_mese(m):
             colonne += f'<section><h2>{t}</h2>' + ''.join(f'<div class="sv-seme"><b>{n}</b><span>{h(ORTO[n][3])}</span></div>' for n in q) + '</section>'
     lavori = ''.join(f'<a href="{piante.dove_domanda(k, d)}"><b>{h(d["titolo"])}</b><span>{h(d["testo"].split(". ")[0].rstrip("."))}</span></a>'
                      for k, p in piante.PIANTE.items() for d in p['domande'] if m in d['mesi'] and d['id'] not in ('innaffiare', 'seminare') and len(d['mesi']) < 12)
+    import domande_verdi
+    lavori += ''.join(f'<a href="{f}.html"><b>{h(g["h1"])}</b><span>{h(g["breve"].split(". ")[0].rstrip("."))}</span></a>' for f, g in domande_verdi.GUIDE.items() if m in g['mesi'])
     dopo = (m + 1) % 12
-    return (capo(f'<a href="./">{piante.NOME}</a> / <a href="cosa-seminare.html">Cosa seminare</a> / {piante.MESI[m].capitalize()}', f'Cosa seminare {A[m]}', APRE[m], m)
-            + f'<div class="wrap sv-c"><div class="sv-semi">{colonne}</div>' + piante.invia(f'Cosa seminare {A[m]}', file_mese(m))
+    return (capo(f'<a href="./">{piante.NOME}</a> / <a href="cosa-piantare.html">Cosa piantare</a> / {piante.MESI[m].capitalize()}', f'Cosa piantare {A[m]}', APRE[m], m)
+            + f'<div class="wrap sv-c"><div class="sv-semi">{colonne}</div>' + piante.invia(f'Cosa piantare {A[m]}', file_mese(m))
             + (f'<section><h2>Gli altri lavori di {piante.MESI[m]}</h2><div class="sv-pota">{lavori}</div></section>' if lavori else '')
-            + f'<section class="sv-dopo"><a href="{file_mese(dopo)}"><span>Il mese dopo</span><b>Cosa seminare {A[dopo]} →</b></a></section>' + piante.INVITO + fonti() + '</div>' + piante.conta(file_mese(m)[:-5]))
+            + f'<section class="sv-dopo"><a href="{file_mese(dopo)}"><span>Il mese dopo</span><b>Cosa piantare {A[dopo]} →</b></a></section>' + piante.INVITO + fonti() + '</div>' + piante.conta(file_mese(m)[:-5]))
 
 
 def pagina_anno():
@@ -94,7 +96,7 @@ def pagina_anno():
             cl = 'sv-1' if m in v[1] else 'sv-2' if m in v[2] else 'sv-0' if m in v[0] else ''
             celle += f'<td{f" class={cl}" if cl else ""}><span class="sv-solo">{", ".join(modi) or "no"}</span></td>'
         righe += f'<tr><th scope="row">{n}</th>{celle}</tr>'
-    return (capo(f'<a href="./">{piante.NOME}</a> / Cosa seminare', 'Cosa seminare', 'Venticinque ortaggi, mese per mese. Scegli il mese e trovi cosa mettere in terra, cosa tenere al riparo e cosa trapiantare.')
+    return (capo(f'<a href="./">{piante.NOME}</a> / Cosa piantare', 'Cosa piantare', 'Venticinque ortaggi, mese per mese. Scegli il mese e trovi cosa seminare in terra, cosa tenere al riparo e cosa trapiantare.')
             + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><p class="sv-leg"><span class="sv-1">in terra</span><span class="sv-0">al riparo</span><span class="sv-2">trapianto</span></p>'
             '<div class="sv-tab"><table><thead><tr><td></td>' + ''.join(f'<th scope="col"><abbr title="{x}">{x[0].upper()}</abbr></th>' for x in piante.MESI) + f'</tr></thead><tbody>{righe}</tbody></table></div></section>'
-            + piante.INVITO + fonti() + '</div>' + piante.strisce() + piante.conta('cosa-seminare'))
+            + piante.INVITO + fonti() + '</div>' + piante.strisce() + piante.conta('cosa-piantare'))
