@@ -275,7 +275,7 @@ const striscia=()=>{const l=oreM();if(!l||l.length<12)return'';const G=[...new S
 const thi=(c,u)=>{const f=1.8*c+32;return f-(.55-.0055*u)*(f-58)};
 const caldo=()=>{const l=(oreM()||[]).slice(0,24).filter(x=>x.u!=null);if(!l.length)return null;const v=l.map(x=>[thi(x.c,x.u),x]),m=v.reduce((a,b)=>b[0]>a[0]?b:a),o=v.filter(x=>x[0]>=72);return{max:Math.round(m[0]),ore:o.length,da:o[0]?.[1].t}};
 const met=()=>S.es?MET[S.st||stag]:S.mio&&(S.mio.auto?Date.now()-S.mio.quando<1296e5:gior(S.mio.data)<=3)?{...S.mio,pp:S.mio.auto?pio():S.mio.pp,me:MES,et:eto(S.mio.min,S.mio.max)}:null,mese=()=>S.es&&S.st?MET[S.st].me:MES;
-const sup=c=>mq(c)>=1e4?num(mq(c)/1e4,2)+' ha':num(mq(c))+' m²';
+const sup=c=>mq(c)>=1e4?num(mq(c)/1e4,2)+'\u00a0ha':num(mq(c))+'\u00a0m²';
 const link=k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`;
 const manca=r=>{if(r.tipo!=='trattamento')return[];const m=[];if(!r.prodotto)m.push('prodotto');if(!r.aut)m.push('numero di registrazione');if(!r.dose)m.push('dose');if(!r.avv)m.push('avversità');if(!r.oper)m.push('operatore');if(!r.car&&r.car!==0||r.car==='')m.push('giorni di carenza');return m};
 const libera=c=>{let u=null;S.reg.filter(r=>r.campo===c.id&&r.tipo==='trattamento'&&r.car).forEach(r=>{const l=r.car-gior(r.data);if(l>0&&(!u||l>u.g))u={g:l,r}});return u};
