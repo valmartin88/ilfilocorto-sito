@@ -187,7 +187,7 @@ def ponte(k):
 
 
 # in fondo a ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono
-PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Metti Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
+PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png?v=2" alt="" width="56" height="56" loading="lazy"><span><b>Metti Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
 
 
 def conta(voce):
@@ -274,7 +274,7 @@ def pagina_ricerca():
             f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Un gioco da un minuto: cinque piante che stanno male, scegli tu cosa fare.</p><button class="btn" type="button">Gioca</button></div></section>'
-            '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
+            '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png?v=2" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
             '<div class="sv-passi"><div><h3>Android</h3><ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home» o «Installa app».</li></ol></div>'
             '<div id="sv-ios"><h3>iPhone e iPad</h3><ol><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, il quadrato con la freccia in su.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol></div></div></div></section>'
             '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
@@ -285,4 +285,4 @@ def pagina_ricerca():
 def app_json():
     return json.dumps({'name': 'Filo Verde, le piante di casa e dell’orto', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
                        'description': 'Sintomi, cause e rimedi per le piante di casa e dell’orto.',
-                       'icons': [{'src': 'icona-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'
+                       'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'

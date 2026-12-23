@@ -440,7 +440,7 @@ def filo_verde():
         testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
         # qui si arriva per una pianta: il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo
         testo = testo.replace('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca">Cerca una pianta</a>', 1)
-        testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png"', 1) if nome == 'index.html' else testo
+        testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1) if nome == 'index.html' else testo
         (cartella / nome).write_text(testo, encoding='utf-8')
 
     scrivi('index.html', 'Filo Verde: cura delle piante, potature e orto', 'Scrivi la pianta e cosa le succede: foglie gialle, macchie, insetti. Leggi perché e come curarla, quando potare e cosa piantare nell’orto mese per mese.', piante.pagina_ricerca(), [])
