@@ -39,15 +39,17 @@
       a.onchange = d.onchange = conta
     },
     trattare() {
-      const ok = (l, i) => { const x = l[i], q = new Date(x.t).getHours(); return q >= 5 && q < 20 && x.v < 12 && x.c >= 5 && x.c <= 28 && l.slice(i, i + 5).reduce((a, y) => a + y.p, 0) < .2 };
+      let qui = [42, 12.5]; // al buio non si tratta: il sole deve essere sopra l'orizzonte all'inizio e alla fine dell'ora
+      const sole = (t, la, lo) => {const q=new Date(t),g=(q-new Date(q.getFullYear(),0,0))/864e5,B=2*Math.PI*(g-81)/364,d=.409*Math.sin(2*Math.PI*g/365-1.39),H=((q.getUTCHours()+q.getUTCMinutes()/60+lo/15+(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60)-12)*Math.PI/12,f=la*Math.PI/180;return Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H)>-.0145}, luce = t => sole(t, ...qui) && sole(t + 36e5, ...qui);
+      const ok = (l, i) => { const x = l[i], q = new Date(x.t).getHours(); return q >= 5 && q < 20 && luce(x.t) && x.v < 12 && x.c >= 5 && x.c <= 28 && l.slice(i, i + 5).reduce((a, y) => a + y.p, 0) < .2 };
       tasto.onclick = () => posizione(async (la, lo) => {
-        const l = await meteo(la, lo), f = []; if (l.length < 6) throw 0;
+        qui = [la, lo]; const l = await meteo(la, lo), f = []; if (l.length < 6) throw 0;
         l.forEach((x, i) => { if (!ok(l, i)) return; const u = f[f.length - 1]; u && u.b === x.t ? u.b = x.t + 36e5 : f.push({ a: x.t, b: x.t + 36e5 }) });
         const F = f.filter(x => x.b - x.a >= 72e5 && x.b > Date.now() + 36e5), o = t => new Date(t).getHours() || 24, dico = x => x.a <= Date.now() ? `Adesso, fino alle ${o(x.b)}` : `${quale(x.a).replace(/^./, y => y.toUpperCase())}, dalle ${o(x.a)} alle ${o(x.b)}`;
         const G = [...new Set(l.map(x => chiave(x.t)))].slice(0, 2);
         const st = `<div class="sv-ore" aria-hidden="true">${G.map(g => `<div><b>${quale(l.find(x => chiave(x.t) === g).t).replace(/^./, y => y.toUpperCase())}</b>${[...Array(15)].map((_, k) => { const i = l.findIndex(x => chiave(x.t) === g && new Date(x.t).getHours() === k + 5); return `<i class="${i < 0 ? '' : ok(l, i) ? 'si' : 'no'}"></i>` }).join('')}</div>`).join('')}<div><b></b>${[...Array(15)].map((_, k) => `<span>${k % 3 === 1 ? k + 5 : ''}</span>`).join('')}</div></div>`;
         const P = l.reduce((a, x) => a + x.p, 0);
-        dire((F.length ? `<b class="sv-gr">${dico(F[0])}</b><p>${F.length > 1 ? `Poi ${dico(F[1]).toLowerCase()}. ` : ''}Poco vento e niente pioggia nelle 4 ore dopo.${P >= 5 ? ` In due giorni sono però previsti ${Math.round(P)} mm: guarda in etichetta quanto il prodotto resiste alla pioggia.` : ''}</p>` : '<b class="sv-gr">Nei prossimi due giorni no</b><p>Troppo vento, pioggia o temperatura fuori misura. Riguarda domani.</p>') + st + FONTE, F.length ? 'si' : 'no')
+        dire((F.length ? `<b class="sv-gr">${dico(F[0])}</b><p>${F.length > 1 ? `Poi ${dico(F[1]).toLowerCase()}. ` : ''}Con la luce, poco vento e niente pioggia nelle 4 ore dopo.${P >= 5 ? ` In due giorni sono però previsti ${Math.round(P)} mm: guarda in etichetta quanto il prodotto resiste alla pioggia.` : ''}</p>` : '<b class="sv-gr">Nei prossimi due giorni no</b><p>Troppo vento, pioggia o temperatura fuori misura. Riguarda domani.</p>') + st + FONTE, F.length ? 'si' : 'no')
       })
     },
     caldo() {
