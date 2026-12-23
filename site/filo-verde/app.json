@@ -29,6 +29,47 @@
    "src": "icona-512.png?v=2",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "icona-piena-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "categories": [
+  "lifestyle",
+  "productivity",
+  "business"
+ ],
+ "screenshots": [
+  {
+   "src": "foto/app-piante.jpg",
+   "sizes": "585x1140",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Scrivi la pianta e cosa le succede"
+  },
+  {
+   "src": "foto/app-sintomo.jpg",
+   "sizes": "585x1140",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Leggi perché e cosa fare"
+  },
+  {
+   "src": "foto/pro-domande.jpg",
+   "sizes": "585x1140",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La mia azienda: cosa fare oggi"
+  },
+  {
+   "src": "foto/pro-campi.jpg",
+   "sizes": "585x1140",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Campi e animali, visti dal satellite"
   }
  ]
 }

@@ -10,6 +10,8 @@ from urllib.parse import quote
 
 CARTELLA = 'filo-verde/'
 NOME = 'Filo Verde'
+USCITA = '2026-12-23'      # prima pubblicazione
+AGGIORNATA = '2026-12-23'  # ultima revisione dei testi: la leggono Google (dateModified) e la mappa del sito
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 _D = json.loads((pathlib.Path(__file__).parent / 'piante.json').read_text(encoding='utf-8'))
 PIANTE = _D['piante']
@@ -281,7 +283,7 @@ def pagina_pro():
            ('Funziona nei campi senza rete?', 'Sì. Senza rete mancano solo il meteo nuovo e le immagini dal satellite.'),
            ('Manda il registro agli enti?', 'No. Ti prepara i dati in ordine, da stampare o da dare al tuo CAA, che ti dice come trasmetterli.'),
            ('Sostituisce il tecnico?', 'No. Ti aiuta a riconoscere un problema in tempo. Per i trattamenti contano l’etichetta e il tuo tecnico, per gli animali la ricetta e il veterinario.')]
-    return ('<div class="sv-pro sv-pro-t"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + NOME + '</a> / Pro</p><h1>Filo Verde Pro</h1><p class="grande">La tua azienda agricola sul telefono: campi, animali, satellite, registro e conti.</p>'
+    return ('<div class="sv-pro sv-pro-t"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + NOME + '</a> / Pro</p><h1>Filo Verde Pro</h1><p class="grande">L’app per agricoltori e allevatori: campi, animali, satellite, registro e conti.</p>'
             f'<p class="sv-due-b"><a class="btn" href="{prova}">Chiedi la prova gratuita</a><a href="azienda/">Aprila con un’azienda di esempio</a></p></div>' + telefono('pro-domande', 'La pagina Oggi: si può trattare, raccogliere, dare acqua?', False) + '</div></div>'
             '<div class="wrap sv-c"><section class="sv-cause"><h2>Tu chiedi, lei risponde</h2>' + ''.join(f'<article><p class="sv-se">{a}</p><div><p>{b}</p></div></article>' for a, b in fa) + '</section>'
             '<section class="sv-schermi"><figure>' + telefono('pro-campi', 'I campi e gli animali con il loro stato: tutto bene o da guardare') + '<figcaption><b>Campi e animali</b>A colpo d’occhio, visti dal satellite.</figcaption></figure><figure>'
@@ -324,4 +326,9 @@ def app_json():
     return json.dumps({'id': '/filo-verde/', 'name': 'Filo Verde', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './?app', 'scope': './', 'display': 'standalone', 'background_color': '#e8f0ea', 'theme_color': '#e8f0ea',
                        'description': 'Cura le piante di casa e dell’orto, e tieni sul telefono campi e animali della tua azienda.',
                        'shortcuts': [{'name': 'La mia azienda', 'url': 'azienda/'}, {'name': 'Cerca una pianta', 'url': './#sv-cerca'}],
-                       'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n'
+                       'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'},
+                                 {'src': 'icona-piena-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+                       # le vede chi tocca «Installa» su Android, come nella scheda di un negozio di app
+                       'categories': ['lifestyle', 'productivity', 'business'],
+                       'screenshots': [{'src': f'foto/{f}.jpg', 'sizes': '585x1140', 'type': 'image/jpeg', 'form_factor': 'narrow', 'label': n} for f, n in (
+                           ('app-piante', 'Scrivi la pianta e cosa le succede'), ('app-sintomo', 'Leggi perché e cosa fare'), ('pro-domande', 'La mia azienda: cosa fare oggi'), ('pro-campi', 'Campi e animali, visti dal satellite'))]}, ensure_ascii=False, indent=1) + '\n'
