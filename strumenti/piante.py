@@ -286,7 +286,7 @@ def pagina_pro():
           ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1),
           ('«Arriva un controllo»', 'Stampi tutti i trattamenti in ordine, su un foglio.', 1)]
     dom = [('Devo registrarmi?', 'No. Apri «La mia azienda», scrivi il nome del campo o degli animali e cominci.'),
-           ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie e registro. Il primo mese è aperta anche la Pro. Poi satellite, soldi e stampa per i controlli si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
+           ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie e registro. Il primo mese è aperta anche la Pro. Poi satellite, soldi, costo al chilo, vendite e stampa per i controlli si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
            ('Non sono pratico di telefoni: ce la faccio?', 'Sì. Tocchi un tasto e dici cosa hai fatto, l’app scrive al posto tuo. Per vedere come si usa c’è la <a href="azienda/#demo">demo di un minuto</a>.'),
            ('Devo scaricare un’altra app?', 'No, è sempre Filo Verde. In alto passi da «Piante» a «La mia azienda».'),
            ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Puoi scaricarli quando vuoi e portarli su un altro.'),
@@ -298,7 +298,7 @@ def pagina_pro():
             '<p class="sv-due-b"><a class="btn" href="azienda/">Comincia gratis</a><a href="azienda/#demo">Guarda la demo, un minuto</a></p></div>' + telefono('pro-oggi', 'La pagina Oggi: la cosa più importante e il tasto per dire cosa hai fatto', False) + '</div></div>'
             '<div class="wrap sv-c"><section class="sv-cause"><h2>Gratis, per sempre</h2>' + lista(0) + '</section>'
             '<section class="sv-cause"><h2>Con la Pro, aperta il primo mese</h2>' + lista(1) + '</section>'
-            '<section class="sv-schermi"><figure>' + telefono('pro-azienda', 'I campi e gli animali con il loro stato: tutto bene o da guardare') + '<figcaption><b>Campi e animali</b>A colpo d’occhio chi sta bene e chi no.</figcaption></figure><figure>'
+            '<section class="sv-schermi"><figure>' + telefono('pro-azienda', 'I campi, ognuno con raccolta, acqua e vigore') + '<figcaption><b>I tuoi campi</b>Per ognuno: se puoi raccogliere, l’acqua e come sta dal satellite.</figcaption></figure><figure>'
             + telefono('pro-soldi', 'La pagina Soldi: guadagno, incassato e costi') + '<figcaption><b>Soldi, nella Pro</b>Quanto resta davvero. I numeri qui sono di esempio.</figcaption></figure></section>'
             '<section><h2>Prima di cominciare</h2>' + ''.join(f'<details class="sv-dd"><summary>{a}</summary><p>{b}</p></details>' for a, b in dom) + '</section>'
             '<section class="sv-invito"><div><h2>Comincia con un campo</h2><p>Scrivi il nome e cosa ci coltivi. Bastano due minuti.</p></div><a class="btn" href="azienda/">Comincia gratis</a></section></div>' + conta(PRO[:-5]))
@@ -380,4 +380,4 @@ def app_json():
                        # le vede chi tocca «Installa» su Android, come nella scheda di un negozio di app
                        'categories': ['lifestyle', 'productivity', 'business'],
                        'screenshots': [{'src': f'foto/{f}.jpg', 'sizes': '585x1140', 'type': 'image/jpeg', 'form_factor': 'narrow', 'label': n} for f, n in (
-                           ('app-piante', 'Scrivi la pianta e cosa le succede'), ('app-sintomo', 'Leggi perché e cosa fare'), ('pro-oggi', 'La mia azienda: cosa fare oggi'), ('pro-azienda', 'Campi e animali, come stanno'))]}, ensure_ascii=False, indent=1) + '\n'
+                           ('app-piante', 'Scrivi la pianta e cosa le succede'), ('app-sintomo', 'Leggi perché e cosa fare'), ('pro-oggi', 'La mia azienda: cosa fare oggi'), ('pro-azienda', 'I tuoi campi, uno per uno'))]}, ensure_ascii=False, indent=1) + '\n'
