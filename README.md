@@ -10,6 +10,8 @@ Rete di piccoli produttori per ristoranti, bar e hotel. Solo materie prime itali
 - `src/guide/` – guide per i produttori. `src/territori/` – le zone del Lazio. `src/cucine/` – i prodotti del Lazio per chi cucina.
 - `src/produttori/` – le pagine dei produttori della rete (vedi sotto).
 - `build.py` – un solo comando: riscrive le pagine principali, costruisce `site/`, la sitemap, i QR, e controlla collegamenti e parole vietate.
+- `strumenti/piante.py` e `piante.json` – «Filo Verde» (/filo-verde/), l'app gratis sulle piante: 38 pagine, foto in `site/filo-verde/foto/`
+  (autori nella tabella `FOTO`), ricerca e gioco in `app.js`, uso senza rete in `sw.js`. Collegata solo dal piede (scelta di Val).
 - `strumenti/qr.py` – genera i codici QR senza librerie esterne.
 - `site/` – i file che il server copia sopra `public_html`. `site/foto.php` serve le foto della cartella `site/foto/` (o un disegno, dove la foto manca);
   `site/invia.php` riceve i moduli.
