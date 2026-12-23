@@ -1,5 +1,5 @@
 // Tiene da parte le pagine già viste: senza rete si riaprono. Con la rete si legge sempre la versione nuova.
-var CASSA = 'salva-1';
+var CASSA = 'salva-2';
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CASSA).then(function (c) { return c.add('./') })) });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('salva-') === 0 && x !== CASSA }).map(function (x) { return caches.delete(x) })) }).then(function () { return self.clients.claim() }));

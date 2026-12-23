@@ -11,8 +11,8 @@
     var w = semplice(t).split(/[^a-z]+/).filter(function (x) { return x.length > 2 && VUOTE.indexOf(x) < 0 }).map(function (x) { return x.length > 4 ? x.slice(0, -1) : x });
     if (!w.length) return null;
     return D.voci.map(function (v) {
-      var a = semplice(v[1] + ' ' + D.nomi[v[3]] + ' ' + v[0]), b = semplice(v[2]);
-      return { v: v, n: w.reduce(function (s, x) { return s + (a.indexOf(x) >= 0 ? 3 : b.indexOf(x) >= 0 ? 1 : 0) }, 0) };
+      var a = semplice(v[1] + ' ' + (D.nomi[v[3]] || '') + ' ' + v[0]), b = semplice(v[2]);
+      return { v: v, n: (/^cosa-seminare/.test(v[0]) && !/semin|orto|piantar/.test(semplice(t)) ? 0.5 : MESI.some(function (m) { return semplice(t).indexOf(m) >= 0 && v[0].indexOf(m) > 0 }) ? 3 : 1) * w.reduce(function (s, x) { return s + (a.indexOf(x) >= 0 ? 3 : b.indexOf(x) >= 0 ? 1 : 0) }, 0) };
     }).filter(function (x) { return x.n }).sort(function (a, b) { return b.n - a.n }).slice(0, 6);
   }
   var campo = $('#sv-cerca'), lista = $('.sv-trovati'), nota = $('.sv-nota');
@@ -21,6 +21,9 @@
     (r || []).forEach(function (x) { var li = el('li'), a = el('a', x.v[1]); a.href = x.v[0]; li.appendChild(a); lista.appendChild(li) });
   });
   campo.addEventListener('keydown', function (e) { var a = lista.querySelector('a'); if (e.key === 'Enter' && a) location.href = a.href });
+
+  // il tasto delle semine porta al mese in corso
+  var S = $('#sv-semina'); S.href = 'cosa-seminare-a-' + MESI[mese] + '.html'; S.querySelector('b').textContent = 'Cosa seminare ' + D.a[mese];
 
   // filtro per pianta
   var filtri = $('.sv-filtri'); filtri.hidden = false;
@@ -33,7 +36,7 @@
   // cosa fare questo mese, per tutte le piante o solo per le proprie
   var mie = []; try { mie = JSON.parse(localStorage.getItem('filocorto-piante') || '[]').filter(function (k) { return D.nomi[k] }) } catch (e) { mie = [] }
   function delMese(fuoco) {
-    var v = [], scelte = $('#sv-mie'), righe = $('#sv-fare'), a = MESI[mese]; $('#sv-adesso').textContent = 'Da fare ' + (/^[ao]/.test(a) ? 'ad ' : 'a ') + a;
+    var v = [], scelte = $('#sv-mie'), righe = $('#sv-fare'); $('#sv-adesso').textContent = 'Da fare ' + D.a[mese];
     scelte.hidden = false; scelte.textContent = ''; scelte.appendChild(el('small', 'Scegli le tue piante')); righe.textContent = '';
     Object.keys(D.nomi).forEach(function (k) {
       var b = el('button', D.nomi[k]); b.type = 'button'; b.setAttribute('aria-pressed', mie.indexOf(k) >= 0);
@@ -53,6 +56,20 @@
     if (!v.length) righe.appendChild(el('p', 'Per questo mese niente: si riposa.'));
   }
   delMese();
+
+  // promemoria: un file .ics con i lavori delle piante scelte, che tornano ogni anno. Lo legge il calendario del telefono, noi non salviamo niente.
+  var P = $('#sv-ics'); P.hidden = false;
+  P.addEventListener('click', function () {
+    var anno = new Date().getFullYear(), oggi = new Date().toISOString().slice(0, 10).replace(/-/g, ''), r = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Filo Corto//Filo Verde//IT', 'CALSCALE:GREGORIAN'];
+    D.voci.filter(function (v) { return v[4].length && (!mie.length || mie.indexOf(v[3]) >= 0) }).forEach(function (v) {
+      var inizio = v[4].filter(function (m) { return v[4].indexOf((m + 11) % 12) < 0 })[0]; if (inizio === undefined) inizio = v[4][0];
+      var g = (anno + (inizio < mese ? 1 : 0)) + ('0' + (inizio + 1)).slice(-2) + '01';
+      r.push('BEGIN:VEVENT', 'UID:' + v[0].replace(/[^a-z]/g, '-') + '@ilfilocorto.it', 'DTSTAMP:' + oggi + 'T080000Z', 'DTSTART;VALUE=DATE:' + g, 'RRULE:FREQ=YEARLY', 'SUMMARY:' + v[1].replace(/,/g, '\\,'),
+        'URL:https://ilfilocorto.it/filo-verde/' + v[0], 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Filo Verde', 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
+    });
+    r.push('END:VCALENDAR');
+    var a = el('a'); a.href = URL.createObjectURL(new Blob([r.join('\r\n') + '\r\n'], { type: 'text/calendar' })); a.download = 'filo-verde.ics'; document.body.appendChild(a); a.click(); a.remove();
+  });
 
   // gioco
   var G = $('#sv-gioco'), foto = G.querySelector('img'), testo = G.querySelector('div'), i = 0, salvate = 0;

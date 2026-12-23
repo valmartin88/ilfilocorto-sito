@@ -23,9 +23,10 @@ sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 import tipici  # noqa: E402
 import piante  # noqa: E402
+import semine  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '32'
+CSS_V = '33'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -450,8 +451,14 @@ def filo_verde():
         if k in piante.POTATURA:
             d, f = piante.POTATURA[k], piante.file_potatura(k)
             scrivi(f, d['h1'] + ' e come si fa', d['desc'], piante.pagina_potatura(k), [qui, (d['h1'], URL + base + f)], k)
+    anno = ('Cosa seminare', URL + base + 'cosa-seminare.html')
+    scrivi('cosa-seminare.html', 'Cosa seminare nell’orto: calendario mese per mese', 'Il calendario delle semine per 25 ortaggi: cosa seminare in terra, cosa tenere al riparo e cosa trapiantare, da gennaio a dicembre.', semine.pagina_anno(), [anno])
+    for m, a in enumerate(semine.A):
+        in_terra = ', '.join(x.lower() for x in (semine.quali(m, 1) or semine.quali(m, 0))[:5])
+        scrivi(semine.file_mese(m), f'Cosa seminare {a} nell’orto', f'Cosa seminare {a}: {in_terra} e altro. In terra, al riparo o da trapiantare, con le distanze e i consigli per ogni ortaggio.',
+               semine.pagina_mese(m), [anno, (f'Cosa seminare {a}', URL + base + semine.file_mese(m))])
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
-    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE})
+    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-seminare.html'} | {semine.file_mese(m) for m in range(12)})
 
 
 # ---------- Controlli prima di pubblicare ----------
