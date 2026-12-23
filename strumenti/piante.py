@@ -362,7 +362,7 @@ def apertura():
             "var m=d.querySelector('meta[name=\"theme-color\"]'),c=m&&m.content,s=d.createElement('style'),b=d.createElement('div'),x=0;"
             "s.textContent='" + stile + "';b.id='fv-apre';b.setAttribute('aria-hidden','true');b.innerHTML='" + disegno + "';if(m)m.content=V;d.head.appendChild(s);d.body.appendChild(b);"
             "function via(){if(x)return;x=1;if(m)m.content=c;b.className='via';setTimeout(function(){b.remove();s.remove()},560)}"
-            "function parti(){setTimeout(function(){d.readyState==='loading'?d.addEventListener('DOMContentLoaded',via):via()},1150)}"
+            "function parti(){setTimeout(function(){d.readyState==='loading'?d.addEventListener('readystatechange',via):via()},1150)}"
             "b.onclick=via;requestAnimationFrame(function(){requestAnimationFrame(parti)});setTimeout(via,4000)})()</script>")
 
 
