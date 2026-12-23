@@ -28,6 +28,7 @@
         if (!d.value) return; const [y, m, g] = d.value.split('-').map(Number), n = +a.value, q = new Date(y, m - 1, g + n), o = new Date(); o.setHours(0, 0, 0, 0);
         const m1 = Math.round((q - o) / 864e5), nome = a.options[a.selectedIndex].text.toLowerCase(), f = x => x.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }), da = new Date(q), al = new Date(q), s = n < 60 ? 2 : 7;
         da.setDate(q.getDate() - s); al.setDate(q.getDate() + s);
+        if (m1 < -60) return dire('<p>Con questa data il parto è già passato da tempo. Controlla il giorno della monta.</p>');
         dire(`<p>Nasce verso</p><b class="sv-gr">${giorno(q)}</b><p>${m1 > 0 ? `Mancano ${m1} giorni. ` : m1 === 0 ? 'È oggi. ' : `Sono passati ${-m1} giorni. `}È una media: tieniti pronto tra il ${f(da)} e il ${f(al)}.</p>${m1 > 0 ? '<p><button class="btn" type="button" id="cp-i">Mettilo nel calendario</button></p>' : ''}`, 'si');
         const b = $('#cp-i'); if (b) b.onclick = () => {
           const k = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}`, l = document.createElement('a');

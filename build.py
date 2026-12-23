@@ -556,6 +556,9 @@ def costruisci():
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt
     # per sapere se la copia automatica (minuto :17) ha portato online l'ultima versione.
+    # Filo Verde senza rete: la copia di scorta deve chiedere lo stesso foglio di stile delle pagine
+    sw = RADICE / 'site/filo-verde/sw.js'
+    sw.write_text(re.sub(r'style\.css\?v=\d+', f'style.css?v={CSS_V}', sw.read_text(encoding='utf-8')), encoding='utf-8')
     adesso = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     (RADICE / 'site/versione.txt').write_text(f'costruito {adesso}\n', encoding='utf-8')
 
