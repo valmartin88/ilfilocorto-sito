@@ -439,9 +439,22 @@ def filo_verde():
 
     def scrivi(nome, titolo, desc, corpo, passi, foto='limone'):
         testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
-        # qui si arriva per una pianta: il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo
-        testo = testo.replace('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca">Cerca una pianta</a>', 1)
-        testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1) if nome == 'index.html' else testo
+        # Filo Verde è una sola app: stessa testata in «Piante» (queste pagine) e in «La mia azienda» (azienda/, montata a parte).
+        # Il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo.
+        lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
+        due = ''.join(f'<a href="{u}"{" aria-current=true" if qui else ""}>{n}</a>' for u, n, qui in (('./', 'Piante', not lavoro), ('azienda/', 'La mia azienda', lavoro)))
+        due = '<div class="fv-due {}" role="navigation" aria-label="Le due parti di Filo Verde">' + due + '</div>'
+        for prima, dopo in (
+                ('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca" aria-label="Cerca una pianta"><span class="fv-l">Cerca una pianta</span><span class="fv-c">Cerca</span></a>'),
+                ('<header class="testata t2">', '<header class="testata t2 fv">'),
+                ('<a class="marchio" href="../" aria-label="Filo Corto, pagina iniziale">', '<a class="marchio" href="./" aria-label="Filo Verde, pagina iniziale">'),
+                ('<b>filo corto</b><small>Dal produttore alla cucina</small></span></a>', '<b>filo verde</b><small>di Filo Corto</small></span></a>' + due.format('su')),
+                ('</header>', '</header>' + due.format('giu')),
+                ('</head>', '<style>@view-transition{navigation:auto}</style>\n</head>')):
+            assert prima in testo, prima
+            testo = testo.replace(prima, dopo, 1)
+        if nome == 'index.html':   # si installa da qui; chi ha già la sua azienda ci torna dritto quando apre l'icona
+            testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1)
         (cartella / nome).write_text(testo, encoding='utf-8')
 
     scrivi('index.html', 'Filo Verde: cura delle piante, potature e orto', 'Scrivi la pianta e cosa le succede: foglie gialle, macchie, insetti. Leggi perché e come curarla, quando potare e cosa piantare nell’orto mese per mese.', piante.pagina_ricerca(), [])

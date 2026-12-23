@@ -677,7 +677,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 /* ---------- 16. «Filo Verde» (strumenti/piante.py): le foto sono la pagina ---------- */
 .sv-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sv-cop{background:var(--alba)}.sv-cop .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(30px,4vw,52px)}
-.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(56px,11.6vw,158px);font-weight:750;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
+.sv-cop h1{margin:.12em 0 0 -.04em;font-size:clamp(56px,8.6vw,116px);font-weight:750;line-height:.9;letter-spacing:-.055em;text-wrap:balance}
 .sv-cop .grande{margin:0 0 20px;color:var(--ink)}.sv-cop .briciole,.sv-cop .briciole a,.sv-testa .briciole,.sv-testa .briciole a{color:var(--testo)}
 .sv-cerca{position:relative}.sv-cerca input{width:100%;min-height:62px;padding:0 24px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 19px/1.2 var(--f)}
 .sv-cerca input:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}.sv-nota{margin:8px 0 0;font-size:15px}.sv-nota:empty{display:none}
@@ -724,7 +724,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-invito{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-top:30px;border-top:2px solid var(--ink)}.sv-invito h2{font-size:clamp(26px,2.8vw,38px)}.sv-invito p{max-width:34em;margin:10px 0 0;color:var(--testo)}.sv-invito .btn{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
 .sv-c .crediti-t{margin-top:44px}.sv-cred{margin-top:36px;font-size:15px;color:var(--testo)}.sv-cred summary{padding:10px 0;font-weight:600;cursor:pointer}.sv-cred ul{columns:2;padding-left:18px}
 @media(max-width:900px){.sv-piante{grid-auto-flow:row;grid-template-columns:1fr 1fr}.sv-piante a{height:170px}.sv-piante a:nth-last-child(1):nth-child(odd){grid-column:1/-1}.sv-piante b{font-size:23px;left:15px;bottom:12px}.sv-carte{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.sv-cop .wrap,.sv-testa,.sv-cause article,.sv-cal,.sv-mese .wrap,.sv-gioco{grid-template-columns:1fr}.sv-cop h1{font-size:20vw}.sv-carte{grid-template-columns:1fr 1fr;gap:26px 12px}.sv-carta b{font-size:17px}.sv-carta{font-size:15.5px}
+@media(max-width:760px){.sv-cop .wrap,.sv-testa,.sv-cause article,.sv-cal,.sv-mese .wrap,.sv-gioco{grid-template-columns:1fr}.sv-cop h1{font-size:clamp(48px,14.6vw,96px)}.sv-carte{grid-template-columns:1fr 1fr;gap:26px 12px}.sv-carta b{font-size:17px}.sv-carta{font-size:15.5px}
 .sv-testa{min-height:0}.sv-foto{order:-1;min-height:0;height:min(92vw,430px)}.sv-t{padding:16px 24px 30px}.sv-t h1{margin-top:20px}.sv-gioco{min-height:0}.sv-gioco>img{height:300px}.sv-mesi{grid-template-columns:repeat(6,1fr)}.sv-mesi li,.sv-mesi li:first-child,.sv-mesi li:last-child{border-radius:4px}.sv-cred ul{columns:1}.sv-filtri{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.sv-filtri button{flex:none}}
 @media(prefers-reduced-motion:reduce){.sv-piante img{transition:none}}
 .sv-pota{margin-top:26px}.sv-mese .sv-pota{margin-top:0}
@@ -764,3 +764,22 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-sat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 14px}.sv-sat figure{margin:0}.sv-sat div{position:relative}.sv-sat img{display:block;width:100%;height:auto;border-radius:14px;cursor:crosshair;image-rendering:auto}.sv-sat i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--ink);pointer-events:none}.sv-sat figcaption{margin-top:8px;font-size:15px}
 .sv-num{overflow-x:auto;margin-top:22px}.sv-num table{width:100%;min-width:0;max-width:820px;border-collapse:collapse;font-size:17px}.sv-num th,.sv-num td{padding:12px 14px 12px 0;text-align:left;border-top:1px solid var(--linea);font-weight:400}.sv-num thead th{border:0;color:var(--testo);font-size:15px}.sv-num thead,.sv-num thead th,.sv-num tbody th{background:none}.sv-num tbody th{font-weight:650;font-size:inherit;color:var(--ink)}.sv-num span{display:inline-block;min-width:44px;padding:5px 8px;border-radius:7px;text-align:center;font-weight:600;color:var(--ink)}.t0{background:#cfe5d3}.t1{background:#f7e3a6}.t2{background:#f3b98f}.t3{background:#e58a6c}.sv-dopo{max-width:44em;margin-top:18px}
 @media(max-width:600px){.sv-num table{font-size:15px}.sv-num span{min-width:38px}.sv-num th,.sv-num td{padding-right:8px}.sv-sat{grid-template-columns:1fr}.sv-ore div{grid-template-columns:62px repeat(15,minmax(0,1fr));gap:2px}}
+/* Filo Verde, una sola app: «Piante» e «La mia azienda» sempre in alto. Sul telefono stanno su una riga loro, che scorre via */
+.fv-due{display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px}
+.fv-due a{min-height:44px;padding:0 18px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}
+.fv-due a[aria-current]{background:var(--bosco);color:#fff}
+.fv-due.giu{display:none}.fv .fv-due{margin-right:auto}
+@media (max-width:700px){
+  .fv-due.su{display:none}
+  .fv-due.giu{display:flex;margin:0;border:solid var(--alba);border-width:0 24px 14px;border-radius:0;background:var(--alba);padding:0;position:relative;isolation:isolate}
+  .fv-due.giu:before{content:"";position:absolute;inset:0;background:#fff;border-radius:999px;z-index:-1}
+  .fv-due.giu a{flex:1;padding:0 8px;margin:4px 0}.fv-due.giu a:first-child{margin-left:4px}.fv-due.giu a:last-child{margin-right:4px}
+}
+.fv-c{display:none}@media (max-width:520px){.fv-l{display:none}.fv-c{display:inline}}
+@media (max-width:345px){.js .fv .wrap{gap:10px 6px}.js .fv .azioni{gap:5px}.js .fv .azioni .btn{padding:0 12px}.fv .marchio svg{width:32px;height:32px}.fv .marchio{gap:7px}}
+@media (min-width:1171px){
+  /* anche sul computer il menu di Filo Corto sta dietro «Menu»: in vista restano le due parti e la ricerca */
+  .js .fv .azioni{display:flex;gap:10px;align-items:center}.js .fv .apri{display:inline-flex}
+  .js .fv .menu{display:none;width:100%;gap:4px 28px;border-top:1px solid rgba(18,48,43,.18);padding-top:10px}
+  .js .fv.aperto .menu{display:flex}.js .fv .menu a.btn{display:none}
+}
