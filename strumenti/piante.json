@@ -75,6 +75,102 @@
   "ros": [
    "Cose di Casa, rosmarino",
    "https://www.cosedicasa.com/casa-in-fiore/piante/rosmarino-79244"
+  ],
+  "sar": [
+   "Regione Sardegna, difesa degli agrumi",
+   "https://sed.regione.sardegna.it/documenti/1_22_20071023153830.pdf"
+  ],
+  "coc": [
+   "Cose di Casa, cocciniglie",
+   "https://www.cosedicasa.com/casa-in-fiore/giardino/cocciniglie-come-eliminarle-dalle-piante-in-giardino-e-in-casa-69389"
+  ],
+  "afi": [
+   "Cose di Casa, afidi",
+   "https://www.cosedicasa.com/casa-in-fiore/fiori-in-casa/i-preparati-naturali-contro-gli-afidi-71501"
+  ],
+  "bfr": [
+   "Cose di Casa, il basilico e il freddo",
+   "https://www.cosedicasa.com/casa-in-fiore/balcone-terrazzo/come-proteggere-il-basilico-dal-freddo-in-autunno-e-in-inverno-la-guida-completa-88723"
+  ],
+  "uma": [
+   "Università del Massachusetts, peronospora del basilico",
+   "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/basil-downy-mildew"
+  ],
+  "wis": [
+   "Università del Wisconsin, cosa si può mangiare e cosa no",
+   "https://hort.extension.wisc.edu/articles/to-eat-or-not-to-eat-less-than-perfect-garden-produce/"
+  ],
+  "neb": [
+   "Università del Nebraska, pomodori con difetti",
+   "https://lancaster.unl.edu/tomato-fruit-problems-can-i-still-eat-tomato/"
+  ],
+  "isu": [
+   "Università dell’Iowa, zucchine che marciscono",
+   "https://yardandgarden.extension.iastate.edu/faq/why-are-my-zucchini-fruit-rotting-harvest"
+  ],
+  "isp": [
+   "Università dell’Iowa, pomodori spaccati",
+   "https://yardandgarden.extension.iastate.edu/faq/why-are-my-tomatoes-cracking"
+  ],
+  "uci": [
+   "Università della California, pomodori spaccati",
+   "https://ipm.ucanr.edu/home-and-landscape/fruit-cracks-on-tomatoes/"
+  ],
+  "wsu": [
+   "Università dello Stato di Washington, foglie arrotolate",
+   "https://hortsense.cahnrs.wsu.edu/fact-sheet/tomato-physiological-leaf-roll/"
+  ],
+  "umd": [
+   "Università del Maryland, impollinazione",
+   "https://extension.umd.edu/resource/pollination-problems-vegetables"
+  ],
+  "umn": [
+   "Università del Minnesota, mal bianco",
+   "https://extension.umn.edu/diseases/powdery-mildew-cucurbits"
+  ],
+  "tmo": [
+   "Regione Toscana, mosca dell’olivo",
+   "https://comunefiv.it/wp-content/uploads/2023/10/2020-NOTA-TECNICA-DELLA-REGIONE-TOSCANA-DIFESA-DELLE-OLIVE-MOSCA-OLEARIA.pdf"
+  ],
+  "tra": [
+   "Regione Toscana, raccolta delle olive",
+   "https://agroambiente.info.regione.toscana.it/agro18/sites/default/files/consigli%20per%20la%20raccolta%20e%20stoccaggio%202024_def.pdf"
+  ],
+  "cng": [
+   "CNR, l’olivo dopo il gelo",
+   "https://webibe.ibe.cnr.it/IBE/personale/cantini-claudio/copie-delle-pubblicazioni/potatura-dopo-gelo.pdf/@@download/file/potatura%20dopo%20gelo.pdf"
+  ],
+  "lxy": [
+   "Regione Lazio, Xylella",
+   "https://www.regione.lazio.it/sites/default/files/2022-08/Scheda-xylella-fastidiosa-01-08-2022.pdf"
+  ],
+  "udi": [
+   "Regione Umbria, difesa dell’olivo",
+   "https://www.regione.umbria.it/documents/18/14939404/olivo+difesa.pdf/54409ec1-22e6-4c29-bb11-a47b15810216"
+  ],
+  "umg": [
+   "Regione Umbria, giallumi della vite",
+   "https://www.regione.umbria.it/documents/18/1776276/brochure_giallumi+della+vite.pdf/d6e60b18-70bb-4783-ab9d-f7284d3aeb12"
+  ],
+  "fma": [
+   "Fondazione Edmund Mach, muffa grigia",
+   "https://openpub.fmach.it/bitstream/10449/15553/1/2007_muffa_grigia_della_vite.pdf"
+  ],
+  "fol": [
+   "Fondazione Edmund Mach, coltivare l’olivo",
+   "https://openpub.fmach.it/retrieve/64d6bf30-41f0-49b4-8a38-841d77ab4205/Coltivazione%20dell%27olivo%20in%20Trentino%202023.pdf"
+  ],
+  "psu": [
+   "Università della Pennsylvania, mal bianco",
+   "https://extension.psu.edu/powdery-mildew"
+  ],
+  "ask": [
+   "Cooperative Extension, pomodori spaccati",
+   "https://ask.extension.org/kb/faq.php?id=847350"
+  ],
+  "rhs": [
+   "Royal Horticultural Society, crisolina",
+   "https://www.rhs.org.uk/advice/garden-health/pests/Rosemary-beetle"
   ]
  },
  "piante": {
@@ -162,6 +258,20 @@
      "fonti": [
       "agr",
       "sic"
+     ],
+     "piu": [
+      [
+       "Quando preoccuparsi",
+       "Se le foglie nuove da gialle diventano quasi bianche e poi seccano, il ferro manca davvero. Non aspettare: è il momento di darlo."
+      ],
+      [
+       "Come evitare che torni",
+       [
+        "Bagna solo quando la terra è asciutta e non lasciare acqua nel sottovaso.",
+        "Se l’acqua di casa è calcarea, metti un cucchiaino di aceto nell’annaffiatoio e usala il giorno dopo.",
+        "Quando cambi vaso usa terriccio per agrumi, con uno strato di argilla espansa sul fondo."
+       ]
+      ]
      ]
     },
     {
@@ -194,6 +304,17 @@
      "fonti": [
       "agr",
       "sic"
+     ],
+     "piu": [
+      [
+       "Come fargli passare l’inverno",
+       [
+        "Appena arriva il freddo spostalo in un posto riparato, vicino a un muro a sud.",
+        "Va bene anche una veranda non riscaldata.",
+        "Se resta fuori, avvolgi la chioma e il vaso con un telo per piante.",
+        "D’inverno bagna meno, ma non smettere del tutto."
+       ]
+      ]
      ]
     },
     {
@@ -216,6 +337,29 @@
      "fonti": [
       "sic",
       "sid"
+     ],
+     "piu": [
+      [
+       "Come riconoscere il mal secco",
+       [
+        "Le foglie schiariscono lungo le nervature e cadono, ma il gambetto resta attaccato al ramo.",
+        "La pianta secca dall’alto verso il basso.",
+        "Sui rametti già secchi compaiono puntini neri."
+       ]
+      ],
+      [
+       "Come entra nella pianta",
+       "Entra dalle ferite: grandine, vento forte, gelo, potatura, raccolta. Si muove con le piogge, soprattutto da ottobre ad aprile. Sopra i 30 °C si ferma: per questo si pota con il caldo."
+      ],
+      [
+       "Come evitarlo",
+       [
+        "Pota tra la tarda primavera e l’estate, mai dopo metà settembre.",
+        "Porta via i rami tagliati prima delle piogge d’autunno.",
+        "Riparalo dal vento, dalla grandine e dal gelo.",
+        "Da agosto in poi dai poco concime."
+       ]
+      ]
      ]
     },
     {
@@ -236,7 +380,28 @@
       ]
      ],
      "fonti": [
-      "sid"
+      "sid",
+      "coc"
+     ],
+     "piu": [
+      [
+       "Perché ci sono le formiche",
+       "Le cocciniglie lasciano un liquido zuccherino, la melata. Le formiche se ne nutrono e in cambio le difendono. Sulla melata cresce anche una patina nera, la fumaggine."
+      ],
+      [
+       "Cosa fare, passo per passo",
+       [
+        "Guarda sotto le foglie, lungo le nervature e dove la foglia si attacca al ramo.",
+        "Stacca quelle che vedi con un panno umido. Sui rami usa uno spazzolino di plastica.",
+        "Se sono tante, spruzza sapone di Marsiglia sciolto in acqua, poi risciacqua con acqua pulita.",
+        "Taglia i rametti più coperti.",
+        "Ricontrolla ogni settimana: all’inizio è molto più facile."
+       ]
+      ],
+      [
+       "Come evitare che tornino",
+       "Lascia spazio e aria tra le piante. Quando hai tagliato rami malati, pulisci le forbici con l’alcol prima di usarle su un’altra pianta."
+      ]
      ]
     },
     {
@@ -262,7 +427,27 @@
       ]
      ],
      "fonti": [
-      "agr"
+      "agr",
+      "sar"
+     ],
+     "piu": [
+      [
+       "Perché succede",
+       "La minatrice è il bruco di una farfallina. Vive dentro le foglie appena nate e scava le scie argentate che vedi. Le foglie già dure non le interessano."
+      ],
+      [
+       "Come evitare che torni",
+       [
+        "D’estate dai poco concime: fa nascere tante foglie tenere, quelle che cerca.",
+        "Bagna con regolarità, né troppo né troppo poco.",
+        "Evita le potature forti.",
+        "Togli i succhioni, i rami dritti che crescono in fretta dalla base."
+       ]
+      ],
+      [
+       "Quando chiedere aiuto",
+       "Una pianta appena messa a dimora ha poche foglie e soffre di più. Se sono quasi tutte colpite, chiedi a un vivaio."
+      ]
      ]
     }
    ]
@@ -339,7 +524,26 @@
       ]
      ],
      "fonti": [
-      "ort"
+      "ort",
+      "uma"
+     ],
+     "piu": [
+      [
+       "Come riconoscere la peronospora",
+       "Sopra la foglia compaiono zone gialle, chiuse tra le nervature. Sotto, soprattutto al mattino, c’è una peluria grigia o viola. All’inizio sembra che manchi concime, ma il concime non serve."
+      ],
+      [
+       "Come evitare che torni",
+       [
+        "Bagna al mattino, e solo la terra.",
+        "Lascia spazio tra le piante: le foglie devono asciugarsi in fretta.",
+        "Butta subito le piante malate nel sacco chiuso, non nel compost."
+       ]
+      ],
+      [
+       "Quanta acqua vuole",
+       "Nei giorni caldi il basilico va bagnato spesso. Ma se la terra resta sempre zuppa le radici marciscono: prima di bagnare, toccala con un dito."
+      ]
      ]
     },
     {
@@ -360,7 +564,28 @@
       ]
      ],
      "fonti": [
-      "ort"
+      "ort",
+      "bfr",
+      "wis"
+     ],
+     "piu": [
+      [
+       "Quanto freddo sopporta",
+       "Poco: sotto i 10 °C comincia a soffrire. Basta una notte fredda perché le foglie si affloscino e si macchino di scuro."
+      ],
+      [
+       "Come tenerlo d’inverno",
+       [
+        "Portalo in casa prima che di notte si scenda sotto i 10-12 °C.",
+        "Mettilo su un davanzale luminoso, lontano dal termosifone e dai vetri freddi.",
+        "Bagnalo poco, solo quando la terra è asciutta in superficie.",
+        "Se il freddo arriva domani, raccogli oggi le foglie sane."
+       ]
+      ],
+      [
+       "Si può mangiare?",
+       "Qualche puntino non è un pericolo. Scarta le foglie molto macchiate, molli o con la muffa."
+      ]
      ]
     },
     {
@@ -387,6 +612,28 @@
      ],
      "fonti": [
       "ort"
+     ],
+     "piu": [
+      [
+       "Come farlo riprendere",
+       [
+        "Metti il vaso in un piatto con due dita d’acqua.",
+        "Dopo mezz’ora togli l’acqua rimasta.",
+        "Tienilo all’ombra finché le foglie si rialzano."
+       ]
+      ],
+      [
+       "Come salvare le cime",
+       "Taglia una cima sana, togli le foglie in basso e mettila in un bicchiere d’acqua vicino alla finestra. Quando ha fatto le radici, piantala in terra nuova."
+      ],
+      [
+       "Come evitare che ricapiti",
+       [
+        "Nei giorni più caldi bagnalo spesso, senza lasciare acqua nel sottovaso.",
+        "In terrazzo riparalo dal sole nelle ore più calde.",
+        "Taglia le punte prima che fiorisca: le foglie restano tenere."
+       ]
+      ]
      ]
     }
    ]
@@ -454,7 +701,28 @@
      ],
      "fonti": [
       "inr",
-      "pom"
+      "pom",
+      "neb",
+      "isu"
+     ],
+     "piu": [
+      [
+       "Si possono mangiare?",
+       "Sì. Taglia via la parte scura e usa il resto. Se il pomodoro è molle o ha la muffa, buttalo."
+      ],
+      [
+       "Perché succede",
+       "Capita spesso ai primi pomodori, durante e dopo i giorni caldi e asciutti. Il calcio nella terra di solito c’è: è l’acqua che non riesce a portarlo fino in fondo al frutto."
+      ],
+      [
+       "Come evitare che torni",
+       [
+        "Bagna con regolarità, sempre al piede.",
+        "Copri la terra con paglia o foglie secche, così resta umida.",
+        "Non esagerare con il concime, soprattutto con l’azoto.",
+        "Quando zappi stai lontano dalle radici."
+       ]
+      ]
      ]
     },
     {
@@ -481,7 +749,26 @@
      ],
      "fonti": [
       "mpo",
-      "ort"
+      "ort",
+      "pom"
+     ],
+     "piu": [
+      [
+       "Cosa fare subito",
+       [
+        "Taglia le foglie più macchiate e buttale nel sacco.",
+        "Bagna al piede, la mattina presto o la sera, mai sulle foglie.",
+        "Togli qualche foglia in basso, così passa l’aria."
+       ]
+      ],
+      [
+       "Come evitarlo l’anno prossimo",
+       [
+        "A fine stagione togli tutte le piante secche e portale via.",
+        "Pianta i pomodori in un altro punto dell’orto.",
+        "In vivaio chiedi una varietà che resiste alla peronospora."
+       ]
+      ]
      ]
     },
     {
@@ -507,7 +794,22 @@
       ]
      ],
      "fonti": [
-      "ort"
+      "ort",
+      "wsu"
+     ],
+     "piu": [
+      [
+       "Devo preoccuparmi?",
+       "Se la pianta è verde e cresce, no. Le foglie si arrotolano verso l’alto e diventano dure, ma i pomodori arrivano lo stesso. Non serve nessun prodotto."
+      ],
+      [
+       "Perché succede",
+       "Per il caldo, per la terra troppo secca o troppo bagnata, o perché hai tolto molti rami tutti insieme. Capita di più alle piante cariche di pomodori."
+      ],
+      [
+       "Come capire se è un virus",
+       "Guarda le foglie nuove. Se sono piccole, gialle o deformi e la pianta non cresce più, può essere un virus. Non guarisce: toglila, così non passa alle altre."
+      ]
      ]
     },
     {
@@ -523,7 +825,29 @@
       ]
      ],
      "fonti": [
-      "pom"
+      "pom",
+      "isp",
+      "uci",
+      "ask"
+     ],
+     "piu": [
+      [
+       "Si possono mangiare?",
+       "Sì, se la spaccatura è fresca: lavalo, taglia via la parte aperta e usalo subito. Se ha cattivo odore, perde liquido o c’è la muffa, buttalo."
+      ],
+      [
+       "Come evitarlo",
+       [
+        "Bagna con regolarità. Dopo giorni di secco ricomincia con poca acqua alla volta.",
+        "Copri la terra con paglia o foglie secche.",
+        "Non togliere troppe foglie: fanno ombra ai pomodori.",
+        "Se è previsto un temporale, raccogli quelli già colorati: finiscono di maturare in casa."
+       ]
+      ],
+      [
+       "Quali si spaccano di più",
+       "I pomodori grandi. Se ogni anno perdi il raccolto, prova varietà più piccole o chiedi in vivaio quelle che resistono alle spaccature."
+      ]
      ]
     }
    ]
@@ -588,7 +912,26 @@
      ],
      "fonti": [
       "umb",
-      "mol"
+      "mol",
+      "fol"
+     ],
+     "piu": [
+      [
+       "Perché sembra arrivare all’improvviso",
+       "Al fungo bastano due o tre giorni di pioggia, ma le macchie si vedono dopo mesi, da tre a cinque. Quello che vedi oggi è cominciato la stagione prima."
+      ],
+      [
+       "Cosa rischia la pianta",
+       "Perde le foglie prima del tempo e fa meno olive. Se succede ogni anno, seccano anche alcuni rami."
+      ],
+      [
+       "Come evitarlo",
+       [
+        "Pota ogni anno e apri la chioma: in mezzo devono passare luce e aria.",
+        "Non esagerare con il concime azotato.",
+        "Se pianti un olivo nuovo, scegli una varietà che resiste, come il Leccino."
+       ]
+      ]
      ]
     },
     {
@@ -609,7 +952,27 @@
       ]
      ],
      "fonti": [
-      "mol"
+      "mol",
+      "tmo",
+      "tra"
+     ],
+     "piu": [
+      [
+       "Come capire se è la mosca",
+       "Apri un’oliva. Se dentro c’è una galleria, è lei. Un forellino tondo sulla buccia vuol dire che la larva è già uscita."
+      ],
+      [
+       "Quando arriva",
+       "Comincia tra fine giugno e luglio e aumenta molto a settembre e ottobre. Il caldo forte e secco, sopra i 30-33 °C, ne ferma tanta."
+      ],
+      [
+       "Se vuoi farci l’olio",
+       "Raccogli presto e porta le olive al frantoio entro poche ore. Quelle cadute non usarle: danno un cattivo sapore all’olio."
+      ],
+      [
+       "Come averne meno l’anno prossimo",
+       "Raccogli tutte le olive, anche le ultime. In primavera la mosca riparte proprio da quelle rimaste sulla pianta."
+      ]
      ]
     },
     {
@@ -630,7 +993,23 @@
       ]
      ],
      "fonti": [
-      "pie"
+      "pie",
+      "lxy",
+      "cng"
+     ],
+     "piu": [
+      [
+       "Come capire se un ramo è vivo",
+       "Togli un pezzetto di corteccia con un coltello. Se sotto è verde è vivo, se è marrone è secco. Comincia dai rami più giovani."
+      ],
+      [
+       "Dopo il gelo, quando tagliare",
+       "Aspetta la fine dell’inverno, quando torna il caldo: prima non si vede quanto legno è morto. Se sono secche solo le punte, basta togliere quelle."
+      ],
+      [
+       "Come si presenta la Xylella",
+       "Le foglie seccano in fretta su qualche ramo, di solito in alto, e restano attaccate a lungo. Poi il secco si allarga al resto della pianta. La porta un piccolo insetto che da giovane vive nell’erba."
+      ]
      ]
     },
     {
@@ -646,7 +1025,27 @@
       ]
      ],
      "fonti": [
-      "mol"
+      "mol",
+      "udi"
+     ],
+     "piu": [
+      [
+       "Perché succede",
+       "Il batterio entra dalle ferite, anche piccole: grandine, gelo, tagli di potatura, colpi durante la raccolta."
+      ],
+      [
+       "Cosa fare, passo per passo",
+       [
+        "Aspetta qualche giorno di tempo asciutto.",
+        "Taglia i rami con più noduli e portali via dall’oliveto.",
+        "Fai tagli piccoli, evita quelli grossi.",
+        "Disinfetta le forbici prima di passare a un’altra pianta."
+       ]
+      ],
+      [
+       "Come evitare che si allarghi",
+       "Raccogli le olive senza rovinare i rami. Dopo una grandinata o una gelata controlla la pianta: se i noduli aumentano, chiedi a un tecnico."
+      ]
      ]
     }
    ]
@@ -711,6 +1110,24 @@
      "fonti": [
       "laz",
       "mvi"
+     ],
+     "piu": [
+      [
+       "Quando arriva",
+       "In primavera, quando i germogli sono lunghi una decina di centimetri, non fa più freddo e piove. Chi coltiva per lavoro segue il bollettino della regione, che dice quando il rischio è alto."
+      ],
+      [
+       "Cosa guardare sui grappoli",
+       "Quelli giovani si piegano a uncino, diventano scuri e si coprono di muffa bianca. Vanno tolti subito."
+      ],
+      [
+       "Come evitarla",
+       [
+        "Togli qualche foglia intorno ai grappoli, dal lato dove il sole batte meno.",
+        "In autunno raccogli le foglie cadute: il fungo passa lì l’inverno.",
+        "Non lasciare acqua ferma tra le piante."
+       ]
+      ]
      ]
     },
     {
@@ -732,6 +1149,24 @@
      ],
      "fonti": [
       "ars"
+     ],
+     "piu": [
+      [
+       "Quando arriva",
+       "Da quando spuntano le foglie fino a quando l’uva cambia colore. Non ha bisogno di tanta pioggia: cresce anche con l’aria asciutta, tra i 6 e i 35 °C."
+      ],
+      [
+       "Cosa controllare",
+       [
+        "I germogli appena nati: se uno è tutto bianco, taglialo e portalo via.",
+        "I grappoli, non solo le foglie: a volte la malattia si vede solo lì.",
+        "Le viti in collina e nei posti ventilati, che rischiano di più."
+       ]
+      ],
+      [
+       "Come lavora lo zolfo",
+       "Funziona prima che la malattia si veda, con aria asciutta e più di 18-20 °C. D’estate si usa nelle ore fresche. Leggi sempre l’etichetta."
+      ]
      ]
     },
     {
@@ -747,7 +1182,27 @@
       ]
      ],
      "fonti": [
-      "tos"
+      "tos",
+      "umg"
+     ],
+     "piu": [
+      [
+       "Cosa guardare",
+       [
+        "Le foglie si piegano verso il basso, a triangolo, e diventano dure come carta.",
+        "Si arrossano nelle viti a uva nera, ingialliscono in quelle a uva bianca.",
+        "I rami nuovi restano molli e non diventano legno.",
+        "I grappoli appassiscono prima di maturare."
+       ]
+      ],
+      [
+       "Quando si vede",
+       "Da agosto all’inizio dell’autunno. È il momento giusto per controllare tutte le viti."
+      ],
+      [
+       "Perché va segnalata",
+       "La porta un insetto che passa da una vite all’altra: una pianta malata può far ammalare quelle dei vicini. Assomiglia ad altre malattie, e solo un’analisi dice qual è."
+      ]
      ]
     },
     {
@@ -763,7 +1218,35 @@
       ]
      ],
      "fonti": [
-      "mvi"
+      "mvi",
+      "fma",
+      "wis"
+     ],
+     "piu": [
+      [
+       "Perché succede",
+       "La muffa grigia vuole umido e temperature tra i 16 e i 25 °C. Attacca soprattutto da quando l’uva cambia colore alla vendemmia."
+      ],
+      [
+       "Cosa la aiuta",
+       [
+        "Grappoli molto fitti, con gli acini schiacciati uno contro l’altro.",
+        "Acini rotti dalla grandine, dagli insetti o dal mal bianco.",
+        "Troppo concime: crescono tante foglie e l’aria non passa."
+       ]
+      ],
+      [
+       "Come evitarla",
+       [
+        "Togli qualche foglia intorno ai grappoli.",
+        "Dirada i grappoli troppo fitti.",
+        "Dopo la vendemmia porta via i grappoli secchi, sulla pianta e a terra: il fungo passa lì l’inverno."
+       ]
+      ],
+      [
+       "L’uva si può usare?",
+       "Quella sana sì. I grappoli con la muffa scartali."
+      ]
      ]
     }
    ]
@@ -836,7 +1319,27 @@
       ]
      ],
      "fonti": [
-      "oid"
+      "oid",
+      "umn"
+     ],
+     "piu": [
+      [
+       "Le zucchine si mangiano?",
+       "Sì. Il mal bianco sta sulle foglie, non attacca le zucchine. Lavale bene, come sempre."
+      ],
+      [
+       "Quando arriva",
+       "Soprattutto tra giugno e luglio, con giornate calde e asciutte. Comincia dalle foglie più vecchie, spesso da sotto."
+      ],
+      [
+       "Come evitarlo",
+       [
+        "Lascia circa un metro tra una pianta e l’altra.",
+        "Bagna la base della pianta, non le foglie.",
+        "Non esagerare con il concime.",
+        "L’anno prossimo chiedi in vivaio una varietà che resiste."
+       ]
+      ]
      ]
     },
     {
@@ -857,7 +1360,31 @@
       ]
      ],
      "fonti": [
-      "zuc"
+      "zuc",
+      "isu",
+      "umd"
+     ],
+     "piu": [
+      [
+       "Come riconoscere i due fiori",
+       "Il fiore maschio ha un gambo lungo e sottile. Il fiore femmina ha sotto una piccola zucchina."
+      ],
+      [
+       "Come impollinare a mano",
+       [
+        "Fallo al mattino: ogni fiore resta aperto un giorno solo.",
+        "Stacca un fiore maschio e togli i petali.",
+        "Strofina il centro dentro il fiore femmina."
+       ]
+      ],
+      [
+       "Quando succede di più",
+       "All’inizio, quando ci sono quasi solo fiori maschi, e nei giorni freschi e piovosi, quando le api volano poco. Quando la pianta è in fiore non spruzzare insetticidi: fanno male anche alle api."
+      ],
+      [
+       "Se marcisce solo la punta",
+       "Forse l’acqua arriva a sbalzi, come nei pomodori con il fondo nero. Bagna con regolarità e non esagerare con il concime."
+      ]
      ]
     },
     {
@@ -873,7 +1400,32 @@
       ]
      ],
      "fonti": [
-      "ort"
+      "ort",
+      "afi",
+      "zuc"
+     ],
+     "piu": [
+      [
+       "Perché appiccicano",
+       "Gli afidi, detti anche pidocchi, succhiano la linfa e lasciano un liquido zuccherino, la melata. Se resta lì, ci cresce sopra una patina nera: si chiama fumaggine."
+      ],
+      [
+       "Cosa fare, passo per passo",
+       [
+        "Guarda sotto le foglie e sulle punte più tenere: stanno ammassati lì.",
+        "Se sono pochi, toglili a mano con un batuffolo bagnato.",
+        "Se sono tanti, lavali via con un getto d’acqua.",
+        "Se tornano, spruzza la sera sapone di Marsiglia sciolto in acqua e ripeti dopo qualche giorno."
+       ]
+      ],
+      [
+       "Le zucchine si mangiano?",
+       "Sì. Lavale bene sotto l’acqua prima di usarle."
+      ],
+      [
+       "Come evitare che tornino",
+       "Lascia circa un metro tra le piante e controlla le foglie una volta a settimana. All’inizio bastano pochi minuti."
+      ]
      ]
     }
    ]
@@ -951,6 +1503,25 @@
      ],
      "fonti": [
       "ros"
+     ],
+     "piu": [
+      [
+       "Quanta acqua vuole",
+       "In primavera e in autunno circa una volta a settimana, d’estate anche due se fa molto caldo. Ma solo quando la terra è asciutta anche sotto. Dopo un quarto d’ora svuota il sottovaso."
+      ],
+      [
+       "Come cambiargli vaso",
+       [
+        "Prendi un vaso grande quasi il doppio.",
+        "Metti sul fondo tre centimetri di ghiaia.",
+        "Mescola tre parti di terriccio e una di sabbia.",
+        "Allenta le radici senza romperle, poi bagna bene."
+       ]
+      ],
+      [
+       "Dove metterlo",
+       "Nel posto con più sole che hai. Con poca luce smette di crescere e perde profumo."
+      ]
      ]
     },
     {
@@ -966,7 +1537,28 @@
       ]
      ],
      "fonti": [
-      "ros"
+      "ros",
+      "psu",
+      "wis"
+     ],
+     "piu": [
+      [
+       "Perché succede",
+       "Il mal bianco arriva quando le notti sono umide e le giornate asciutte, soprattutto in primavera e in autunno. Dove l’aria è ferma si allarga prima."
+      ],
+      [
+       "Cosa fare, passo per passo",
+       [
+        "Taglia i rametti più bianchi e buttali.",
+        "Sposta il vaso in pieno sole, dove passa aria.",
+        "Bagna solo la terra, e solo quando è asciutta.",
+        "Se continua si usa lo zolfo: leggi l’etichetta e rispetta i giorni di attesa prima di usarlo in cucina."
+       ]
+      ],
+      [
+       "Si può usare in cucina?",
+       "I rametti con la polvere bianca scartali. Quelli puliti lavali e usali."
+      ]
      ]
     },
     {
@@ -982,7 +1574,26 @@
       ]
      ],
      "fonti": [
-      "ros"
+      "ros",
+      "rhs"
+     ],
+     "piu": [
+      [
+       "Come riconoscerla",
+       "È lunga 6-7 millimetri, lucida, a strisce verdi e viola. Le larve sono grigie con righe più scure."
+      ],
+      [
+       "Quanto danno fa",
+       "Di solito poco. Le foglie restano mangiucchiate, ma la pianta quasi sempre si riprende da sola e non serve nessun prodotto. Uccelli e rane mangiano le larve."
+      ],
+      [
+       "Quando si vede",
+       "Mangia soprattutto da fine estate ad aprile, nelle giornate miti. In piena estate quasi si ferma."
+      ],
+      [
+       "Dove altro cercarla",
+       "Vive anche su lavanda, salvia e timo. Se le hai vicine, controlla anche quelle."
+      ]
      ]
     }
    ]
