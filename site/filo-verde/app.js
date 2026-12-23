@@ -60,18 +60,28 @@
   var S = $('#sv-semina'); S.href = 'cosa-piantare-a-' + MESI[mese] + '.html'; S.querySelector('b').textContent = 'Cosa piantare ' + D.a[mese];
 
   // filtro per pianta
+  // all'inizio 8 foto, le altre a richiesta; scelta una pianta si vedono tutte le sue
+  var scelta = '', piu = $('#sv-piu'), aperte = false;
+  function foto8() {
+    [].forEach.call(document.querySelectorAll('#sv-tutte .sv-carta'), function (c, i) { c.hidden = scelta ? c.dataset.k !== scelta : !aperte && i > 7 });
+    piu.hidden = !!scelta || aperte;
+  }
+  piu.querySelector('button').addEventListener('click', function () { aperte = true; foto8(); document.querySelectorAll('#sv-tutte .sv-carta')[8].focus() });
+  foto8();
+  function alCampo() { if (location.hash === '#sv-cerca') campo.focus() }
+  addEventListener('hashchange', alCampo); alCampo();
   var filtri = $('.sv-filtri'); filtri.hidden = false;
   filtri.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     [].forEach.call(filtri.children, function (x) { x.setAttribute('aria-pressed', x === b) });
-    [].forEach.call(document.querySelectorAll('#sv-tutte .sv-carta'), function (c) { c.hidden = !!b.dataset.k && c.dataset.k !== b.dataset.k });
+    scelta = b.dataset.k; foto8();
   });
 
   // cosa fare questo mese, per tutte le piante o solo per le proprie
   var mie = []; try { mie = JSON.parse(localStorage.getItem('filocorto-piante') || '[]').filter(function (k) { return D.nomi[k] }) } catch (e) { mie = [] }
   function delMese(fuoco) {
     var v = [], scelte = $('#sv-mie'), righe = $('#sv-fare'); $('#sv-adesso').textContent = 'Da fare ' + D.a[mese];
-    scelte.hidden = false; scelte.textContent = ''; scelte.appendChild(el('small', 'Scegli le tue piante')); righe.textContent = '';
+    scelte.hidden = false; scelte.textContent = ''; scelte.appendChild(el('small', 'Tocca le piante che hai: vedi solo i loro lavori')); righe.textContent = '';
     Object.keys(D.nomi).forEach(function (k) {
       var b = el('button', D.nomi[k]); b.type = 'button'; b.setAttribute('aria-pressed', mie.indexOf(k) >= 0);
       b.addEventListener('click', function () {

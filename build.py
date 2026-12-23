@@ -27,7 +27,7 @@ import semine  # noqa: E402
 import domande_verdi  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '36'
+CSS_V = '37'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -438,6 +438,8 @@ def filo_verde():
 
     def scrivi(nome, titolo, desc, corpo, passi, foto='limone'):
         testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[briciole_schema(*radice, *passi)], articolo=nome != 'index.html', og=f'{URL}{base}foto/{foto}.jpg')
+        # qui si arriva per una pianta: il tasto in alto riporta alla ricerca, «Candidati» resta nel menu e in fondo
+        testo = testo.replace('<a class="btn verde" href="../produttori.html#candidati">Candidati</a>', '<a class="btn verde" href="./#sv-cerca">Cerca una pianta</a>', 1)
         testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1).replace('../icona.png"', 'icona-192.png"', 1) if nome == 'index.html' else testo
         (cartella / nome).write_text(testo, encoding='utf-8')
 

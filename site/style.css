@@ -744,3 +744,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-tab td,.sv-tab th{position:relative;padding:0}.sv-1,.sv-tab tbody td.sv-1{background:var(--verde);color:#fff}.sv-0,.sv-tab tbody td.sv-0{background:#f3b52f;color:var(--ink)}.sv-2,.sv-tab tbody td.sv-2{background:#a9cdb1;color:var(--ink)}
 #sv-ics{margin-top:22px}.sv-mese .btn{border-color:#fff;color:#fff}.sv-mese .btn:hover{background:#fff;color:var(--ink)}
 @media(max-width:760px){.sv-tre,.sv-due{grid-template-columns:1fr}.sv-tre a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px}.sv-tre span{margin:0;font-size:15px;text-align:right}.sv-tre b{font-size:22px}.sv-anno{grid-template-columns:repeat(3,1fr)}.sv-tab thead td{width:31%}.sv-tab th{font-size:14px;line-height:1.15}.sv-tab tbody td{height:34px}.sv-tab table{border-spacing:1px 2px}}
+
+.sv-titolo{padding-top:clamp(36px,5vw,64px);padding-bottom:20px}.sv-titolo h2{font-size:clamp(30px,4vw,52px)}#sv-piu{margin:28px 0 0}#sv-piu[hidden]{display:none}#sv-cerca{scroll-margin-top:110px}
+.sv-chiave{display:flex;align-items:center;gap:10px;margin:12px 0 0}.sv-chiave i{flex:none;width:22px;height:22px;border-radius:5px;background:var(--verde)}.sv-carte+.sv-pota{margin-top:26px}.sv-cause .grande{margin:0 0 26px}
+.sv-leg+p{margin:0 0 16px}

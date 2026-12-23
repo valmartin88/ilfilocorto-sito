@@ -17,7 +17,8 @@ FONTI = _D['fonti'] | {
     'tic': ['Servizio fitosanitario del Canton Ticino, potatura della vite', 'https://www4.ti.ch/fileadmin/DFE/DE-SA/comunicati/fito/2019/Bof4519.pdf'],
 }
 # la risposta alla domanda del titolo
-GRADO = {'': ('Di solito sì', ''), 'g': ('Sì, se fai presto', ' sv-g'), 'r': ('Prima va segnalata', ' sv-r')}
+GRADO = {'': ('Di solito sì', ''), 'g': ('Sì, se fai presto', ' sv-g'), 'r': ('Prima avvisa la Regione', ' sv-r')}
+GRADO_CARTA = {'': 'Di solito si salva', 'g': 'Si salva se fai presto', 'r': 'Va segnalata'}   # sotto le foto non c'è la domanda: la risposta si spiega da sola
 DEL = {'limone': 'del limone', 'basilico': 'del basilico', 'pomodoro': 'del pomodoro', 'olivo': 'dell’olivo', 'vite': 'della vite', 'zucchina': 'della zucchina', 'rosmarino': 'del rosmarino'}
 SUL = {k: v.replace('del', 'sul', 1) for k, v in DEL.items()}
 
@@ -153,12 +154,21 @@ def fonti(chiavi):
 
 def risposta(s, dove=''):
     t, cl = GRADO[s['grado']]
+    t = t if dove else GRADO_CARTA[s['grado']]
     return f'<{dove or "span"} class="sv-si{cl}">{t}</{dove or "span"}>'
 
 
 def carta(k, s, breve=False):
     f = nome_sintomo(k, s)
-    return f'<a class="sv-carta" data-k="{k}" href="{f}.html">{mini(f if f in FOTO else k)}{'' if f in FOTO else '<i>pianta sana</i>'}<b>{h(s["breve"] if breve else s["titolo"])}</b>{risposta(s)}</a>'
+    return f'<a class="sv-carta" data-k="{k}" href="{f}.html">{mini(f if f in FOTO else k)}<b>{h(s["breve"] if breve else s["titolo"])}</b>{risposta(s)}</a>'
+
+
+def griglia(k, sintomi, breve=True):
+    """Le foto di chi ha il problema; dove la foto manca, il nome in un elenco: una pianta sana lì confonde."""
+    con = [s for s in sintomi if nome_sintomo(k, s) in FOTO]
+    senza = [s for s in sintomi if s not in con]
+    return ((f'<div class="sv-carte">{"".join(carta(k, s, breve) for s in con)}</div>' if con else '')
+            + ('<div class="sv-pota">' + ''.join(f'<a href="{file_sintomo(k, s)}"><b>{h(s["titolo"])}</b><span>{GRADO_CARTA[s["grado"]]}</span></a>' for s in senza) + '</div>' if senza else ''))
 
 
 def testa(briciole, titolo, sotto, foto):
@@ -177,7 +187,7 @@ def ponte(k):
 
 
 # in fondo a ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono
-PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Tieni Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
+PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png" alt="" width="56" height="56" loading="lazy"><span><b>Metti Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
 
 
 def conta(voce):
@@ -197,19 +207,24 @@ def pagina_pianta(k):
     cal = ''.join(f'<section id="{q["id"]}"><h3>{h(q["titolo"])}</h3><p>{h(q["testo"])}</p>{mesi(q["mesi"])}'
                   + (f'<p><a href="{file_potatura(k)}">Come si fa, passo per passo →</a></p>' if q['id'] == 'potare' and k in POTATURA else '') + '</section>' for q in p['domande'])
     return (testa(f'<a href="./">{NOME}</a> / {p["nome"]}', p['nome'], '<p class="grande">Tocca la foto che somiglia alla tua pianta.</p>', foto_grande(k, k))
-            + f'<div class="wrap sv-c"><section><h2>Cosa vedi?</h2><div class="sv-carte">{"".join(carta(k, s, True) for s in p["sintomi"])}</div></section>'
-            + f'<section><h2>Il calendario {DEL[k]}</h2><div class="sv-cal">{cal}</div></section>' + ponte(k)
+            + f'<div class="wrap sv-c"><section><h2>Cosa vedi?</h2>{griglia(k, p["sintomi"])}</section>'
+            + f'<section><h2>Il calendario {DEL[k]}</h2><p class="sv-chiave"><i></i>In verde i mesi giusti. Per l’acqua, i mesi in cui ne serve di più.</p><div class="sv-cal">{cal}</div></section>' + ponte(k)
             + fonti(sorted({f for s in p['sintomi'] for f in s['fonti']} | set(POTATURA.get(k, {}).get('fonti', [])))) + '</div>' + strisce(k) + conta(k))
+
+
+SPIEGA = '<p class="grande">Cerca la frase che descrive la tua pianta: sotto trovi la causa e cosa fare.</p>'
 
 
 def pagina_sintomo(k, s):
     p, n, f = PIANTE[k], len(s['cause']), nome_sintomo(k, s)
     sotto = '<p class="sv-dom">Si può salvare?</p>' + risposta(s, 'p')
     cause = ''.join(f'<article><p class="sv-se">{h(a)}</p><div><h3>{h(b)}</h3><p>{h(c)}</p></div></article>' for a, b, c in s['cause'])
-    altri = ''.join(carta(k, x, True) for x in p['sintomi'] if x is not s)
+    altri = griglia(k, [x for x in p['sintomi'] if x is not s])
+    if k == 'limone':
+        cause = cause.replace('«Rami che seccano»', '<a href="limone-rami-secchi.html">Limone con i rami che seccano</a>')
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', s['titolo'], sotto, foto_grande(f, k))
-            + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{cause}</section>' + invia(s['titolo'], f + '.html')
-            + f'<section><h2>Altri problemi {DEL[k]}</h2><div class="sv-carte">{altri}</div></section>' + ponte(k) + fonti(s['fonti']) + '</div>' + strisce(k) + conta(f))
+            + f'<div class="wrap sv-c"><section class="sv-cause"><h2>{"Quale somiglia alla tua?" if n > 1 else "Cosa è successo"}</h2>{SPIEGA if n > 1 else ""}{cause}</section>' + invia(s['titolo'], f + '.html')
+            + f'<section><h2>Altri problemi {DEL[k]}</h2>{altri}</section>' + ponte(k) + fonti(s['fonti']) + '</div>' + strisce(k) + conta(f))
 
 
 def pagina_potatura(k):
@@ -217,7 +232,7 @@ def pagina_potatura(k):
     sez = ''.join(f'<h2>{h(t)}</h2>' + (f'<p>{h(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{h(y)}</li>' for y in x) + '</ul>') for t, x in d['sez'])
     return (testa(f'<a href="./">{NOME}</a> / <a href="{k}.html">{p["nome"]}</a>', d['h1'], f'<p class="grande">{h(d["breve"])}</p>', foto_grande(k, k))
             + f'<div class="wrap sv-c"><section>{mesi(d["mesi"])}</section><section class="prosa">{sez}</section>' + invia(d['h1'], file_potatura(k))
-            + f'<section><h2>Se qualcosa non va</h2><div class="sv-carte">{"".join(carta(k, trova(k, i), True) for i in d["vedi"])}</div></section>'
+            + f'<section><h2>Se qualcosa non va</h2>{griglia(k, [trova(k, i) for i in d["vedi"]])}</section>'
             + f'<section><h2>Le altre potature</h2><div class="sv-pota">{potature(k)}</div></section>' + ponte(k) + fonti(d['fonti']) + '</div>' + conta(file_potatura(k)[:-5]))
 
 
@@ -254,17 +269,17 @@ def pagina_ricerca():
             '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="Es. limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
             '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button></p></div></div></div>'
             '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a></nav>'
-            + strisce() +
-            f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa succede alla tua pianta?</h2><p class="grande">Tocca la foto che le somiglia di più.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p class="sv-altri">Altri problemi</p><ul class="sv-elenco">{senza}</ul></section>'
+            + '<div class="wrap sv-titolo"><h2>Che pianta hai?</h2></div>' + strisce() +
+            f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa le succede?</h2><p class="grande">Tocca la foto che somiglia di più alla tua pianta.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p id="sv-piu" hidden><button class="btn" type="button">Mostra tutte le foto</button></p><p class="sv-altri">Altri problemi, senza foto</p><ul class="sv-elenco">{senza}</ul></section>'
             f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
-            '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Cinque piante in difficoltà, un minuto di tempo.</p><button class="btn" type="button">Gioca</button></div></section>'
-            '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png" alt="" width="88" height="88" loading="lazy"><h2>Tienila sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
+            '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Un gioco da un minuto: cinque piante che stanno male, scegli tu cosa fare.</p><button class="btn" type="button">Gioca</button></div></section>'
+            '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
             '<div class="sv-passi"><div><h3>Android</h3><ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home» o «Installa app».</li></ol></div>'
             '<div id="sv-ios"><h3>iPhone e iPad</h3><ol><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, il quadrato con la freccia in su.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol></div></div></div></section>'
             '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
             + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
-            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=5" defer></script>' + conta('index'))
+            f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=6" defer></script>' + conta('index'))
 
 
 def app_json():

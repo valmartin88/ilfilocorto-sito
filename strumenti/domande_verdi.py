@@ -44,7 +44,7 @@ GUIDE = {
              ('Se torna', 'Un olio minerale per piante soffoca gli insetti e funziona meglio su quelli giovani, di solito a maggio. Segui la dose sulla confezione e provalo prima su poche foglie. Non spruzzare sulle piante in fiore: ci lavorano le api.'),
              ('Per non rivederla', ['Controlla le piante nuove prima di metterle vicino alle altre.', 'Tieni lontane le formiche: proteggono la cocciniglia per la sua melata.', 'Pulisci le forbici con l’alcol tra una pianta e l’altra.'])], fonti=['coc', 'agb'], vedi=[('limone', 'scudetti')]),
     'afidi': dict(parole='insetti piccoli verdi neri formiche', gruppo='insetti', h1='Afidi: come eliminarli', title='Afidi neri, verdi e bianchi: come eliminarli', nome='Afidi', desc='Gli afidi, o pidocchi delle piante, arrivano in primavera sui germogli. Come toglierli con acqua e sapone e perché conviene lasciar lavorare le coccinelle.',
-        breve='Lavali via con acqua e sapone molle, dal basso verso l’alto, e ripeti. Se vedi coccinelle, lasciale fare.', mesi=[],
+        breve='Lavali via con acqua e sapone molle (quello per piante), dal basso verso l’alto, e ripeti. Se vedi coccinelle, lasciale fare.', mesi=[],
         sez=[('Come si riconoscono', ['Insetti piccoli e molli, verdi, neri, gialli o bianchi, tutti vicini sui germogli e sui boccioli.', 'Foglie nuove arricciate e appiccicose.', 'Il periodo peggiore va da aprile a giugno, con il tempo caldo e asciutto.']),
              ('Cosa fare subito', ['Bagna i germogli con un getto d’acqua, soprattutto sotto le foglie.', 'Usa un sapone molle per piante, con la dose della confezione. Ripeti dopo qualche giorno.', 'Taglia le punte più piene.']),
              ('Prima di usare un insetticida', 'Nei giardini gli afidi di solito restano pochi, perché coccinelle, sirfidi e crisope li mangiano. L’insetticida uccide anche loro e può colpire le api. Se vedi coccinelle o le loro larve, aspetta.'),
@@ -66,7 +66,7 @@ GUIDE = {
         sez=[('Come si riconosce', ['Polvere bianca sulle foglie, come farina. Se passi un dito viene via.', 'Parte dalle foglie giovani, poi arriva a rametti, boccioli e frutti.', 'Le foglie si arricciano, ingialliscono e seccano.']),
              ('Quando arriva', 'Con temperature miti o calde e umidità nell’aria, anche solo la rugiada della notte. Sulle zucchine di solito tra giugno e luglio.'),
              ('Cosa fare subito', ['Taglia le foglie più colpite e buttale nei rifiuti, non nel compost.', 'Pulisci le forbici prima di passare a un’altra pianta.', 'Se si allarga, usa un prodotto a base di zolfo autorizzato per quella pianta. Alcune, come il cetriolo, lo sopportano male: provalo prima su poche foglie e mai nelle ore calde.']),
-             ('Per non rivederlo', ['Lascia spazio tra le piante e togli i rami che chiudono la chioma.', 'Bagna la terra e non le foglie.', 'Poco azoto: le foglie molto tenere si ammalano prima.'])], fonti=['oid', 'oie'], vedi=[('zucchina', 'foglie-bianche'), ('vite', 'polvere-bianca')]),
+             ('Per non rivederlo', ['Lascia spazio tra le piante e togli i rami che chiudono la chioma.', 'Bagna la terra e non le foglie.', 'Poco concime: le foglie molto tenere si ammalano prima.'])], fonti=['oid', 'oie'], vedi=[('zucchina', 'foglie-bianche'), ('vite', 'polvere-bianca')]),
     'farfallina-dei-gerani': dict(gruppo='insetti', h1='Gerani con i fusti bucati: la farfallina', title='Farfallina dei gerani: come eliminarla', nome='Farfallina dei gerani', desc='Fusti bucati, boccioli vuoti e rametti che appassiscono: è la farfallina dei gerani. Come accorgersene presto, cosa tagliare e come bagnare.',
         breve='Taglia e butta i fusti con i fori, poi controlla boccioli e foglie ogni settimana.', mesi=[],
         sez=[('Come si riconosce', ['Un piccolo foro tondo nel fusto: da lì esce il bruco.', 'Boccioli mangiati o vuoti.', 'Rametti che appassiscono e diventano neri, anche se la terra è bagnata.', 'Una farfallina color bronzo che vola intorno ai vasi nelle ore di sole.']),
@@ -100,7 +100,7 @@ GUIDE = {
              ('Se hai un cane o un gatto', 'La pianta è tossica per loro: tienila dove non arrivano.')], fonti=['ste'], vedi=[]),
     'quando-potare-le-rose': dict(gruppo='potature', h1='Quando potare le rose', title='Quando potare le rose e come si fa', nome='Rose', desc='Le rose si potano tra febbraio e marzo, prima che partano le gemme. Quante gemme lasciare, come tagliare e cosa fare con le rampicanti.',
         breve='Tra febbraio e marzo, prima che si aprano le gemme. Dove gela tardi aspetta marzo.', mesi=[1, 2],
-        sez=[('Come tagliare', ['Taglia in obliquo, mezzo centimetro sopra una gemma, dalla parte opposta alla gemma.', 'Lascia 2 o 3 gemme per ramo. Nelle rampicanti 5 o 6.', 'Usa forbici affilate e pulite.']),
+        sez=[('Come tagliare', ['Taglia in obliquo, mezzo centimetro sopra una gemma (il rigonfiamento da cui nasce il ramo nuovo), dalla parte opposta alla gemma.', 'Lascia 2 o 3 gemme per ramo. Nelle rampicanti 5 o 6.', 'Usa forbici affilate e pulite.']),
              ('Cosa togliere', ['I rami secchi, rovinati dal gelo o molto vecchi, fino alla base.', 'I rami deboli.', 'Quelli che si incrociano al centro: la rosa vuole aria e luce.']),
              ('In estate', 'Dopo la prima fioritura, verso fine giugno, togli i fiori appassiti: ne arrivano altri.'),
              ('Gli errori più comuni', ['Potare troppo presto: il gelo rovina i tagli e le gemme.', 'Tagliare molto nei primi due anni: la pianta deve ancora riempirsi.'])], fonti=['ars', 'mtr'], vedi=[], anche=['rose-macchie-nere', 'afidi']),
@@ -151,7 +151,7 @@ def pagina(f):
     altre = righe(g['gruppo'], f) + (piante.potature() if g['gruppo'] == 'potature' else '')
     return (capo(f'<a href="quando-potare.html">Quando potare</a> / {g["nome"]}' if g['gruppo'] == 'potature' else g['nome'], g['h1'], g['breve']) + '<div class="wrap sv-c">'
             + (f'<section>{piante.mesi(g["mesi"])}</section>' if g['mesi'] and g['gruppo'] == 'potature' else '') + f'<section class="prosa">{sez}</section>' + piante.invia(g['h1'], f + '.html') + foto
-            + f'<section><h2>{NOMI[g["gruppo"]] if g["gruppo"] != "potature" else "Le altre potature"}</h2><div class="sv-pota">{anche}{altre}</div></section>' + piante.INVITO + fonti(g['fonti']) + '</div>' + piante.strisce() + piante.conta(f))
+            + (f'<section><h2>Ti può servire</h2><div class="sv-pota">{anche}</div></section>' if anche else '') + (f'<section><h2>{NOMI[g["gruppo"]] if g["gruppo"] != "potature" else "Le altre potature"}</h2><div class="sv-pota">{altre}</div></section>' if altre else '') + piante.INVITO + fonti(g['fonti']) + '</div>' + piante.strisce() + piante.conta(f))
 
 
 def pagina_potare():
@@ -159,7 +159,7 @@ def pagina_potare():
     v = [(piante.PIANTE[k]['nome'], piante.file_potatura(k), d['mesi']) for k, d in piante.POTATURA.items()] + [(g['nome'], f + '.html', g['mesi']) for f, g in GUIDE.items() if g['gruppo'] == 'potature']
     righe_t = ''.join(f'<tr><th scope="row"><a href="{f}">{n}</a></th>' + ''.join(f'<td{" class=sv-1" if m in mm else ""}><span class="sv-solo">{"sì" if m in mm else "no"}</span></td>' for m in range(12)) + '</tr>' for n, f, mm in sorted(v))
     ora = ''.join(f'<h3>{x.capitalize()}</h3><p>{", ".join(f"<a href={f}>{n.lower()}</a>" for n, f, mm in sorted(v) if m in mm) or "niente"}</p>' for m, x in enumerate(piante.MESI))
-    return (capo('Quando potare', 'Quando potare', 'Nove piante, mese per mese. Tocca il nome e leggi dove tagliare.')
+    return (capo('Quando potare', 'Quando potare', 'In verde i mesi giusti per tagliare. Tocca il nome della pianta e leggi come si fa.')
             + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><div class="sv-tab" style="margin-top:22px"><table><thead><tr><td></td>' + ''.join(f'<th scope="col"><abbr title="{x}">{x[0].upper()}</abbr></th>' for x in piante.MESI) + f'</tr></thead><tbody>{righe_t}</tbody></table></div></section>'
             '<section class="prosa"><h2>Tre regole che valgono sempre</h2><ul><li>Taglia quando non gela e non piove.</li><li>Usa forbici affilate e disinfettale tra una pianta e l’altra.</li><li>Meglio poco ogni anno che tanto in una volta.</li></ul></section>'
             f'<section><h2>Cosa potare, mese per mese</h2><div class="sv-mm">{ora}</div></section>' + piante.INVITO + fonti(['tic', 'ars', 'ort', 'mel', 'fic', 'lav']) + '</div>' + piante.strisce() + piante.conta('quando-potare'))
@@ -170,7 +170,7 @@ def pagina_gialle():
     return (capo('Foglie gialle', 'Perché le foglie diventano gialle', 'Quasi sempre è l’acqua: troppa o troppo poca. Guarda quali foglie ingialliscono e come.')
             + '<div class="wrap sv-c"><section class="prosa"><h2>Guarda come sono gialle</h2><ul><li>Terra sempre bagnata: troppa acqua. Lascia asciugare e svuota il sottovaso.</li><li>Gialle, ma con le nervature verdi: manca il ferro. Succede con acqua o terra calcarea.</li>'
             '<li>Gialle solo quelle vecchie, in basso: manca nutrimento.</li><li>A puntini chiari, con ragnatele sottili: è il <a href="ragnetto-rosso.html">ragnetto rosso</a>.</li><li>Gialle e appiccicose: cerca la <a href="cocciniglia.html">cocciniglia</a> o gli <a href="afidi.html">afidi</a>.</li><li>In casa, dalla parte della finestra: troppo sole diretto.</li></ul></section>'
-            + piante.invia('Perché le foglie diventano gialle', 'foglie-gialle.html') + f'<section><h2>Che pianta è?</h2><div class="sv-carte">{carte}</div><div class="sv-pota"><a href="orchidea-foglie-gialle.html"><b>Orchidea con le foglie gialle</b><span>Guarda le radici</span></a><a href="ficus-perde-le-foglie.html"><b>Ficus che perde le foglie</b><span>Spostamenti, aria secca, troppa acqua</span></a></div></section>'
+            + piante.invia('Perché le foglie diventano gialle', 'foglie-gialle.html') + f'<section><h2>Cerca la tua pianta</h2><div class="sv-carte">{carte}</div><div class="sv-pota"><a href="orchidea-foglie-gialle.html"><b>Orchidea con le foglie gialle</b><span>Guarda le radici</span></a><a href="ficus-perde-le-foglie.html"><b>Ficus che perde le foglie</b><span>Spostamenti, aria secca, troppa acqua</span></a></div></section>'
             + piante.INVITO + fonti(['agb', 'coc', 'rag', 'orp']) + '</div>' + piante.strisce() + piante.conta('foglie-gialle'))
 
 

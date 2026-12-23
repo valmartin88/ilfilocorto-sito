@@ -84,7 +84,7 @@
     {
      "id": "potare",
      "titolo": "Quando potare il limone",
-     "testo": "Da fine inverno all’estate, con tempo asciutto. Togli i rami secchi e i succhioni alla base. Mai dopo metà settembre: i tagli restano aperti alle malattie.",
+     "testo": "Da fine inverno all’estate, con tempo asciutto. Togli i rami secchi e i getti dritti che nascono alla base (i succhioni). Mai dopo metà settembre: i tagli restano aperti alle malattie.",
      "mesi": [
       2,
       3,
@@ -109,7 +109,7 @@
     {
      "id": "piantare",
      "titolo": "Quando piantare il limone",
-     "testo": "In primavera, passato il freddo. In vaso usa terriccio per agrumi e argilla espansa sul fondo.",
+     "testo": "In primavera, passato il freddo. In vaso usa terriccio per agrumi e uno strato di argilla espansa sul fondo.",
      "mesi": [
       2,
       3,
@@ -119,7 +119,7 @@
     {
      "id": "raccogliere",
      "titolo": "Quando raccogliere i limoni",
-     "testo": "Dipende dalla varietà: molte danno il raccolto più grande tra autunno e primavera. Taglia il picciolo con le forbici, non tirare.",
+     "testo": "Dipende dalla varietà: molte danno il raccolto più grande tra autunno e primavera. Taglia il gambo con le forbici, non tirare.",
      "mesi": [
       0,
       1,
@@ -141,7 +141,7 @@
       [
        "La foglia è gialla ma le nervature restano verdi",
        "Manca il ferro",
-       "Succede con acqua o terra calcarea. Usa ferro chelato sul terriccio e acqua poco calcarea."
+       "Succede con acqua o terra calcarea. Metti sulla terra del ferro per piante (sulla confezione c’è scritto «ferro chelato») e bagna con acqua poco calcarea."
       ],
       [
        "La terra è sempre bagnata",
@@ -151,7 +151,7 @@
       [
        "Ingialliscono le foglie vecchie, le nuove sono verdi",
        "Manca nutrimento",
-       "In primavera dai un concime per agrumi ricco di azoto."
+       "In primavera dai un concime per agrumi."
       ],
       [
        "Ingiallisce un solo lato e i rametti seccano dalla punta",
@@ -173,7 +173,7 @@
       [
        "È successo dopo il freddo o uno spostamento",
        "Freddo o sbalzo di temperatura",
-       "Il limone regge bene fino a circa 3–5 °C. Riparalo vicino a un muro a sud e avvolgi vaso e chioma con tessuto non tessuto."
+       "Il limone regge bene fino a circa 3–5 °C. Riparalo vicino a un muro a sud e copri vaso e rami con un telo per piante (tessuto non tessuto)."
       ],
       [
        "È in casa, vicino al termosifone",
@@ -227,7 +227,7 @@
       [
        "Placchette rosse o marroni che si staccano con l’unghia",
        "Cocciniglia",
-       "Se sono poche toglile con un panno umido. Blocca le formiche, che la proteggono, e sfoltisci la chioma."
+       "Se sono poche toglile con un panno umido. Blocca le formiche, che la proteggono, e togli qualche ramo interno."
       ],
       [
        "Fiocchi bianchi come cotone",
@@ -248,7 +248,7 @@
       [
        "Ci sono scie argentate nella foglia",
        "Minatrice degli agrumi",
-       "Colpisce solo le foglie giovani. Su una pianta adulta di solito basta aspettare. Non esagerare con l’azoto in estate."
+       "Colpisce solo le foglie giovani. Su una pianta adulta di solito basta aspettare. Non dare troppo concime in estate."
       ],
       [
        "Ci sono insetti verdi o neri sotto",
@@ -296,7 +296,7 @@
     {
      "id": "seminare",
      "titolo": "Quando seminare il basilico",
-     "testo": "A inizio primavera, quando non gela più. Poi dirada le piantine.",
+     "testo": "A inizio primavera, quando non gela più. Poi lascia solo le piantine più forti.",
      "mesi": [
       2,
       3,
@@ -408,7 +408,7 @@
     {
      "id": "innaffiare",
      "titolo": "Quanto innaffiare il pomodoro",
-     "testo": "Poco e regolare, la mattina presto o la sera, al piede. Se dai tanta acqua dopo il secco, i frutti si spaccano.",
+     "testo": "Poco e regolare, la mattina presto o la sera, alla base. Se dai tanta acqua dopo il secco, i frutti si spaccano.",
      "mesi": [
       4,
       5,
@@ -449,7 +449,7 @@
       [
        "Il sotto del frutto è scuro, secco e infossato",
        "Marciume apicale",
-       "Non è un fungo. L’acqua arriva a sbalzi e il calcio non arriva al frutto. Bagna poco e regolare, pacciama e non esagerare con il concime."
+       "Non è un fungo. L’acqua arriva a sbalzi e il calcio non arriva al frutto. Bagna poco e regolare, copri la terra con paglia o foglie secche e non esagerare con il concime."
       ]
      ],
      "fonti": [
@@ -466,7 +466,7 @@
       [
        "Macchie scure e umide, che crescono in pochi giorni",
        "Peronospora",
-       "Togli subito le foglie colpite e non bagnare la chioma. Non metterle nel compost."
+       "Togli subito le foglie colpite e non bagnare le altre. Non metterle nel compost."
       ],
       [
        "Macchie ad anelli, come un bersaglio, dalle foglie basse",
@@ -476,7 +476,7 @@
       [
        "Gallerie chiare e larghe",
        "Tuta absoluta",
-       "Stacca le foglie con le gallerie e metti una trappola a feromone."
+       "Stacca le foglie con le gallerie e metti una trappola a feromone, che attira la farfallina: la trovi nei negozi di agraria."
       ]
      ],
      "fonti": [
@@ -493,7 +493,7 @@
       [
        "Le foglie si arrotolano in alto nei giorni caldi, ma sono verdi",
        "Caldo e sete",
-       "È una difesa. Bagna regolare e pacciama la terra."
+       "È una difesa. Bagna regolare e copri la terra con paglia o foglie secche."
       ],
       [
        "Le foglie nuove sono piccole, gialle e deformi",
@@ -534,7 +534,7 @@
     {
      "id": "potare",
      "titolo": "Quando potare l’olivo",
-     "testo": "Prima che riparta la vegetazione, di solito tra febbraio e metà aprile, quando non gela più. Sempre con tempo asciutto.",
+     "testo": "Prima che la pianta riparta, di solito tra febbraio e metà aprile, quando non gela più. Sempre con tempo asciutto.",
      "mesi": [
       1,
       2,
@@ -583,7 +583,7 @@
       [
        "Macchie tonde ad anelli con un bordo giallo",
        "Occhio di pavone",
-       "È un fungo che ama pioggia e umidità. Pota ogni anno per far passare l’aria e non dare troppo azoto. Se le foglie cadono in tanti rami, chiedi a un vivaio o a un tecnico."
+       "È un fungo che ama pioggia e umidità. Pota ogni anno per far passare l’aria e non dare troppo concime. Se le foglie cadono in tanti rami, chiedi a un vivaio o a un tecnico."
       ]
      ],
      "fonti": [
@@ -621,12 +621,12 @@
       [
        "Punte delle foglie bruciate e rami secchi sparsi",
        "Può essere Xylella",
-       "Serve un’analisi. Avvisa il Servizio fitosanitario della tua regione e non spostare rami o piante."
+       "Serve un’analisi. Avvisa il Servizio fitosanitario della tua regione, l’ufficio che segue le malattie delle piante e non spostare rami o piante."
       ],
       [
        "È successo dopo una gelata",
        "Danno da freddo",
-       "Aspetta la ripresa in primavera, poi taglia il secco."
+       "Aspetta che rispunti in primavera, poi taglia il secco."
       ]
      ],
      "fonti": [
@@ -677,7 +677,7 @@
     {
      "id": "piantare",
      "titolo": "Quando piantare la vite",
-     "testo": "Quando è a riposo, tra novembre e marzo, se la terra non è gelata. Compra barbatelle certificate.",
+     "testo": "Quando è a riposo, tra novembre e marzo, se la terra non è gelata. Compra piantine certificate (si chiamano barbatelle).",
      "mesi": [
       1,
       2,
@@ -722,7 +722,7 @@
       [
        "Polvere bianca o grigia, acini che si spaccano",
        "Oidio, o mal bianco",
-       "Apri la chioma. Lo zolfo si usa in anticipo, mai sopra i 32 °C perché brucia le foglie."
+       "Togli qualche foglia intorno ai grappoli, così passa l’aria. Lo zolfo si usa in anticipo, mai sopra i 32 °C perché brucia le foglie."
       ],
       [
        "Velo sottile che va via con le dita, uva sana",
@@ -743,7 +743,7 @@
       [
        "Si arrotolano verso il basso e i grappoli seccano",
        "Può essere flavescenza dorata",
-       "La lotta è obbligatoria. Avvisa il Servizio fitosanitario della tua regione: te lo dicono loro cosa fare."
+       "La lotta è obbligatoria. Avvisa il Servizio fitosanitario della tua regione, l’ufficio che segue le malattie delle piante: te lo dicono loro cosa fare."
       ]
      ],
      "fonti": [
@@ -759,7 +759,7 @@
       [
        "Muffa grigia sugli acini",
        "Botrite",
-       "Togli gli acini marci e sfoglia intorno ai grappoli. L’anno dopo dai meno azoto."
+       "Togli gli acini marci e anche qualche foglia intorno ai grappoli. L’anno dopo dai meno concime."
       ]
      ],
      "fonti": [
@@ -785,7 +785,7 @@
     {
      "id": "innaffiare",
      "titolo": "Quanto innaffiare le zucchine",
-     "testo": "Molto quando ci sono i frutti: in estate anche ogni giorno, al piede. La terra resta umida, mai zuppa.",
+     "testo": "Molto quando ci sono i frutti: in estate anche ogni giorno, alla base. La terra resta umida, mai zuppa.",
      "mesi": [
       4,
       5,

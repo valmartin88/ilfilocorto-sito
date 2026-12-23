@@ -97,6 +97,6 @@ def pagina_anno():
             celle += f'<td{f" class={cl}" if cl else ""}><span class="sv-solo">{", ".join(modi) or "no"}</span></td>'
         righe += f'<tr><th scope="row">{n}</th>{celle}</tr>'
     return (capo(f'<a href="./">{piante.NOME}</a> / Cosa piantare', 'Cosa piantare', 'Venticinque ortaggi, mese per mese. Scegli il mese e trovi cosa seminare in terra, cosa tenere al riparo e cosa trapiantare.')
-            + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><p class="sv-leg"><span class="sv-1">in terra</span><span class="sv-0">al riparo</span><span class="sv-2">trapianto</span></p>'
+            + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><p class="sv-leg"><span class="sv-1">in terra</span><span class="sv-0">al riparo</span><span class="sv-2">trapianto</span></p><p>In terra: semini direttamente nell’orto. Al riparo: semini in un vasetto, in casa o in serra. Trapianto: sposti la piantina nell’orto.</p>'
             '<div class="sv-tab"><table><thead><tr><td></td>' + ''.join(f'<th scope="col"><abbr title="{x}">{x[0].upper()}</abbr></th>' for x in piante.MESI) + f'</tr></thead><tbody>{righe}</tbody></table></div></section>'
             + piante.INVITO + fonti() + '</div>' + piante.strisce() + piante.conta('cosa-piantare'))
