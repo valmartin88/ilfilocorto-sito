@@ -254,11 +254,40 @@ def altre(titolo_occhiello, titolo, voci):
 # ---------- Guide per i produttori ----------
 # Intestazione di src/guide/<slug>.html: titolo, h1, desc, breve, intro, data (AAAA-MM-GG); facoltativi: foto, foto_alt,
 # nota (a chi chiedere, se non è la ASL), aggiornata (AAAA-MM-GG: data dell'ultima revisione, per «Aggiornata a», dateModified e sitemap).
+# vicine (tre slug separati da virgola: le «Altre guide» in fondo), evidenza (un numero: in home passa davanti alle altre uscite dello stesso giorno).
+
+# «Altre guide» in fondo a ogni guida: quelle che servono subito dopo, scelte per argomento. Così ogni guida riceve collegamenti e Google la trova importante.
+# Le guide nuove che non sono in elenco mostrano le tre più recenti; si possono scegliere scrivendo «vicine: slug, slug, slug» nell'intestazione.
+VICINE = {
+    'quaderno-di-campagna-digitale': 'patentino-fitosanitario, partita-iva-agricola, documenti-per-vendere-ai-ristoranti',
+    'patentino-fitosanitario': 'quaderno-di-campagna-digitale, partita-iva-agricola, quante-olive-per-un-litro-di-olio',
+    'partita-iva-agricola': 'vendere-prodotti-agricoli-senza-partita-iva, quaderno-di-campagna-digitale, listino-per-ristoranti',
+    'vendere-prodotti-agricoli-senza-partita-iva': 'partita-iva-agricola, vendere-uova, quaderno-di-campagna-digitale',
+    'vendere-uova': 'vendere-prodotti-agricoli-senza-partita-iva, partita-iva-agricola, etichetta-prodotti-alimentari-piccoli-produttori',
+    'quante-olive-per-un-litro-di-olio': 'vendere-olio-ai-ristoranti, quaderno-di-campagna-digitale, partita-iva-agricola',
+    'vendere-olio-ai-ristoranti': 'quante-olive-per-un-litro-di-olio, listino-per-ristoranti, etichetta-prodotti-alimentari-piccoli-produttori',
+    'documenti-per-vendere-ai-ristoranti': 'haccp-piccoli-produttori, etichetta-prodotti-alimentari-piccoli-produttori, quaderno-di-campagna-digitale',
+    'haccp-piccoli-produttori': 'documenti-per-vendere-ai-ristoranti, etichetta-prodotti-alimentari-piccoli-produttori, quaderno-di-campagna-digitale',
+    'etichetta-prodotti-alimentari-piccoli-produttori': 'documenti-per-vendere-ai-ristoranti, haccp-piccoli-produttori, partita-iva-agricola',
+    'listino-per-ristoranti': 'cosa-chiede-uno-chef, vendere-ai-ristoranti, partita-iva-agricola',
+    'cosa-chiede-uno-chef': 'vendere-ai-ristoranti, listino-per-ristoranti, documenti-per-vendere-ai-ristoranti',
+    'vendere-ai-ristoranti': 'cosa-chiede-uno-chef, listino-per-ristoranti, partita-iva-agricola',
+    'vendere-prodotti-tipici-hotel-b2b': 'vendere-ai-ristoranti, presidi-slow-food-ristorazione, partita-iva-agricola',
+    'vendere-formaggi-ai-ristoranti': 'cerchiamo-produttori-di-formaggi-stagionati, haccp-piccoli-produttori, etichetta-prodotti-alimentari-piccoli-produttori',
+    'cerchiamo-produttori-di-formaggi-stagionati': 'vendere-formaggi-ai-ristoranti, haccp-piccoli-produttori, vendere-prodotti-tipici-hotel-b2b',
+    'vendere-miele-a-ristoranti-e-hotel': 'cerchiamo-produttori-di-miele, vendere-prodotti-agricoli-senza-partita-iva, etichetta-prodotti-alimentari-piccoli-produttori',
+    'cerchiamo-produttori-di-miele': 'vendere-miele-a-ristoranti-e-hotel, partita-iva-agricola, vendere-prodotti-tipici-hotel-b2b',
+    'filiera-corta-km-0': 'vendere-ai-ristoranti, presidi-slow-food-ristorazione, vendere-uova',
+    'presidi-slow-food-ristorazione': 'filiera-corta-km-0, vendere-prodotti-tipici-hotel-b2b, cosa-chiede-uno-chef',
+}
+
 
 def guide(nuove):
     tutte = [(g['slug'], g['h1'], g['breve']) for g in nuove] + STORICHE
     for g in nuove:
-        vicine = ''.join(voce(s + '.html', t, b) for s, t, b in [t for t in tutte if t[0] != g['slug']][:3])
+        scelte = [t for s in (g.get('vicine') or VICINE.get(g['slug'], '')).split(',') for t in tutte if t[0] == s.strip()]
+        scelte += [t for t in tutte if t[0] != g['slug'] and t not in scelte]
+        vicine = ''.join(voce(s + '.html', t, b) for s, t, b in scelte[:3])
         articolo(g, 'Guide', 'guide/', g.get('nota') or 'Questa guida è informativa e riassume le regole generali. Per i casi particolari fa fede la norma, e l\'ufficio a cui chiedere è la ASL del tuo territorio.',
                  altre('Continua a leggere', 'Altre guide', vicine) + cta('../'), menu='guide/')
     dopo = '<div class="etichette"><a href="../territori/">Territori →</a><a href="../prova.html">Sei pronto? Fai la prova →</a>' + ('<a href="../per-le-cucine/">Per chi cucina →</a>' if STATO['cucine'] else '') + '</div>'
@@ -564,7 +593,7 @@ def costruisci():
     schede_piante = filo_verde()
 
     # In home: le ultime uscite (si aggiornano da sole) e, quando ci sono, i produttori della rete.
-    uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: t[1].get('data', ''), reverse=True)
+    uscite = sorted([('guide/', g) for g in nuove] + [('territori/', d) for d in zone] + [('per-le-cucine/', d) for d in piatti], key=lambda t: (t[1].get('data', ''), t[1].get('evidenza', '')), reverse=True)   # «evidenza: 2» nell'intestazione: prima delle altre uscite lo stesso giorno
     uscite = [u for u in uscite if u[1]['slug'] != 'vendere-ai-ristoranti'][:3]
     ultime = (voce('guide/vendere-ai-ristoranti.html', 'Come vendere ai ristoranti', 'La guida da cui partire.')
               + ''.join(voce(base + d['slug'] + '.html', d['h1'], d['breve']) for base, d in uscite))
