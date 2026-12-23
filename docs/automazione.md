@@ -128,3 +128,7 @@ Serve anche a Google: un link da un'azienda vera pesa più di un articolo in pi�
   Contenuto: auguri + un consiglio pratico vero (es. le 3 cose che uno chef guarda in un campione o in un'etichetta) con link a una guida;
   l'invito resta in una riga in fondo. Testo da far approvare a Val prima dell'invio. Chi non risponde nemmeno a quella non si ricontatta mai più.
 - Chi non risponde a un invito per due settimane: nel foglio contatti stato «Nessuna risposta» (nota con la data).
+
+## Collegamenti tra le guide (23/12/2026)
+Google mette da parte le pagine nuove che ricevono pochi collegamenti: il 23/12 aveva letto ma non ancora messo tra i risultati il quaderno di campagna (6 collegamenti) e la partita IVA agricola (3), mentre le guide con più di 20 c'erano già. Da allora le «Altre guide» in fondo a ogni guida sono scelte per argomento (elenco VICINE in build.py, oppure campo «vicine» nell'intestazione della guida).
+Per ogni guida nuova: scrivere «vicine» e aggiungere la guida nuova alle «vicine» di almeno due guide dello stesso argomento.
