@@ -18,7 +18,7 @@ function json(array $d, int $stato = 200): void {
     exit;
 }
 
-function pulito(mixed $v, int $max): string {
+function pulito($v, int $max): string {
     return is_string($v) ? mb_substr(trim((string)preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v)), 0, $max) : '';
 }
 
@@ -31,7 +31,7 @@ function quanto(array $v): string {
 }
 
 // Legge il file, lascia fare la modifica e lo riscrive, tutto con il file bloccato.
-function lista(callable $fai): mixed {
+function lista(callable $fai) {
     $h = @fopen(dirname(file_numeri()) . '/pronti.json', 'c+');
     if (!$h || !flock($h, LOCK_EX)) { return null; }
     $d = json_decode((string)stream_get_contents($h), true);
