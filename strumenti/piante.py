@@ -284,8 +284,9 @@ def pagina_pro():
           ('«Arriva un controllo»', 'Il registro dei trattamenti è già in ordine: lo stampi su un foglio, o scarichi il file per chi ti segue le pratiche.', 0),
           ('Ti scrive lui la mattina', 'Gelo in arrivo, ore per trattare, lavori, attese finite: un avviso sul telefono all’ora che scegli, anche ad app chiusa.', 0),
           ('I lavori fissi tornano da soli', 'Ogni settimana, ogni mese, ogni anno: lo scrivi una volta. Quando tocchi «Fatto» finisce nel registro e l’app mette la data della volta dopo.', 0),
+          ('Il magazzino si scala da solo', 'Scrivi una volta quanto mangime, rame o concime hai. L’app toglie quello che usi e ti avvisa prima che finisca.', 0),
           ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
-          ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
+          ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti, anche ogni settimana. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
           ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
           ('«Come stanno le piante?»', 'Guarda il campo dal satellite, lo confronta con un mese prima e ti porta davanti alla zona più debole.', 1),
           ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1)]
