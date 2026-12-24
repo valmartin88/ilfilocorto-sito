@@ -42,3 +42,43 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(risposta);
   e.waitUntil(risposta.then(function () { return messa }).catch(function () { }));
 });
+
+// ---------- avvisi sul telefono, anche ad app chiusa ----------
+// Il nostro server manda solo un colpo, vuoto, all'ora scelta. È il telefono a leggere qui i dati lasciati dall'app, a chiedere il meteo e a scrivere l'avviso:
+// campi, animali e lavori non escono mai dal telefono.
+// il numero cresce di uno quando cambia avvisi.js (e si rimonta «La mia azienda», che ha dentro lo stesso testo)
+importScripts('avvisi.js?v=1');
+var DATI = new URL('avvisi-dati.json', self.registration.scope).href;
+function leggiDati() { return caches.open('avvisi').then(function (c) { return c.match(DATI) }).then(function (r) { return r ? r.json() : null }).catch(function () { return null }) }
+function meteoOre(D) {
+  if (!D || !D.pos) return Promise.resolve(null);
+  var vecchie = D.ore && D.ore.length ? D.ore : null, stop = pausa(8000).then(function () { return vecchie });
+  return Promise.race([stop, fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + D.pos[0] + '&lon=' + D.pos[1]).then(function (r) { return r.json() }).then(function (j) { return fvOre(j, Date.now()) }).catch(function () { return vecchie })]);
+}
+function mostra(a) {
+  return self.registration.showNotification(a.titolo, { body: a.testo, icon: 'icona-192.png?v=2', badge: 'avviso.png', tag: 'giornata', renotify: true, silent: !a.forte, lang: 'it' });
+}
+// un avviso si deve vedere sempre: iPhone toglie il permesso a chi riceve il colpo e non mostra niente
+self.addEventListener('push', function (e) {
+  e.waitUntil(leggiDati().then(function (D) { return meteoOre(D).then(function (ore) { return fvAvviso(D || {}, ore, new Date(), new Date().getHours() >= 15) }) })
+    .catch(function () { return { titolo: 'Filo Verde', testo: 'Apri l’app per vedere la giornata.', forte: true } }).then(mostra));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var dove = new URL('azienda/#oggi', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) {
+    var f = l.filter(function (c) { return c.url.indexOf('/filo-verde/azienda/') > 0 })[0];
+    return f ? f.focus() : self.clients.openWindow(dove);
+  }).catch(function () { return self.clients.openWindow(dove) }));
+});
+// il browser ha cambiato l'indirizzo degli avvisi: si dice al server quello nuovo
+self.addEventListener('pushsubscriptionchange', function (e) {
+  e.waitUntil(leggiDati().then(function (D) {
+    if (!D || !D.chiave) return;
+    var b = atob(D.chiave.replace(/-/g, '+').replace(/_/g, '/')), k = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) k[i] = b.charCodeAt(i);
+    return self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k }).then(function (n) {
+      return fetch('../avvisi.php', { method: 'POST', body: JSON.stringify({ indirizzo: n.endpoint, prima: e.oldSubscription ? e.oldSubscription.endpoint : '', mattina: D.mattina || '', sera: D.sera || '' }) });
+    });
+  }));
+});

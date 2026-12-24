@@ -50,4 +50,6 @@ http_response_code(204);
 if ($vera && !$robot) {
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
     try { require_once __DIR__ . '/avvisa.php'; avvisa_motori(); } catch (Throwable $e) { }
+    // di riserva: gli avvisi sul telefono li manda il server ogni cinque minuti (vedi avvisi.php), ma se quel giro salta ci pensa una visita
+    try { require_once __DIR__ . '/avvisi.php'; avvisi_giro(); } catch (Throwable $e) { }
 }

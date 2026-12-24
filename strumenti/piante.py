@@ -282,6 +282,8 @@ def pagina_pro():
           ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.', 0),
           ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro.', 0),
           ('«Arriva un controllo»', 'Il registro dei trattamenti è già in ordine: lo stampi su un foglio, o scarichi il file per chi ti segue le pratiche.', 0),
+          ('Ti scrive lui la mattina', 'Gelo in arrivo, ore per trattare, lavori, attese finite: un avviso sul telefono all’ora che scegli, anche ad app chiusa.', 0),
+          ('I lavori fissi tornano da soli', 'Ogni settimana, ogni mese, ogni anno: lo scrivi una volta. Quando tocchi «Fatto» finisce nel registro e l’app mette la data della volta dopo.', 0),
           ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
           ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
           ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
@@ -291,7 +293,7 @@ def pagina_pro():
            ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie, registro e la sua stampa. Il primo mese è aperta anche la Pro. Poi satellite, soldi, costo al chilo e il conto di quanto ti resta si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
            ('Non sono pratico di telefoni: ce la faccio?', 'Sì. Tocchi un tasto e dici cosa hai fatto, l’app scrive al posto tuo. Per vedere come si usa c’è la <a href="azienda/#demo">demo di un minuto</a>.'),
            ('Devo scaricare un’altra app?', 'No, è sempre Filo Verde. In alto passi da «Piante» a «La mia azienda».'),
-           ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Puoi scaricarli quando vuoi e portarli su un altro.'),
+           ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Puoi scaricarli quando vuoi e portarli su un altro. Se accendi gli avvisi, al nostro server arrivano solo un indirizzo tecnico e l’ora: il testo lo scrive il telefono.'),
            ('Funziona nei campi senza rete?', 'Sì. Senza rete mancano solo il meteo nuovo e le immagini dal satellite.'),
            ('Manda il registro agli enti?', 'No. Ti prepara i dati in ordine per il tuo CAA, che ti dice come trasmetterli. Cosa cambia dal 2027 lo spiega la guida al <a href="../guide/quaderno-di-campagna-digitale.html">quaderno di campagna digitale</a>.'),
            ('Sostituisce il tecnico?', 'No. Ti aiuta a riconoscere un problema in tempo. Per i trattamenti contano l’etichetta e il tuo tecnico, per gli animali la ricetta e il veterinario.')]
