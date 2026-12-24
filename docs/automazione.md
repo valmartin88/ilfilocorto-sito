@@ -99,6 +99,14 @@ Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se 
 - La logica del testo è in `site/filo-verde/avvisi.js`, copiata dentro «La mia azienda» quando la si monta. Se cambia: rimontare la pagina e alzare di uno `avvisi.js?v=` in `sw.js`.
 - iPhone: solo dall'app messa sulla schermata Home (iOS 16.4 o più nuovo). iPhone toglie il permesso a chi riceve un segnale e non mostra niente: per questo l'avviso si mostra sempre, senza suono se non c'è niente di urgente.
 
+## Copia al sicuro di Filo Verde
+
+- `site/copia.php` conserva in `filocorto-dati/copie` i dati che il telefono ha già chiuso (AES-GCM, chiave ricavata dal codice con PBKDF2). Il codice non arriva mai al
+  server: chi lo perde non recupera i dati, e noi non possiamo aiutarlo. Il nome del file non basta per leggere o cancellare una copia.
+- Si aggiorna da sola 20 secondi dopo l'ultimo cambiamento. Non scrive sopra se un altro telefono ha cambiato la copia o se qui c'è meno della metà delle cose: chiede.
+- Le foto del registro non ci sono: per quelle c'è la copia su file in «I tuoi dati». Le copie ferme da un anno si cancellano da sole.
+- Se cambia il modo di chiudere i dati (`chiaveC`, `chiudiC`), le copie già fatte vanno ancora aperte: aggiungere il modo nuovo, non sostituire il vecchio.
+
 ## Visite, clic e moduli (dal 23/12/2026)
 
 `conta.php` conta anche le pagine della mappa, i clic verso candidatura, richiesta e WhatsApp; `invia.php` conta i moduli arrivati e quali prodotti chiedono le cucine.
