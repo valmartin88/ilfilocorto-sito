@@ -224,6 +224,8 @@ def pagina_regione(r):
     marchi = ''.join(riga(n, f'<b class="marchio-t">{"DOP" if t == "D" else "IGP"}</b>') for t, n in dop)
     gruppi = ''.join(f'<details class="gruppo-t"><summary><h3>{c}</h3><small>{len(v)}</small></summary><ul class="nomi-t">{"".join(riga(n) for n in v)}</ul></details>' for c, v in pat.items())
     nota = ' Alcuni nomi sono scritti in dialetto, come nell\'elenco ufficiale.'
+    if r == 'Piemonte':  # è un vino aromatizzato, ma Qualivita lo conta tra i cibi IGP
+        nota = ' Il Vermut di Torino è un vino aromatizzato: c\'è perché la banca dati Qualigeo lo mette tra i cibi.' + nota
     return (f'<div class="wrap scheda-t"><div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a></p>'
             f'<div class="alto-t"><div><h1>Prodotti tipici {di}</h1><p class="grande">{quanti(r)} prodotti tradizionali e {len(dop)} tra DOP e IGP.</p></div>{mappa(regione=r)}</div></div>'
             f'<section class="prima-t"><h2>Da conoscere</h2><div class="griglia-t">{"".join(carta(p) for p in PRODOTTI if p["regione"] == r)}</div></section>'
