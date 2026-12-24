@@ -88,6 +88,16 @@ Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se 
 - Inviare le email approvate dalla casella di Filo Corto.
 - Accorciare l'intervallo con cui il server scarica l'archivio.
 
+## Avvisi sul telefono di Filo Verde (dal 24/12/2026)
+
+- `site/avvisi.php` manda un segnale **vuoto** all'ora scelta (tra 0 e 9 minuti dopo, al massimo tre ore in ritardo, una volta al giorno). Il testo lo scrive
+  il telefono: `sw.js` legge i dati lasciati dall'app e chiede il meteo. Sul server ci sono solo l'indirizzo tecnico, le ore e due date: `filocorto-dati/avvisi-telefono.json`.
+- **Chi lo fa partire**: un'operazione pianificata nel cPanel di Serverplan («Cron Jobs»), ogni 5 minuti:
+  `curl -s https://ilfilocorto.it/avvisi.php >/dev/null 2>&1`. Senza, parte solo quando qualcuno visita il sito (da `conta.php`): di notte non basta.
+- Aprirlo tante volte non fa danni: ogni avviso parte una volta sola. Le chiavi le crea da solo la prima volta, nello stesso file: se il file si perde, l'app si iscrive di nuovo da sola quando la si apre.
+- La logica del testo è in `site/filo-verde/avvisi.js`, copiata dentro «La mia azienda» quando la si monta. Se cambia: rimontare la pagina e alzare di uno `avvisi.js?v=` in `sw.js`.
+- iPhone: solo dall'app messa sulla schermata Home (iOS 16.4 o più nuovo). iPhone toglie il permesso a chi riceve un segnale e non mostra niente: per questo l'avviso si mostra sempre, senza suono se non c'è niente di urgente.
+
 ## Visite, clic e moduli (dal 23/12/2026)
 
 `conta.php` conta anche le pagine della mappa, i clic verso candidatura, richiesta e WhatsApp; `invia.php` conta i moduli arrivati e quali prodotti chiedono le cucine.
