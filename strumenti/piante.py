@@ -281,13 +281,14 @@ def pagina_pro():
           ('«Quanta acqua serve?»', 'Ti dà i litri per ogni campo, con il caldo e la pioggia degli ultimi giorni. Per vite, olivo, agrumi, frutteto e molti ortaggi.', 0),
           ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.', 0),
           ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro.', 0),
+          ('«Arriva un controllo»', 'Il registro dei trattamenti è già in ordine: lo stampi su un foglio, o scarichi il file per chi ti segue le pratiche.', 0),
           ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
+          ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
           ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
           ('«Come stanno le piante?»', 'Guarda il campo dal satellite, lo confronta con un mese prima e ti porta davanti alla zona più debole.', 1),
-          ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1),
-          ('«Arriva un controllo»', 'Stampi tutti i trattamenti in ordine, su un foglio.', 1)]
+          ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1)]
     dom = [('Devo registrarmi?', 'No. Apri «La mia azienda», scrivi il nome del campo o degli animali e cominci.'),
-           ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie e registro. Il primo mese è aperta anche la Pro. Poi satellite, soldi, costo al chilo, vendite e stampa per i controlli si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
+           ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie, registro e la sua stampa. Il primo mese è aperta anche la Pro. Poi satellite, soldi, costo al chilo e il conto di quanto ti resta si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
            ('Non sono pratico di telefoni: ce la faccio?', 'Sì. Tocchi un tasto e dici cosa hai fatto, l’app scrive al posto tuo. Per vedere come si usa c’è la <a href="azienda/#demo">demo di un minuto</a>.'),
            ('Devo scaricare un’altra app?', 'No, è sempre Filo Verde. In alto passi da «Piante» a «La mia azienda».'),
            ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Puoi scaricarli quando vuoi e portarli su un altro.'),
