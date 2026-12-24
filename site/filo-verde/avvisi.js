@@ -1,6 +1,6 @@
 // Filo Verde – cosa scrivere nell'avviso della mattina e della sera.
 // Lo stesso conto serve all'app, che lo mostra in anteprima, e a sw.js, che lo fa ad app chiusa. Qui niente rete e niente memoria: entrano i dati, esce il testo.
-// Dati: {pos:[lat,lon], colt:[[nome,coltura]], stalla:1 animali da latte, capi:1 animali, tratta:1, piano:[{d:'2027-01-08', t:'testo, {g} diventa oggi o domani', k:0 importante | 1 lavoro da fare | 2 promemoria}], ore:[...]}
+// Dati: {pos:[lat,lon], colt:[[nome,coltura]], stalla:1 animali da latte, capi:1 animali, tratta:1, piano:[{d:'2027-01-08', t:'testo, {g} diventa oggi o domani', k:0 importante | 1 lavoro da fare | 2 promemoria}], ore:[...], immagine:1 se il satellite ha un'immagine nuova}
 // Ore del meteo: {t inizio, c gradi, v vento km/h, p pioggia nell'ora, u umidità}
 
 // al buio non si tratta: il sole deve essere sopra l'orizzonte all'inizio e alla fine dell'ora
@@ -53,6 +53,7 @@ const fvAvviso = (D, ore, adesso, sera) => {
   sue.filter(x => !x.k).forEach(x => forti.push(x.t)); // le cose che cambiano la giornata: attese finite, parti, scadenze vicine
   if (fare.length) righe.unshift(`Da fare: ${fare.slice(0, 3).map(x => x.t).join('; ')}${fare.length > 3 ? `; e altri ${fare.length - 3}` : ''}`);
   sue.filter(x => x.k === 2).forEach(x => righe.push(x.t));
+  if (D.immagine) righe.push('C’è un’immagine nuova dal satellite: apri l’app e guardo se una parte del campo peggiora');
   if (tardi.length) righe.push(tardi.length === 1 ? `In ritardo: ${tardi[0].t}` : `${tardi.length} lavori in ritardo`);
   const tutto = [...forti, ...righe], forte = forti.length > 0 || fare.length > 0;
   // il titolo è la prima cosa, tagliata alla prima frase; il resto va sotto

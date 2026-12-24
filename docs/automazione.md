@@ -107,6 +107,16 @@ Seconda parte, solo se la lettura delle pagine web è permessa in quel giro (se 
 - Le foto del registro non ci sono: per quelle c'è la copia su file in «I tuoi dati». Le copie ferme da un anno si cancellano da sole.
 - Se cambia il modo di chiudere i dati (`chiaveC`, `chiudiC`), le copie già fatte vanno ancora aperte: aggiungere il modo nuovo, non sostituire il vecchio.
 
+## Calendario, satellite e vendite di Filo Verde
+
+- **Di stagione**: i lavori di 14 colture sono in `CAL`, le fonti in `CALF`. Ogni riga è `chiave|lavoro|dal|al|tipo|perché|quanto spesso`. Niente dosi e niente prodotti. I periodi
+  valgono per pianura e collina: prima della primavera vanno riletti da un agronomo. `S.cal['campo|chiave']` è l'ultimo anno chiuso (9999 = non serve mai).
+- **Satellite da solo**: ad app aperta, al massimo una volta al giorno e solo se l'ultima immagine ha almeno 5 giorni, cerca un'immagine senza nuvole (circa 5 MB). `peggioS` confronta ogni
+  punto con circa un mese prima: avvisa solo se una zona perde almeno 8 punti e almeno 8 più del resto del campo. Non parte con il risparmio dati o la rete lenta.
+  Ad app chiusa `sw.js` guarda solo se l'elenco delle immagini ne ha una nuova, e lo scrive nell'avviso.
+- **Vendite**: la pagina legge le vendite già nel registro. `r.fat` = fattura fatta, `S.cli[cliente]` = con questo cliente non serve, `S.nof` = le fatture le fa chi compra. Il promemoria esce in
+  «Oggi» nei primi 10 giorni del mese e nell'avviso del giorno 1. Non è un documento fiscale e non dà consigli fiscali: tenerlo scritto nella pagina.
+
 ## Visite, clic e moduli (dal 23/12/2026)
 
 `conta.php` conta anche le pagine della mappa, i clic verso candidatura, richiesta e WhatsApp; `invia.php` conta i moduli arrivati e quali prodotti chiedono le cucine.

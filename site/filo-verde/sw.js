@@ -47,7 +47,7 @@ self.addEventListener('fetch', function (e) {
 // Il nostro server manda solo un colpo, vuoto, all'ora scelta. È il telefono a leggere qui i dati lasciati dall'app, a chiedere il meteo e a scrivere l'avviso:
 // campi, animali e lavori non escono mai dal telefono.
 // il numero cresce di uno quando cambia avvisi.js (e si rimonta «La mia azienda», che ha dentro lo stesso testo)
-importScripts('avvisi.js?v=1');
+importScripts('avvisi.js?v=2');
 var DATI = new URL('avvisi-dati.json', self.registration.scope).href;
 function leggiDati() { return caches.open('avvisi').then(function (c) { return c.match(DATI) }).then(function (r) { return r ? r.json() : null }).catch(function () { return null }) }
 function meteoOre(D) {
@@ -55,12 +55,37 @@ function meteoOre(D) {
   var vecchie = D.ore && D.ore.length ? D.ore : null, stop = pausa(8000).then(function () { return vecchie });
   return Promise.race([stop, fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + D.pos[0] + '&lon=' + D.pos[1]).then(function (r) { return r.json() }).then(function (j) { return fvOre(j, Date.now()) }).catch(function () { return vecchie })]);
 }
+// Il satellite: solo un'occhiata all'elenco delle immagini, pochi KB, al massimo ogni tre giorni (ogni quattordici se l'ha già detto).
+// Il confronto punto per punto lo fa l'app quando si apre. D.sat: [{t: quadrato della griglia, d: ultima immagine letta}]
+var S2 = 'https://sentinel-cogs.s3.us-west-2.amazonaws.com/', VISTE = new URL('avvisi-sat.json', self.registration.scope).href;
+function mese(n) { var q = new Date(); q = new Date(q.getFullYear(), q.getMonth() - n, 1); return q.getFullYear() + '/' + (q.getMonth() + 1) }
+function limpida(z) {
+  return Promise.all([0, 1].map(function (n) { return fetch(S2 + '?list-type=2&delimiter=/&prefix=sentinel-s2-l2a-cogs/' + z.t + '/' + mese(n) + '/').then(function (r) { return r.text() }) })).then(function (l) {
+    var p = [], r = /<Prefix>([^<]*\/([^<\/]*_(\d{4})(\d\d)(\d\d)_\d_L2A)\/)<\/Prefix>/g, x;
+    while ((x = r.exec(l.join('')))) { var d = x[3] + '-' + x[4] + '-' + x[5]; if (Date.parse(d) - Date.parse(z.d) >= 432e6) p.push([d, S2 + x[1] + x[2] + '.json']) }
+    p.sort(function (a, b) { return a[0] < b[0] ? 1 : -1 });
+    return Promise.all(p.slice(0, 3).map(function (q) { return fetch(q[1]).then(function (r) { return r.json() }).then(function (j) { return j.properties['eo:cloud_cover'] < 30 }) })).then(function (v) { return v.indexOf(true) >= 0 });
+  });
+}
+function immagineNuova(D) {
+  var l = (D && D.sat) || []; if (!l.length || (D.satF && fvIso(new Date()) > D.satF)) return Promise.resolve(false);
+  var firma = JSON.stringify(l), cerca = caches.open('avvisi').then(function (c) {
+    return c.match(VISTE).then(function (r) { return r ? r.json() : {} }).then(function (m) {
+      if (m.q && Date.now() - m.q < (m.si && m.firma === firma ? 12096e5 : 2592e5) - 36e5) return false;
+      return Promise.all(l.slice(0, 2).map(limpida)).then(function (v) {
+        var si = v.indexOf(true) >= 0;
+        return c.put(VISTE, new Response(JSON.stringify({ q: Date.now(), si: si, firma: firma }))).then(function () { return si });
+      });
+    });
+  }).catch(function () { return false });
+  return Promise.race([cerca, pausa(8000).then(function () { return false })]);
+}
 function mostra(a) {
   return self.registration.showNotification(a.titolo, { body: a.testo, icon: 'icona-192.png?v=2', badge: 'avviso.png', tag: 'giornata', renotify: true, silent: !a.forte, lang: 'it' });
 }
 // un avviso si deve vedere sempre: iPhone toglie il permesso a chi riceve il colpo e non mostra niente
 self.addEventListener('push', function (e) {
-  e.waitUntil(leggiDati().then(function (D) { return meteoOre(D).then(function (ore) { return fvAvviso(D || {}, ore, new Date(), new Date().getHours() >= 15) }) })
+  e.waitUntil(leggiDati().then(function (D) { return Promise.all([meteoOre(D), immagineNuova(D)]).then(function (x) { if (D) D.immagine = x[1]; return fvAvviso(D || {}, x[0], new Date(), new Date().getHours() >= 15) }) })
     .catch(function () { return { titolo: 'Filo Verde', testo: 'Apri l’app per vedere la giornata.', forte: true } }).then(mostra));
 });
 self.addEventListener('notificationclick', function (e) {

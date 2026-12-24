@@ -271,13 +271,13 @@ VICINE = {
     'etichetta-prodotti-alimentari-piccoli-produttori': 'documenti-per-vendere-ai-ristoranti, haccp-piccoli-produttori, partita-iva-agricola',
     'listino-per-ristoranti': 'cosa-chiede-uno-chef, vendere-ai-ristoranti, partita-iva-agricola',
     'cosa-chiede-uno-chef': 'vendere-ai-ristoranti, listino-per-ristoranti, documenti-per-vendere-ai-ristoranti',
-    'vendere-ai-ristoranti': 'cosa-chiede-uno-chef, listino-per-ristoranti, partita-iva-agricola',
-    'vendere-prodotti-tipici-hotel-b2b': 'vendere-ai-ristoranti, presidi-slow-food-ristorazione, partita-iva-agricola',
+    'vendere-ai-ristoranti': 'cosa-chiede-uno-chef, documenti-per-vendere-ai-ristoranti, partita-iva-agricola',
+    'vendere-prodotti-tipici-hotel-b2b': 'vendere-ai-ristoranti, cerchiamo-produttori-di-miele, partita-iva-agricola',
     'vendere-formaggi-ai-ristoranti': 'cerchiamo-produttori-di-formaggi-stagionati, haccp-piccoli-produttori, etichetta-prodotti-alimentari-piccoli-produttori',
-    'cerchiamo-produttori-di-formaggi-stagionati': 'vendere-formaggi-ai-ristoranti, haccp-piccoli-produttori, vendere-prodotti-tipici-hotel-b2b',
+    'cerchiamo-produttori-di-formaggi-stagionati': 'vendere-formaggi-ai-ristoranti, haccp-piccoli-produttori, cerchiamo-produttori-di-miele',
     'vendere-miele-a-ristoranti-e-hotel': 'cerchiamo-produttori-di-miele, vendere-prodotti-agricoli-senza-partita-iva, etichetta-prodotti-alimentari-piccoli-produttori',
     'cerchiamo-produttori-di-miele': 'vendere-miele-a-ristoranti-e-hotel, partita-iva-agricola, vendere-prodotti-tipici-hotel-b2b',
-    'filiera-corta-km-0': 'vendere-ai-ristoranti, presidi-slow-food-ristorazione, vendere-uova',
+    'filiera-corta-km-0': 'vendere-ai-ristoranti, presidi-slow-food-ristorazione, cerchiamo-produttori-di-miele',
     'presidi-slow-food-ristorazione': 'filiera-corta-km-0, vendere-prodotti-tipici-hotel-b2b, cosa-chiede-uno-chef',
 }
 
