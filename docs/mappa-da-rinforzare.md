@@ -11,10 +11,10 @@ che escono nella scheda sotto «Se lo compri per la cucina». Modello: `monte-ve
 | scheda | regione | stato |
 |---|---|---|
 | monte-veronese | Veneto | fatta 2026-12-22 |
-| farina-di-neccio | Toscana | da fare |
-| pisello-centogiorni | Campania | da fare |
-| peperone-crusco | Basilicata | da fare |
-| castelmagno | Piemonte | da fare |
+| farina-di-neccio | Toscana | fatta 2026-12-25 |
+| pisello-centogiorni | Campania | poche fonti |
+| peperone-crusco | Basilicata | fatta 2026-12-25 |
+| castelmagno | Piemonte | fatta 2026-12-25 |
 | nocciola-del-piemonte | Piemonte | da fare |
 | peperone-di-carmagnola | Piemonte | da fare |
 | fontina | Valle d'Aosta | da fare |
