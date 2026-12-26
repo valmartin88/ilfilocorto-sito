@@ -663,6 +663,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .oro-f{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
 .oro-f>img{width:100%;height:clamp(380px,43vw,600px);object-fit:cover}.oro-f>div{align-self:center;padding:40px 32px 40px max(24px,calc((100vw - 1160px)/2 + 24px))}
 .oro-f p{margin:16px 0 20px;color:#d9dcd8;max-width:26em}.oro-f a{color:#fff}.oro-f>img{order:2}
+@media (min-width:761px) and (max-width:1170px){.et-h.dx{transform:translate(-56%,calc(-100% - 22px))}}
 @media (max-width:1170px){.js .t2 .menu,.js .t2 .menu a,.js .t2 .menu a[aria-current]{border-color:rgba(18,48,43,.18)}}
 @media (max-width:1000px){.oro-f{grid-template-columns:1fr}.oro-f>img{order:0;height:auto}.oro-f>div{padding:0 24px 56px}}
 @media (max-width:760px){
