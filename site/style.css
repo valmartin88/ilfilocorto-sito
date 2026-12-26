@@ -812,3 +812,5 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 @media(max-width:760px){.az-fa .wrap>div,.az-p>div{grid-template-columns:1fr}.sv-schermi.az-s{grid-template-columns:1fr 1fr;gap:28px 14px}}
 .sv-pro-t .wrap>div{padding-bottom:clamp(8px,4.5vw,64px)}.az-p small{margin-left:8px}.sv-dd summary{padding-right:38px}.az-s+.piccolo{margin-top:22px}#elenco-eppo td:last-child,#elenco-eppo th:last-child{width:9em;text-align:right;padding-right:0}#elenco-eppo td{padding:9px 0}
 @media(min-width:761px){#elenco-eppo .em-a{display:block;columns:3 270px;column-gap:52px}#elenco-eppo .em-a>div{margin-bottom:38px}#elenco-eppo .sv-num{overflow:visible}#elenco-eppo h3{break-after:avoid}#elenco-eppo thead,#elenco-eppo tr{break-inside:avoid}#elenco-eppo thead{break-after:avoid}}
+table.g-due{min-width:0;margin:0 0 22px}.g-due td{color:var(--testo);line-height:1.5}.g-due td:last-child,.g-due td strong{color:var(--ink)}.g-due td:last-child{width:42%}
+.nota p+p{margin-top:12px}

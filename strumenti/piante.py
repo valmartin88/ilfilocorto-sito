@@ -179,6 +179,8 @@ def testa(briciole, titolo, sotto, foto):
 
 
 PRO = 'app-agricoltura-gratis.html'   # la presentazione dell'app per chi produce (azienda_pagina.py). Fino al 26/12/2026 era filo-verde-pro.html, che ora porta qui
+PRODOTTO = ('<section class="sv-invito"><div><h2>Hai un prodotto di cui vai fiero?</h2><p>Filo Corto cerca produttori italiani da far conoscere alle cucine. Ci mandi un assaggio: se ci convince, entri nella rete.</p></div>'
+            '<a class="btn" href="../produttori.html#candidati">Candida il tuo prodotto</a></section>')
 INVITO = ('<section class="sv-invito"><div><h2>Coltivi o allevi per lavoro?</h2><p>Filo Verde tiene il registro dei trattamenti, misura i campi, segue gli animali e fa i conti. Gratis. E se il tuo prodotto ci convince, entri nella rete di Filo Corto.</p></div>'
           f'<div class="sv-due-b"><a class="btn" href="{PRO}">Guarda gli strumenti →</a><a href="../produttori.html#candidati">Candida il tuo prodotto</a></div></section>')
 PONTI = {   # pianta -> dal vaso al prodotto
@@ -300,7 +302,7 @@ def pagina_ricerca():
             '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png?v=2" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
             '<div class="sv-passi"><div><h3>Android</h3><ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home» o «Installa app».</li></ol></div>'
             '<div id="sv-ios"><h3>iPhone e iPad</h3><ol><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, il quadrato con la freccia in su.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol></div></div></div></section>'
-            '<div class="wrap sv-c">' + INVITO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
+            '<div class="wrap sv-c">' + PRODOTTO + '<details class="sv-cred"><summary>Fonti e autori delle foto</summary><p>Un aiuto per capire, non una diagnosi. Le fonti dei testi sono in fondo a ogni scheda. Foto da Wikimedia Commons, ridimensionate:</p><ul>'
             + ''.join(f'<li>{h(v[0])}: {crediti(f)}</li>' for f, v in FOTO.items()) + '</ul></details></div>'
             f'<script type="application/json" id="sv-dati">{blocco}</script><script src="app.js?v=6" defer></script>' + conta('index'))
 
