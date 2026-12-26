@@ -68,7 +68,7 @@ function limpida(z) {
   });
 }
 function immagineNuova(D) {
-  var l = (D && D.sat) || []; if (!l.length || (D.satF && fvIso(new Date()) > D.satF)) return Promise.resolve(false);
+  var l = (D && D.sat) || []; if (!l.length) return Promise.resolve(false);
   var firma = JSON.stringify(l), cerca = caches.open('avvisi').then(function (c) {
     return c.match(VISTE).then(function (r) { return r ? r.json() : {} }).then(function (m) {
       if (m.q && Date.now() - m.q < (m.si && m.firma === firma ? 12096e5 : 2592e5) - 36e5) return false;
