@@ -161,3 +161,24 @@ Serve anche a Google: un link da un'azienda vera pesa più di un articolo in pi�
 ## Collegamenti tra le guide (23/12/2026)
 Google mette da parte le pagine nuove che ricevono pochi collegamenti: il 23/12 aveva letto ma non ancora messo tra i risultati il quaderno di campagna (6 collegamenti) e la partita IVA agricola (3), mentre le guide con più di 20 c'erano già. Da allora le «Altre guide» in fondo a ogni guida sono scelte per argomento (elenco VICINE in build.py, oppure campo «vicine» nell'intestazione della guida).
 Per ogni guida nuova: scrivere «vicine» e aggiungere la guida nuova alle «vicine» di almeno due guide dello stesso argomento.
+
+## Filo Verde tutta gratis (26/12/2026)
+
+Regola di Val (26/12): l'app è tutta gratis, si paga solo l'assistente. Sostituisce la vecchia regola della Pro a pagamento.
+
+**Sorgenti dell'app.** Non si modifica `site/filo-verde/azienda/index.html`. Si modificano `src.html` e i pezzi in `pezzi/`, poi `./fai.sh` senza argomenti monta l'app e ricostruisce il sito. Copia in `/mnt/project-files/filo-verde-2612/sorgenti/`. Le cartelle vecchie e gli script in `passi/` sono già serviti: non rilanciarli.
+
+**Pagine.**
+- `strumenti/azienda_pagina.py`: la presentazione, `app-agricoltura-gratis.html`. Il vecchio indirizzo `filo-verde-pro.html` ci rimanda.
+- `strumenti/conti_pagine.py`: calcoli, calendario lunare, scadenze, codici EPPO. I conti sono in `strumenti/conti.json` e `site/filo-verde/conti.js`, gli stessi dell'app.
+- `strumenti/colture.json`: esce da `pezzi/colture.js`.
+- Titolo cambiato o pagina nuova: `build.py`, poi `node strumenti/condividi.cjs CARATTERI`, poi di nuovo `build.py`.
+
+**Ogni anno, a dicembre.** In `conti_pagine.py` cambiare `ANNO`, `AGGIORNATA` e `CONTROLLO`, ricontrollare le scadenze sulle fonti (anche in `pezzi/scadenze.js`), poi `build.py`, `node strumenti/luna_pdf.cjs CARATTERI` per il foglio da stampare e di nuovo `build.py`.
+
+**Per accendere l'assistente** (`site/ia.php`, oggi spento). Chiavi e conti li crea e li inserisce solo Val.
+1. Chiave Anthropic con tetto di spesa mensile.
+2. Stripe: due link di pagamento (4,99 € al mese, 39 € l'anno), portale clienti, chiave limitata alla sola lettura di sessioni e abbonamenti. Dopo il pagamento il link torna a `https://ilfilocorto.it/filo-verde/azienda/?sessione={CHECKOUT_SESSION_ID}#assistente`.
+3. Sul server il file `../filocorto-dati/ia.php`, fuori dal sito: `<?php return ['chiave'=>'','tetto_mese'=>20,'stripe'=>'','link'=>['mese'=>'','anno'=>'','gestisci'=>''],'rete'=>[],'tetto_prove'=>8];`
+4. Prima: IVA, condizioni di vendita e recesso con il commercialista; privacy aggiornata (domande e foto vanno ad Anthropic, che le conserva fino a 30 giorni; i pagamenti li gestisce Stripe).
+5. Togliere «Non è ancora acceso» da `azienda_pagina.py`.
