@@ -313,7 +313,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
            'Niente magazzino, niente rivendita. Mettiamo in contatto chi produce e chi compra per mestiere, con le stesse regole per tutti.')
  + fascia_foto('mercato', 'Il banco di un mercato rionale')
  + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi i campioni', 'Li assaggiamo uno per uno.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR e i prodotti che ci hanno convinto.')) +
-       '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Dal listino.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
+       '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Tra i prodotti assaggiati.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le fa il produttore, nei giorni scritti nel suo listino. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
  + sez(passi(('Prima di tutto, l\'assaggio.', 'Ogni prodotto, ogni volta, senza eccezioni.'),
              ('A giudicare sono chef veri.', 'Più palati, mai uno solo: gente che cucina ogni giorno.'),
