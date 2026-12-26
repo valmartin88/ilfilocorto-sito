@@ -33,7 +33,7 @@ const CONTI_F = (() => {
     },
     semina(v) {
       if (!pos(v.pm, v.mille, v.g, v.ha) || v.g > 100) return null; const a = v.pm * v.mille / v.g;
-      return { g: n(a * v.ha, a * v.ha < 100 ? 1 : 0) + ' kg', s: v.ha === 1 ? 'di semente per ettaro' : `di semente per ${n(v.ha, 2)} ettari`, l: [...(v.ha === 1 ? [] : [['Per ettaro', n(a, a < 100 ? 1 : 0) + ' kg']]), ['Semi per metro quadrato', n(v.pm / v.g * 100)]] }
+      return { g: n(a * v.ha, a * v.ha < 100 ? 1 : 0) + ' kg', s: v.ha === 1 ? 'di semente per ettaro' : `di semente per ${n(v.ha, 2)} ettari`, l: [...(v.ha === 1 ? [] : [['Per ettaro', n(a, a < 100 ? 1 : 0) + ' kg']]), ['Semi da mettere, per metro quadrato', n(v.pm / v.g * 100)]] }
     },
     irriga(v) {
       if (!pos(v.l, v.n, v.p)) return null; const h = v.l / (v.n * v.p);
@@ -73,7 +73,7 @@ const CONTI_F = (() => {
       return { g: eu(c + f + m), s: 'all’ora', l: [['Gasolio', eu(c)], ['Spese dell’anno', eu(f)], ...(m ? [['Chi guida', eu(m)]] : [])] }
     },
     pioggia(v) {
-      if (!pos(v.mm, v.ha)) return null; const m3 = v.mm * v.ha * 10;
+      if (!pos(v.mm, v.ha)) return null; const m3 = v.mm * (v.u === 'mq' ? v.ha / 1e4 : v.ha) * 10;
       return { g: m3 >= 1 ? n(m3) + ' metri cubi' : n(m3 * 1000) + ' litri', s: 'd’acqua su tutto il terreno', l: [['Per metro quadrato', n(v.mm, 1) + (v.mm === 1 ? ' litro' : ' litri')], ['In litri', n(m3 * 1000)]] }
     },
     lati(v) {

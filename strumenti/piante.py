@@ -12,6 +12,7 @@ CARTELLA = 'filo-verde/'
 NOME = 'Filo Verde'
 USCITA = '2026-12-23'      # prima pubblicazione
 AGGIORNATA = '2026-12-23'  # ultima revisione dei testi: la leggono Google (dateModified) e la mappa del sito
+RIVISTE = {'index.html': '2026-12-26', 'app-agricoltura-gratis.html': '2026-12-26', 'campo-dal-satellite.html': '2026-12-26'}   # le pagine cambiate dopo
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 _D = json.loads((pathlib.Path(__file__).parent / 'piante.json').read_text(encoding='utf-8'))
 PIANTE = _D['piante']
@@ -177,8 +178,8 @@ def testa(briciole, titolo, sotto, foto):
     return (f'<div class="sv-testa"><div class="sv-t"><p class="briciole"><a href="../">Filo Corto</a> / {briciole}</p><h1>{h(titolo)}</h1>{sotto}</div>{foto}</div>')
 
 
-PRO = 'filo-verde-pro.html'
-INVITO = ('<section class="sv-invito"><div><h2>Coltivi per lavoro?</h2><p>Con Filo Verde tieni sul telefono campi, animali, trattamenti e acqua. Gratis. E se il tuo prodotto ci convince, entri nella rete di Filo Corto.</p></div>'
+PRO = 'app-agricoltura-gratis.html'   # la presentazione dell'app per chi produce (azienda_pagina.py). Fino al 26/12/2026 era filo-verde-pro.html, che ora porta qui
+INVITO = ('<section class="sv-invito"><div><h2>Coltivi o allevi per lavoro?</h2><p>Filo Verde tiene il registro dei trattamenti, misura i campi, segue gli animali e fa i conti. Gratis. E se il tuo prodotto ci convince, entri nella rete di Filo Corto.</p></div>'
           f'<div class="sv-due-b"><a class="btn" href="{PRO}">Guarda gli strumenti →</a><a href="../produttori.html#candidati">Candida il tuo prodotto</a></div></section>')
 PONTI = {   # pianta -> dal vaso al prodotto
     'pomodoro': '<section class="sv-invito"><div><h2>Il pomodoro del Vesuvio</h2><p>Passate e pomodori di Le Logge del Vesuvio, assaggiati da noi.</p></div><a class="btn" href="../produttori/le-logge.html">Conosci il produttore →</a></section>',
@@ -271,45 +272,8 @@ def telefono(f, testo, pigra=True):
 
 
 def fascia_pro():
-    return ('<section class="sv-pro"><div class="wrap"><div><h2>Se coltivi per lavoro, c’è molto di più</h2><p class="grande">Filo Verde ti dice ogni mattina cosa fare nei campi e in stalla. Gratis, senza registrazione.</p>'
-            f'<p><a class="btn" href="{PRO}">Guarda gli strumenti</a></p></div>' + telefono('pro-oggi', 'La mia azienda sul telefono: la cosa più importante di oggi') + '</div></section>')
-
-
-def pagina_pro():
-    fa = [('«A che ora posso trattare?»', 'Guarda vento e pioggia ora per ora, dove sei tu, e ti dà le ore giuste di oggi e domani.', 0),
-          ('«Quando posso raccogliere?»', 'Conta al posto tuo i giorni di carenza dopo ogni trattamento.', 0),
-          ('«Quanta acqua serve?»', 'Ti dà i litri per ogni campo, con il caldo e la pioggia degli ultimi giorni. Per vite, olivo, agrumi, frutteto e molti ortaggi.', 0),
-          ('«Posso vendere il latte?»', 'Dopo una cura conta i giorni di attesa di latte, uova e carne. Ti avvisa anche se la produzione cala e quando nasce un vitello.', 0),
-          ('Il registro si scrive in una frase', '«Ieri ho raccolto 80 chili di limoni»: lo scrivi o lo dici, e finisce nel registro.', 0),
-          ('«Arriva un controllo»', 'Il registro dei trattamenti è già in ordine: lo stampi su un foglio, o scarichi il file per chi ti segue le pratiche.', 0),
-          ('Ti scrive lui la mattina', 'Gelo in arrivo, ore per trattare, lavori, attese finite: un avviso sul telefono all’ora che scegli, anche ad app chiusa.', 0),
-          ('I lavori fissi tornano da soli', 'Ogni settimana, ogni mese, ogni anno: lo scrivi una volta. Quando tocchi «Fatto» finisce nel registro e l’app mette la data della volta dopo.', 0),
-          ('«Quando si pota?»', 'Il calendario dei lavori per 14 colture, dalla vite al limone. Ti dice cosa fare adesso nei tuoi campi e quando il periodo sta per finire.', 0),
-          ('Il magazzino si scala da solo', 'Scrivi una volta quanto mangime, rame o concime hai. L’app toglie quello che usi e ti avvisa prima che finisca.', 0),
-          ('«Leggimi la giornata»', 'Un tocco e l’app ti legge ad alta voce cosa fare oggi. Oppure lo mandi su WhatsApp a chi lavora con te.', 0),
-          ('«Ho 50 chili pronti»', 'Lo scrivi una volta. L’app controlla che si possa vendere e prepara il messaggio per i tuoi clienti, anche ogni settimana. Se vuoi lo manda anche a Filo Corto, per le cucine.', 0),
-          ('Le scadenze non scappano', 'Patentino, irroratrice, assicurazione: ti avvisa due mesi prima.', 0),
-          ('«Come stanno le piante?»', 'Guarda i campi dal satellite circa una volta a settimana, da solo. Se una parte peggiora te lo dice, e ti ci porta con il telefono.', 1),
-          ('«Quanto guadagno?»', 'Calcola quanto ti costa un chilo e ti avvisa se hai venduto sotto costo.', 1),
-          ('«Quali fatture mancano?»', 'Mette le vendite in ordine per cliente e per mese. A fine mese ti ricorda quelle senza fattura, e mandi l’elenco al commercialista.', 1)]
-    dom = [('Devo registrarmi?', 'No. Apri «La mia azienda», scrivi il nome del campo o degli animali e cominci.'),
-           ('Quanto costa?', 'Quasi tutto è gratis, per sempre: campi, animali, meteo, acqua, malattie, registro e la sua stampa. Il primo mese è aperta anche la Pro. Poi satellite, soldi, vendite in ordine, costo al chilo e il conto di quanto ti resta si chiudono, e il resto continua. Il prezzo te lo diciamo prima, e niente si rinnova da solo. Per i primi produttori che entrano nella rete di Filo Corto la Pro resta gratis.'),
-           ('Non sono pratico di telefoni: ce la faccio?', 'Sì. Tocchi un tasto e dici cosa hai fatto, l’app scrive al posto tuo. Per vedere come si usa c’è la <a href="azienda/#demo">demo di un minuto</a>.'),
-           ('Devo scaricare un’altra app?', 'No, è sempre Filo Verde. In alto passi da «Piante» a «La mia azienda».'),
-           ('Dove finiscono i miei dati?', 'Restano sul tuo telefono. Se accendi gli avvisi, al nostro server arrivano solo un indirizzo tecnico e l’ora. Se accendi la copia al sicuro, arriva un pacchetto chiuso che noi non possiamo leggere.'),
-           ('E se perdo il telefono?', 'Accendi la copia al sicuro: si aggiorna da sola e la riapri su un altro telefono con il tuo codice. Il codice ce l’hai solo tu, quindi scrivilo su un foglio.'),
-           ('Funziona nei campi senza rete?', 'Sì. Senza rete mancano solo il meteo nuovo e le immagini dal satellite.'),
-           ('Manda il registro agli enti?', 'No. Ti prepara i dati in ordine per il tuo CAA, che ti dice come trasmetterli. Cosa cambia dal 2027 lo spiega la guida al <a href="../guide/quaderno-di-campagna-digitale.html">quaderno di campagna digitale</a>.'),
-           ('Sostituisce il tecnico?', 'No. Ti aiuta a riconoscere un problema in tempo. Per i trattamenti contano l’etichetta e il tuo tecnico, per gli animali la ricetta e il veterinario.')]
-    lista = lambda k: ''.join(f'<article><p class="sv-se">{a}</p><div><p>{b}</p></div></article>' for a, b, c in fa if c == k)
-    return ('<div class="sv-pro sv-pro-t"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">' + NOME + '</a> / Per chi coltiva e alleva</p><h1>L’app per la tua azienda agricola</h1><p class="grande">La apri la mattina e ti dice cosa fare oggi. Gratis, senza registrazione.</p>'
-            '<p class="sv-due-b"><a class="btn" href="azienda/">Comincia gratis</a><a href="azienda/#demo">Guarda la demo, un minuto</a></p></div>' + telefono('pro-oggi', 'La pagina Oggi: la cosa più importante e il tasto per dire cosa hai fatto', False) + '</div></div>'
-            '<div class="wrap sv-c"><section class="sv-cause"><h2>Gratis, per sempre</h2>' + lista(0) + '</section>'
-            '<section class="sv-cause"><h2>Con la Pro, aperta il primo mese</h2>' + lista(1) + '</section>'
-            '<section class="sv-schermi"><figure>' + telefono('pro-azienda', 'I campi, ognuno con raccolta, acqua e vigore') + '<figcaption><b>I tuoi campi</b>Per ognuno: se puoi raccogliere, l’acqua e come sta dal satellite.</figcaption></figure><figure>'
-            + telefono('pro-soldi', 'La pagina Soldi: guadagno, incassato e costi') + '<figcaption><b>Soldi, nella Pro</b>Quanto resta davvero. I numeri qui sono di esempio.</figcaption></figure></section>'
-            '<section><h2>Prima di cominciare</h2>' + ''.join(f'<details class="sv-dd"><summary>{a}</summary><p>{b}</p></details>' for a, b in dom) + '</section>'
-            '<section class="sv-invito"><div><h2>Comincia con un campo</h2><p>Scrivi il nome e cosa ci coltivi. Bastano due minuti.</p></div><a class="btn" href="azienda/">Comincia gratis</a></section></div>' + conta(PRO[:-5]))
+    return ('<section class="sv-pro"><div class="wrap"><div><h2>Produci per lavoro? Qui c’è tutta l’azienda</h2><p class="grande">Registro dei trattamenti, meteo, misure, animali, lotti, conti e scadenze. Gratis, senza registrazione.</p>'
+            f'<p><a class="btn" href="{PRO}">Guarda gli strumenti</a></p></div>' + telefono('azienda-oggi', 'La mia azienda sul telefono: la cosa più importante di oggi') + '</div></section>')
 
 
 def pagina_ricerca():
@@ -318,19 +282,19 @@ def pagina_ricerca():
     giro = [c[i] for i in range(max(map(len, con))) for c in con if i < len(c)]
     senza = ''.join(f'<li><a href="{file_sintomo(k, s)}">{h(s["titolo"])}</a></li>' for k, p in PIANTE.items() for s in p['sintomi'] if nome_sintomo(k, s) not in FOTO)
     filtri = '<div class="sv-filtri" hidden><button type="button" aria-pressed="true" data-k="">Tutte</button>' + ''.join(f'<button type="button" aria-pressed="false" data-k="{k}">{p["nome"]}</button>' for k, p in PIANTE.items()) + '</div>'
-    dati = {'voci': [list(v) for v in tutte() + __import__('domande_verdi').voci() + __import__('calcolatori').voci() + nota_semine() + [(PRO, 'L’app per la tua azienda agricola', 'azienda agricola campo campi registro trattamenti trattamento quaderno campagna app allevatore allevamento stalla satellite agricoltore produttore vigneto oliveto limoneto irrigazione costi guadagno raccolto vendere', '', [])]], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
+    dati = {'voci': [list(v) for v in tutte() + __import__('domande_verdi').voci() + __import__('calcolatori').voci() + __import__('conti_pagine').voci() + nota_semine() + [(PRO, 'L’app gratis per la tua azienda agricola', 'azienda agricola campo campi registro trattamenti trattamento quaderno campagna app allevatore allevamento stalla satellite agricoltore produttore vigneto oliveto limoneto irrigazione costi guadagno raccolto vendere lotti etichetta allergeni magazzino', '', [])]], 'a': __import__('semine').A, 'nomi': {k: p['nome'] for k, p in PIANTE.items()},
             'gioco': [[nome_sintomo(k, trova(k, i)) if nome_sintomo(k, trova(k, i)) in FOTO else k, d, r, g, trova(k, i)['cause'][0][2]] for k, i, d, r, g in GIOCO]}
     blocco = json.dumps(dati, ensure_ascii=False).replace('<', '\\u003c')
     return ('<div class="sv-cop"><div class="wrap"><div><p class="briciole"><a href="../">Filo Corto</a> / ' + NOME + f'</p><h1>Cura le tue piante</h1></div>'
             '<div class="sv-cerca"><p class="grande">Scrivi la pianta e cosa le succede. Ti diciamo perché e cosa fare.</p>'
             '<label class="sv-solo" for="sv-cerca">Cerca pianta e problema</label><input id="sv-cerca" type="search" autocomplete="off" placeholder="Es. limone foglie gialle"><p class="sv-nota" aria-live="polite"></p><ul class="sv-trovati"></ul>'
             '<p id="sv-installa" hidden><button class="btn" type="button">Installa sul telefono</button></p></div></div></div>'
-            '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a>' + f'<a href="{PRO}"><b>Coltivi o allevi?</b><span>Meteo, satellite, animali</span></a></nav>'
+            '<nav class="sv-tre" aria-label="Cosa ti serve"><a href="#sv-male"><b>La pianta sta male</b><span>Confronta le foto</span></a><a href="quando-potare.html"><b>Quando potare</b><span>Pianta per pianta</span></a><a id="sv-semina" href="cosa-piantare.html"><b>Cosa piantare</b><span>Nell’orto</span></a>' + f'<a href="{PRO}"><b>Coltivi o allevi?</b><span>Registro, misure, conti</span></a></nav>'
             + '<div class="wrap sv-titolo"><h2>Che pianta hai?</h2></div>' + strisce() +
             f'<div class="wrap sv-c"><section id="sv-male"><h2>Cosa le succede?</h2><p class="grande">Tocca la foto che somiglia di più alla tua pianta.</p>{filtri}<div class="sv-carte" id="sv-tutte">{"".join(carta(k, s) for k, s in giro)}</div><p id="sv-piu" hidden><button class="btn" type="button">Mostra tutte le foto</button></p><p class="sv-altri">Altri problemi, senza foto</p><ul class="sv-elenco">{senza}</ul></section>'
             f'<section><h2>Le domande più cercate</h2><div class="sv-pota sv-due"><a href="foglie-gialle.html"><b>Perché le foglie diventano gialle</b><span>Quasi sempre è l’acqua</span></a>{__import__("domande_verdi").righe("casa")}{__import__("domande_verdi").righe("insetti")}{__import__("domande_verdi").righe("giardino")}</div></section></div>'
             '<section class="sv-mese"><div class="wrap"><div><h2 id="sv-adesso">Quando si pota</h2><p id="sv-mie" hidden></p><button class="btn" id="sv-ics" type="button" hidden>Mettili nel calendario del telefono</button></div><div class="sv-pota" id="sv-fare">' + potature() + '</div></div></section>'
-            + '<div class="wrap sv-c"><section><h2>Per chi coltiva e alleva</h2><div class="sv-pota sv-due">' + __import__('calcolatori').righe() + '<a href="../guide/quaderno-di-campagna-digitale.html"><b>Quaderno di campagna digitale</b><span>Chi è obbligato dal 1° gennaio 2027</span></a><a href="../guide/partita-iva-agricola.html"><b>Partita IVA agricola</b><span>Come funziona sotto i 7.000 euro</span></a></div></section></div>'
+            + '<div class="wrap sv-c"><section><h2>Per chi coltiva e alleva</h2><div class="sv-pota sv-due">' + __import__('conti_pagine').scelti() + '</div></section></div>'
             + fascia_pro() +
             '<section class="sv-gioco" id="sv-gioco"><img src="foto/pomodoro-fondo-nero.jpg" alt=""><div><h2>Tu la salveresti?</h2><p>Un gioco da un minuto: cinque piante che stanno male, scegli tu cosa fare.</p><button class="btn" type="button">Gioca</button></div></section>'
             '<section class="sv-tel" id="sv-telefono"><div class="wrap"><div><img src="icona-192.png?v=2" alt="" width="88" height="88" loading="lazy"><h2>Metti Filo Verde sul telefono</h2><p>È gratis e senza registrazione. Le pagine che hai già aperto si leggono anche senza rete.</p><p id="sv-metti" hidden><button class="btn" type="button">Installa</button></p></div>'
@@ -388,4 +352,4 @@ def app_json():
                        # le vede chi tocca «Installa» su Android, come nella scheda di un negozio di app
                        'categories': ['lifestyle', 'productivity', 'business'],
                        'screenshots': [{'src': f'foto/{f}.jpg', 'sizes': '585x1140', 'type': 'image/jpeg', 'form_factor': 'narrow', 'label': n} for f, n in (
-                           ('app-piante', 'Scrivi la pianta e cosa le succede'), ('app-sintomo', 'Leggi perché e cosa fare'), ('pro-oggi', 'La mia azienda: cosa fare oggi'), ('pro-azienda', 'I tuoi campi, uno per uno'))]}, ensure_ascii=False, indent=1) + '\n'
+                           ('app-piante', 'Scrivi la pianta e cosa le succede'), ('app-sintomo', 'Leggi perché e cosa fare'), ('azienda-oggi', 'La mia azienda: cosa fare oggi'), ('azienda-campi', 'I tuoi campi, uno per uno'), ('azienda-registro', 'Il registro dei trattamenti, sempre in ordine'))]}, ensure_ascii=False, indent=1) + '\n'

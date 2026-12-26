@@ -1,0 +1,270 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Filo Corto//Filo Verde//IT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Scadenze agricole 2027
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-0@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Registro dei trattamenti in formato elettronico
+DESCRIPTION:I trattamenti si segnano in un file\, non più solo sulla car
+ ta. Chi li scrive prima su un quaderno ha 30 giorni per ricopiarli. Chied
+ i conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Registro dei trattamenti in formato elettronico
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-1@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Dichiarazioni di vendemmia e di produzione 2026
+DESCRIPTION:Tutte e due\, dopo il rinvio di quest’anno. Con meno di 1.0
+ 00 metri quadrati di vigna e vino solo per casa di solito non serve: chie
+ di al CAA. Chiedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dichiarazioni di vendemmia e di produzione 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-2@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Danni del 2026 da gelo\, brina e siccità
+DESCRIPTION:Ultimo giorno per la denuncia al fondo AgriCat. Per le alluvi
+ oni hai 60 giorni dal danno\, e comunque non oltre questa data. Chiedi co
+ nferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Danni del 2026 da gelo\, brina e siccità
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-3@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Contributi INPS\, quarta rata del 2026
+DESCRIPTION:Per coltivatori diretti e imprenditori agricoli professionali
+ . Chiedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS\, quarta rata del 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-4@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Contributi INPS degli operai\, da luglio a settembre 2026
+DESCRIPTION:Il terzo trimestre di chi ha avuto operai agricoli. Chiedi co
+ nferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS degli operai\, da luglio a settembre 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-5@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Domanda PAC
+DESCRIPTION:Si fa con il CAA\, salvo rinvii. Prima aggiorna il fascicolo:
+  affitti\, colture\, animali. Chiedi conferma al CAA. Filo Verde\, ilfilo
+ corto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Domanda PAC
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-6@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Contributi INPS degli operai\, da ottobre a dicembre 2026
+DESCRIPTION:Il quarto trimestre di chi ha avuto operai agricoli. Chiedi c
+ onferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS degli operai\, da ottobre a dicembre 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-7@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Gasolio agricolo: quanto ne hai usato
+DESCRIPTION:Solo se hai l’assegnazione UMA. In qualche regione la data 
+ è diversa. Chiedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gasolio agricolo: quanto ne hai usato
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-8@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:Contributi INPS\, prima rata del 2027
+DESCRIPTION:Coltivatori diretti e imprenditori agricoli professionali. La
+  data segue quella degli anni scorsi: l’INPS la conferma prima dell’e
+ state. Chiedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS\, prima rata del 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-9@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:Giacenza di vino e mosto
+DESCRIPTION:Quanto ne avevi in cantina il 31 luglio. Chiedi conferma al C
+ AA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Giacenza di vino e mosto
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-10@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Contributi INPS\, seconda rata del 2027
+DESCRIPTION:Coltivatori diretti e imprenditori agricoli professionali. Ne
+ llo stesso giorno si paga il primo trimestre degli operai. Chiedi conferm
+ a al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS\, seconda rata del 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-11@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20280101
+SUMMARY:Censimento degli alveari
+DESCRIPTION:Si fa ogni anno in Banca dati nazionale\, anche con un solo a
+ lveare. Chi non lo fa rischia una multa fino a 4.000 euro. Chiedi conferm
+ a al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Censimento degli alveari
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-12@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:Contributi INPS\, terza rata del 2027
+DESCRIPTION:Coltivatori diretti e imprenditori agricoli professionali. Ch
+ iedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS\, terza rata del 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-13@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Dichiarazione di vendemmia 2027
+DESCRIPTION:È la data normale. Negli ultimi anni è stata spesso rinviat
+ a. Chiedi conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dichiarazione di vendemmia 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-14@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Dichiarazione di produzione del vino 2027
+DESCRIPTION:Quanto vino e mosto hai fatto con l’ultima vendemmia. Chied
+ i conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dichiarazione di produzione del vino 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-15@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Contributi INPS degli operai\, da aprile a giugno 2027
+DESCRIPTION:Il secondo trimestre di chi ha avuto operai agricoli. Chiedi 
+ conferma al CAA. Filo Verde\, ilfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contributi INPS degli operai\, da aprile a giugno 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:scadenze-agricole-2027-16@ilfilocorto.it
+DTSTAMP:20261226T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Revisione di trattori e macchine del 1984–1996
+DESCRIPTION:Per quelle fino al 1983 il termine è il 31 dicembre 2026\, d
+ al 1997 al 2023 il 31 dicembre 2028. È già stata rinviata molte volte: 
+ chiedi conferma prima di muoverti. Chiedi conferma al CAA. Filo Verde\, i
+ lfilocorto.it
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Revisione di trattori e macchine del 1984–1996
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

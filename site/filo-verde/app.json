@@ -58,18 +58,25 @@
    "label": "Leggi perché e cosa fare"
   },
   {
-   "src": "foto/pro-oggi.jpg",
+   "src": "foto/azienda-oggi.jpg",
    "sizes": "585x1140",
    "type": "image/jpeg",
    "form_factor": "narrow",
    "label": "La mia azienda: cosa fare oggi"
   },
   {
-   "src": "foto/pro-azienda.jpg",
+   "src": "foto/azienda-campi.jpg",
    "sizes": "585x1140",
    "type": "image/jpeg",
    "form_factor": "narrow",
    "label": "I tuoi campi, uno per uno"
+  },
+  {
+   "src": "foto/azienda-registro.jpg",
+   "sizes": "585x1140",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Il registro dei trattamenti, sempre in ordine"
   }
  ]
 }

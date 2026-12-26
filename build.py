@@ -26,9 +26,11 @@ import piante  # noqa: E402
 import semine  # noqa: E402
 import domande_verdi  # noqa: E402
 import calcolatori  # noqa: E402
+import conti_pagine  # noqa: E402
+import azienda_pagina  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '40'
+CSS_V = '41'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -460,6 +462,16 @@ def prodotti_tipici(rete):
 
 # ---------- «Filo Verde» ----------
 
+STRUMENTI = calcolatori.PAGINE | conti_pagine.PAGINE   # le pagine con un conto o un calendario, per chi coltiva e alleva
+
+
+def date_verdi(nome):
+    """Prima uscita e ultima revisione di una pagina di Filo Verde"""
+    if nome[:-5] in conti_pagine.PAGINE:
+        return conti_pagine.USCITA, conti_pagine.AGGIORNATA
+    return ('2026-12-26' if nome == piante.PRO else piante.USCITA), piante.RIVISTE.get(nome, piante.AGGIORNATA)
+
+
 def filo_verde():
     base = piante.CARTELLA
     cartella = RADICE / 'site' / base
@@ -471,18 +483,19 @@ def filo_verde():
         # usano il cartello con il loro titolo, fatto da strumenti/condividi.cjs (da rilanciare se cambia un titolo).
         cartello = None if foto else nome[:-5] if (cartella / f'foto/condividi/{nome[:-5]}.jpg').exists() else 'index'
         img = f'{URL}{base}foto/' + (f'condividi/{cartello}.jpg' if cartello else f'{foto}.jpg')
-        lavoro = nome == piante.PRO or nome[:-5] in calcolatori.PAGINE
+        lavoro = nome == piante.PRO or nome[:-5] in STRUMENTI   # le pagine di «La mia azienda»; quelle da leggere (luna, scadenze) per Google restano articoli
+        programma = lavoro and not STRUMENTI.get(nome[:-5], {}).get('art')
         scheda = {'@context': 'https://schema.org', 'url': URL + base + nome.replace('index.html', ''), 'description': desc, 'image': img, 'inLanguage': 'it', 'publisher': EDITORE}
-        if nome == 'index.html' or lavoro:
+        if nome == 'index.html' or programma:
             scheda |= {'@type': 'WebApplication', 'name': {'index.html': piante.NOME, piante.PRO: 'Filo Verde, La mia azienda'}.get(nome) or titolo, 'operatingSystem': 'Android, iOS, Windows, macOS',
                        'applicationCategory': 'BusinessApplication' if lavoro else 'LifestyleApplication', 'browserRequirements': 'Si apre nel browser, senza registrazione'}
             scheda |= {'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}
             if nome != 'index.html':
                 scheda['isPartOf'] = {'@type': 'WebApplication', 'name': piante.NOME, 'url': URL + base}
         else:
-            scheda |= {'@type': 'Article', 'headline': re.sub('<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', corpo, re.S)[1]), 'datePublished': piante.USCITA, 'dateModified': piante.AGGIORNATA,
+            scheda |= {'@type': 'Article', 'headline': re.sub('<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', corpo, re.S)[1]), 'datePublished': date_verdi(nome)[0], 'dateModified': date_verdi(nome)[1],
                        'mainEntityOfPage': URL + base + nome, 'author': {'@type': 'Organization', 'name': 'Filo Corto', 'url': URL}}
-        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[scheda, briciole_schema(*radice, *passi)], articolo=nome != 'index.html' and not lavoro, og=img)
+        testo = pagina(base + nome, titolo_corto(titolo + ' | Filo Corto'), desc, corpo, r='../', schemi=[scheda, briciole_schema(*radice, *passi)], articolo=nome != 'index.html' and not programma, og=img)
         testo = testo.replace('<meta property="og:type"', '<meta name="robots" content="max-image-preview:large">\n<meta property="og:type"', 1)
         if cartello:
             testo = testo.replace(f'<meta property="og:image" content="{img}">', f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1).replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', 1)
@@ -530,11 +543,18 @@ def filo_verde():
     for f, g in domande_verdi.GUIDE.items():
         prima = [('Quando potare', URL + base + 'quando-potare.html')] if g['gruppo'] == 'potature' else []
         scrivi(f + '.html', g['title'], g['desc'], domande_verdi.pagina(f), [*prima, (g['h1'], URL + base + f + '.html')])
-    for f, g in calcolatori.PAGINE.items():
-        scrivi(f + '.html', g['title'], g['desc'], calcolatori.pagina(f), [(g['h1'], URL + base + f + '.html')])
-    scrivi(piante.PRO, 'App gratis per agricoltori e allevatori', 'App gratis per agricoltori e allevatori: campi, animali, ore per trattare, acqua, registro a voce e scadenze. Senza registrazione, con la demo.', piante.pagina_pro(), [('L’app per la tua azienda agricola', URL + base + piante.PRO)])
+    for m in (calcolatori, conti_pagine):
+        for f, g in m.PAGINE.items():
+            tutti = [(STRUMENTI[conti_pagine.TUTTI]['nome'], URL + base + conti_pagine.TUTTI + '.html')] if f != conti_pagine.TUTTI else []
+            scrivi(f + '.html', g['title'], g['desc'], m.pagina(f), [*tutti, (g['h1'], URL + base + f + '.html')])
+    (cartella / 'calendari').mkdir(exist_ok=True)
+    for f, testo in conti_pagine.file_da_scaricare().items():
+        (cartella / 'calendari' / f).write_bytes(testo.encode())
+    scrivi(piante.PRO, 'App agricoltura gratis: registro, meteo e misura campi', 'App gratis per agricoltori e allevatori: registro dei trattamenti, misura del terreno, meteo, conti, animali, lotti, etichette e scadenze. Senza registrazione.', azienda_pagina.pagina(), [('L’app per la tua azienda agricola', URL + base + piante.PRO)])
+    # il vecchio indirizzo della presentazione: sul server non si possono fare rinvii, quindi una pagina che porta a quella nuova
+    (cartella / 'filo-verde-pro.html').write_text(f'<!DOCTYPE html>\n<html lang="it"><head><meta charset="utf-8"><title>Filo Verde per chi produce</title><link rel="canonical" href="{URL}{base}{piante.PRO}"><meta http-equiv="refresh" content="0; url={piante.PRO}"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p><a href="{piante.PRO}">L’app gratis per la tua azienda agricola</a></p></body></html>\n', encoding='utf-8')
     (cartella / 'app.json').write_text(piante.app_json(), encoding='utf-8')
-    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in calcolatori.PAGINE} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
+    return [''] + sorted({f.split('#')[0] for f, *_ in piante.tutte()} | {k + '.html' for k in piante.PIANTE} | {'cosa-piantare.html', piante.PRO} | {f + '.html' for f in STRUMENTI} | set(domande_verdi.file_tutti()) | {semine.file_mese(m) for m in range(12)})
 
 
 # ---------- Controlli prima di pubblicare ----------
@@ -617,9 +637,9 @@ def costruisci():
     righe += [f'<url><loc>{URL}{tipici.CARTELLA}</loc></url>'] + [f'<url><loc>{URL}{tipici.CARTELLA}{s}.html</loc></url>' for s, _, _ in tipici.REGIONI.values()] + [f'<url><loc>{URL}{tipici.CARTELLA}{p["slug"]}.html</loc></url>' for p in tipici.PRODOTTI if not p.get('pagina')]
     for f in schede_piante:   # Filo Verde: con le foto grandi della pagina, che Google Immagini mostra a chi cerca un sintomo
         testo = (RADICE / 'site' / piante.CARTELLA / (f or 'index.html')).read_text(encoding='utf-8')
-        foto = dict.fromkeys(re.findall(r'<img [^>]*src="(foto/[\w-]+\.jpg)"', testo.split('<main id="contenuto">')[1].split('</main>')[0])) if f and not f.startswith('filo-verde-pro') else {}
+        foto = dict.fromkeys(re.findall(r'<img [^>]*src="(foto/[\w-]+\.jpg)"', testo.split('<main id="contenuto">')[1].split('</main>')[0])) if f and f != piante.PRO else {}
         foto = [x for x in foto if x[5:-4] in f or x[5:-4] == f.split('-')[0].removesuffix('.html')]
-        righe.append(f'<url><loc>{URL}{piante.CARTELLA}{f}</loc><lastmod>{piante.AGGIORNATA}</lastmod>' + ''.join(f'<image:image><image:loc>{URL}{piante.CARTELLA}{x}</image:loc></image:image>' for x in foto) + '</url>')
+        righe.append(f'<url><loc>{URL}{piante.CARTELLA}{f}</loc><lastmod>{date_verdi(f or "index.html")[1]}</lastmod>' + ''.join(f'<image:image><image:loc>{URL}{piante.CARTELLA}{x}</image:loc></image:image>' for x in foto) + '</url>')
     (RADICE / 'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
 
     # Data dell'ultima costruzione: il controllo di salute la confronta con https://ilfilocorto.it/versione.txt

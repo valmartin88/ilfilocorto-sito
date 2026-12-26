@@ -95,7 +95,9 @@ def pagina_mese(m):
             colonne += f'<section><h2>{t}</h2>' + ''.join(f'<div class="sv-seme"><b>{n}</b><span>{h(ORTO[n][3])}</span></div>' for n in q) + '</section>'
     lavori = ''.join(f'<a href="{piante.dove_domanda(k, d)}"><b>{h(d["titolo"])}</b><span>{h(d["testo"].split(". ")[0].rstrip("."))}</span></a>'
                      for k, p in piante.PIANTE.items() for d in p['domande'] if m in d['mesi'] and d['id'] not in ('innaffiare', 'seminare') and len(d['mesi']) < 12)
+    import conti_pagine
     import domande_verdi
+    luna = f'<a href="calendario-lunare.html#{piante.MESI[m]}"><b>La luna di {piante.MESI[m]} {conti_pagine.ANNO}</b><span>Quando cresce e quando cala, con le semine</span></a>'
     lavori += ''.join(f'<a href="{f}.html"><b>{h(g["h1"])}</b><span>{h(g["breve"].split(". ")[0].rstrip("."))}</span></a>' for f, g in domande_verdi.GUIDE.items() if m in g['mesi'])
     sapere = ''.join(f'<article><h3>{h(t)}</h3><div class="prosa">{piante.testo_o_elenco(x)}</div></article>' for t, x in SAPERE.get(m, []))
     sapere = f'<section class="sv-cause" id="da-sapere"><h2>Da sapere</h2>{sapere}</section>' if sapere else ''
@@ -103,7 +105,7 @@ def pagina_mese(m):
     dopo = (m + 1) % 12
     return (capo(f'<a href="./">{piante.NOME}</a> / <a href="cosa-piantare.html">Cosa piantare</a> / {piante.MESI[m].capitalize()}', f'Cosa piantare {A[m]}', APRE[m], m)
             + f'<div class="wrap sv-c"><div class="sv-semi">{colonne}</div>' + sapere + piante.invia(f'Cosa piantare {A[m]}', file_mese(m))
-            + (f'<section><h2>Gli altri lavori di {piante.MESI[m]}</h2><div class="sv-pota">{lavori}</div></section>' if lavori else '')
+            + f'<section><h2>Gli altri lavori di {piante.MESI[m]}</h2><div class="sv-pota">{luna}{lavori}</div></section>'
             + f'<section class="sv-dopo"><a href="{file_mese(dopo)}"><span>Il mese dopo</span><b>Cosa piantare {A[dopo]} →</b></a></section>' + piante.INVITO + fonti(altre) + '</div>' + piante.conta(file_mese(m)[:-5]))
 
 
@@ -119,4 +121,5 @@ def pagina_anno():
     return (capo(f'<a href="./">{piante.NOME}</a> / Cosa piantare', 'Cosa piantare', 'Venticinque ortaggi, mese per mese. Scegli il mese e trovi cosa seminare in terra, cosa tenere al riparo e cosa trapiantare.')
             + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><p class="sv-leg"><span class="sv-1">in terra</span><span class="sv-0">al riparo</span><span class="sv-2">trapianto</span></p><p>In terra: semini direttamente nell’orto. Al riparo: semini in un vasetto, in casa o in serra. Trapianto: sposti la piantina nell’orto.</p>'
             '<div class="sv-tab"><table><thead><tr><td></td>' + ''.join(f'<th scope="col"><abbr title="{x}">{x[0].upper()}</abbr></th>' for x in piante.MESI) + f'</tr></thead><tbody>{righe}</tbody></table></div></section>'
+            + '<section><h2>Da tenere vicino</h2><div class="sv-pota">' + __import__('conti_pagine').vicino('calendario-lunare', 'millimetri-di-pioggia-in-litri', 'salamoia-quanto-sale') + '<a href="quando-potare.html"><b>Quando potare</b><span>La tabella, pianta per pianta</span></a></div></section>'
             + piante.INVITO + fonti() + '</div>' + piante.strisce() + piante.conta('cosa-piantare'))

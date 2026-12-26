@@ -187,7 +187,7 @@ def pagina_potare():
     ora = ''.join(f'<h3>{x.capitalize()}</h3><p>{", ".join(f"<a href={f}>{n.lower()}</a>" for n, f, mm in sorted(v) if m in mm) or "niente"}</p>' for m, x in enumerate(piante.MESI))
     return (capo('Quando potare', 'Quando potare', 'In verde i mesi giusti per tagliare. Tocca il nome della pianta e leggi come si fa.')
             + '<div class="wrap sv-c"><section><h2>Tutto l’anno in una tabella</h2><div class="sv-tab" style="margin-top:22px"><table><thead><tr><td></td>' + ''.join(f'<th scope="col"><abbr title="{x}">{x[0].upper()}</abbr></th>' for x in piante.MESI) + f'</tr></thead><tbody>{righe_t}</tbody></table></div></section>'
-            '<section class="prosa"><h2>Tre regole che valgono sempre</h2><ul><li>Taglia quando non gela e non piove.</li><li>Usa forbici affilate e disinfettale tra una pianta e l’altra.</li><li>Meglio poco ogni anno che tanto in una volta.</li></ul></section>'
+            '<section class="prosa"><h2>Tre regole che valgono sempre</h2><ul><li>Taglia quando non gela e non piove.</li><li>Usa forbici affilate e disinfettale tra una pianta e l’altra.</li><li>Meglio poco ogni anno che tanto in una volta.</li></ul><h2>E la luna?</h2><p>Per tradizione gli alberi vigorosi si potano con la luna calante, quelli deboli con la crescente. I giorni sono nel <a href="calendario-lunare.html">calendario lunare</a>. Prima della luna, però, conta il mese giusto.</p></section>'
             f'<section><h2>Cosa potare, mese per mese</h2><div class="sv-mm">{ora}</div></section>' + piante.INVITO + fonti(['tic', 'ars', 'ort', 'mel', 'fic', 'lav']) + '</div>' + piante.strisce() + piante.conta('quando-potare'))
 
 

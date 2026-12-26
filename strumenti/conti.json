@@ -29,7 +29,7 @@
   "n": "È il conto su tutto il terreno: capezzagne, strade e bordi tolgono qualche pianta."},
  "semina": {"t": "Quanta semente", "i": "spiga", "g": "Campo", "d": "Dal peso di mille semi", "m": ["cereali", "fieno", "orto"],
   "c": [
-   {"k": "pm", "l": "Piante che vuoi per metro quadrato", "p": "350"},
+   {"k": "pm", "l": "Semi che vuoi far nascere", "u": "per metro quadrato", "p": "350", "a": "Grano duro 350–400, tenero 400–450, orzo 350–400, avena 250–300"},
    {"k": "mille", "l": "Peso di mille semi", "u": "grammi", "p": "45", "a": "È sul cartellino del sacco"},
    {"k": "g", "l": "Semi che nascono", "u": "%", "p": "90"},
    {"k": "ha", "l": "Superficie", "u": "ettari", "p": "1"}],
@@ -70,7 +70,7 @@
  "salamoia": {"t": "Salamoia", "i": "acqua", "g": "Cantina e trasformazione", "d": "Quanto sale in ogni litro", "m": ["latte", "carne", "conserve", "olio", "orto"],
   "c": [
    {"k": "l", "l": "Acqua", "u": "litri", "p": "10"},
-   {"k": "p", "l": "Quanto deve essere salata?", "u": "%", "p": "8"}],
+   {"k": "p", "l": "Quanto deve essere salata?", "u": "%", "p": "10"}],
   "n": "La percentuale giusta dipende dal prodotto: usa quella del tuo piano di autocontrollo. Qui è calcolata sul peso della salamoia finita."},
  "prezzo": {"t": "Prezzo di vendita", "i": "vendi", "g": "Vendita", "d": "Costo, guadagno e IVA", "m": ["uva", "olio", "frutta", "agrumi", "orto", "cereali", "fieno", "latte", "carne", "uova", "miele", "conserve", "fiori"],
   "c": [
@@ -97,7 +97,8 @@
  "pioggia": {"t": "Millimetri di pioggia in litri", "i": "piove", "g": "Campo", "d": "Quanta acqua è caduta davvero", "m": ["uva", "olio", "frutta", "agrumi", "orto", "cereali", "fieno"],
   "c": [
    {"k": "mm", "l": "Pioggia caduta", "u": "millimetri", "p": "12"},
-   {"k": "ha", "l": "Superficie", "u": "ettari", "p": "1"}],
+   {"k": "ha", "l": "Superficie", "p": "1"},
+   {"k": "u", "l": "La superficie è in", "o": {"ha": "ettari", "mq": "metri quadrati"}}],
   "n": "Un millimetro di pioggia è un litro d’acqua per ogni metro quadrato."},
  "lati": {"t": "Area dai lati", "i": "metro", "g": "Campo", "d": "Con il metro o contando i passi", "m": ["uva", "olio", "frutta", "agrumi", "orto", "cereali", "fieno", "fiori"],
   "c": [

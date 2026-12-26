@@ -82,7 +82,7 @@ def satellite():
             '<h2>A cosa serve</h2><ul><li>Trovare la parte del campo più debole, prima di farlo tutto a piedi.</li><li>Capire dove manca acqua, dove il terreno è diverso o dove mancano piante.</li><li>Vedere se una zona peggiora da un mese all’altro.</li></ul>'
             '<h2>Cosa non può dirti</h2><ul><li>Non vede la singola pianta: ogni quadratino è largo 10 metri.</li><li>Non riconosce le malattie. Ti dice dove andare a guardare.</li><li>Nei vigneti e nei frutteti conta anche l’erba tra le file.</li><li>D’inverno le piante senza foglie sembrano deboli, ma stanno riposando.</li><li>Non vede sotto le serre e sotto le nuvole.</li></ul>'
             '<h2>Da dove arrivano le immagini</h2><p>Dai satelliti europei Sentinel-2, che ripassano sull’Italia ogni pochi giorni. Le immagini sono pubbliche e gratuite.</p></section>'
-            + pro('Vuoi sapere se sta peggiorando?', 'La parte Pro di Filo Verde, aperta il primo mese, usa i confini veri del tuo campo, lo confronta con un mese prima e con l’anno scorso e ti porta davanti alla zona più debole.'), ['khl'])
+            + pro('Vuoi sapere se sta peggiorando?', 'Dentro l’app Filo Verde usa i confini veri del tuo campo, lo confronta con un mese prima e con l’anno scorso e ti porta davanti alla zona più debole. Gratis.'), ['khl'])
 
 
 def thi(c, u):
@@ -110,7 +110,7 @@ CORPI = {'calcolo-parto-animali': parto, 'quando-trattare-vento-pioggia': tratta
 
 def pagina(f):
     p, (corpo, fo) = PAGINE[f], CORPI[f]()
-    return (capo(p['nome'], p['h1'], p['breve']) + '<div class="wrap sv-c">' + corpo + f'<section><h2>Altri strumenti gratuiti</h2><div class="sv-pota">{righe(f)}</div></section>' + piante.invia(p['h1'], f + '.html') + fonti(fo)
+    return (capo(p['nome'], p['h1'], p['breve']) + '<div class="wrap sv-c">' + corpo + f'<section><h2>Altri strumenti gratuiti</h2><div class="sv-pota sv-due">{righe(f)}<a href="calcoli-agricoltura.html"><b>Tutti i calcoli e i calendari</b><span>Dose, concime, semina, luna, scadenze</span></a></div></section>' + piante.invia(p['h1'], f + '.html') + fonti(fo)
             + '</div><script src="calcoli.js?v=2" defer></script>' + piante.conta(f))
 
 
