@@ -266,6 +266,7 @@ def pagina_prodotto(p, rete):
     anno = ''.join(f'<li{" class=si" if i in p["mesi"] else ""}>{m}</li>' for i, m in enumerate(MESI, 1))
     anno = f'<ol class="anno-t" aria-hidden="true">{anno}</ol>' if p['mesi'] else ''
     regione, di, _ = REGIONI[p['regione']]
+    cose_e, trova, riconosce, _ = p.get('verbi', ("cos'è", 'si trova', 'si riconosce', 'si usa'))
     usi = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in p['cucina'])
     altri = [x for x in PRODOTTI if x is not p]
     altri = sorted(altri, key=lambda x: (x['regione'] != p['regione'], abs(x['xy'][1] - p['xy'][1])))[:3]   # prima la stessa regione, poi i più vicini
@@ -276,10 +277,10 @@ def pagina_prodotto(p, rete):
     return (f'<div class="wrap scheda-t"><div class="capo capo-s"><p class="briciole"><a href="../">Filo Corto</a> / <a href="./">{NOME}</a> / <a href="{regione}.html">{p["regione"]}</a></p>'
             f'<div class="alto-t"><div><p class="occhiello">{dove(p)}</p><h1>{p["nome"]}</h1><p class="grande">{p["breve"]}</p>{condividi(p["nome"] + ": " + p["breve"][:1].lower() + p["breve"][1:], p["slug"] + ".html")}</div>{mappa(p)}</div></div>'
             + (f'<div class="due-t"><figure><img src="{p["foto"][0]}" alt="{p["foto"][1]}"><figcaption>{p["foto"][1]}. {crediti(p["foto"])}</figcaption></figure>' if p.get('foto') else '<div class="due-t sola-t">')
-            + f'<div><h2>Cos\'è</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
-            f'<section><h2>Quando si trova</h2>{anno}<p>{p["quando"]}</p></section>'
+            + f'<div><h2>{cose_e.capitalize()}</h2>{"".join(f"<p>{x}</p>" for x in p["cose"])}</div></div>'
+            f'<section><h2>Quando {trova}</h2>{anno}<p>{p["quando"]}</p></section>'
             f'<section><h2>In cucina</h2><ul class="usi-t">{usi}</ul></section>'
-            f'<section><h2>Come si riconosce</h2><p>{p["riconosci"]}</p>{legami}</section>'
+            f'<section><h2>Come {riconosce}</h2><p>{p["riconosci"]}</p>{legami}</section>'
             f'{cosa_chiedere(p)}{chi_lo_fa(p, rete)}'
             f'<section class="voglio-t"><h2>Hai un ristorante o un hotel?</h2><p>Diccelo: {"ti mettiamo in contatto con chi lo fa." if p.get("chi") else "cerchiamo il produttore giusto e ti scriviamo quando arriva."}</p>'
             f'<div class="btns"><a class="btn" href="{modulo("cucine", p)}#richiesta">Lo voglio in cucina →</a></div></section>'

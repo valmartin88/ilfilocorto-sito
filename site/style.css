@@ -96,7 +96,7 @@ ul.fiducia{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6p
 .verde-b a:not(.btn),.scura a:not(.btn){color:#fff}
 .verde-b .grande,.scura .grande{color:rgba(255,255,255,.86)}
 .scura .piccolo,.verde-b .piccolo{color:rgba(255,255,255,.72)}
-.scura .occhiello,.verde-b .occhiello{color:rgba(255,255,255,.66)}
+.scura .occhiello,.verde-b .occhiello{color:rgba(255,255,255,.78)}
 .testa{display:flex;flex-direction:column;gap:4px;margin-bottom:44px;max-width:820px}
 .testa .grande{margin-top:14px}
 .filo{height:1px;background:var(--linea);margin:0}

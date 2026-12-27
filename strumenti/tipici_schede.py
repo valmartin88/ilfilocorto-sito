@@ -78,10 +78,15 @@ def punto(lat, lon):
     return round((lon - 6.6) * k * s), round((47.12 - lat) * s)
 
 
+PLURALI = {'pizzoccheri', 'arrosticini', 'lampascioni'}   # «cosa sono», «si trovano»: il nome è al plurale
+
+
 def S(slug, nome, regione, luogo, dove, breve, cose, mesi, quando, cucina, riconosci, fonti, **altro):
+    verbi = cose_e, trova, riconosce, usa = (('cosa sono', 'si trovano', 'si riconoscono', 'si usano') if slug in PLURALI
+                                             else ("cos'è", 'si trova', 'si riconosce', 'si usa'))
     return {'slug': slug, 'nome': nome, 'regione': regione, 'luogo': luogo, 'xy': punto(*dove), 'breve': breve, 'cose': cose, 'mesi': mesi, 'quando': quando,
-            'cucina': cucina, 'riconosci': riconosci, 'fonti': fonti, 'titolo': f"{nome}: cos'è e come si usa",
-            'desc': f"{nome}: cos'è, quando si trova, come si riconosce e come si usa in cucina. {breve}", **altro}
+            'cucina': cucina, 'riconosci': riconosci, 'fonti': fonti, 'verbi': verbi, 'titolo': f"{nome}: {cose_e} e come {usa}",
+            'desc': f"{nome}: {cose_e}, quando {trova}, come {riconosce} e come {usa} in cucina. {breve}", **altro}
 
 
 NUOVE = [
@@ -332,7 +337,7 @@ NUOVE = [
       ["È un formaggio fresco di latte di vacca dell'Alto Molise. È nell'elenco dei prodotti tradizionali della regione.",
        "È una striscia larga 4 o 5 centimetri, ripiegata su sé stessa. Pesa 300-400 grammi. È morbidissima, sa di latte e yogurt."],
       [], "Si fa tutto l'anno. Va mangiata subito.",
-      [("Con il prosciutto", "E il pane: un antipasto pronto."), ("Sulla pizza", "Al posto della mozzarella."), ("Nella parmigiana", "Perde poca acqua, se la lasci scolare.")],
+      [("Con il prosciutto", "Aggiungi il pane: l'antipasto è pronto."), ("Sulla pizza", "Al posto della mozzarella."), ("Nella parmigiana", "Perde poca acqua, se la lasci scolare.")],
       "Deve essere lucida e umida. Dopo qualche giorno diventa cremosa: è ancora buona, ma è un'altra cosa.", [("ONAF", ON + '7314_stracciata.pdf')]),
     S('signora-di-conca-casale', 'Signora di Conca Casale', 'Molise', 'Conca Casale, Isernia', (41.49, 14.0), "Il salame delle grandi occasioni, che sa di finocchio e agrumi.",
       ["È un salame di un piccolo paese sopra Venafro. Si fa con lombo e spalla di maiale, lardo, pepe, coriandolo, peperoncino e finocchietto selvatico. È un Presidio Slow Food.",
@@ -345,7 +350,7 @@ NUOVE = [
       ["È una DOP fatta solo con latte intero di bufala. La zona comprende Caserta, Salerno e parti di Napoli, Benevento, Lazio, Puglia e Molise.",
        "È bianca, lucida, con una pelle sottile. Quando la tagli esce un po' di siero. Va dal bocconcino di pochi grammi alla treccia di 3 chili."],
       [], "Si fa tutto l'anno. È al meglio nei primi giorni.",
-      [("Da sola", "A temperatura ambiente, senza sale."), ("Con i pomodori", "E olio, basilico."), ("Sulla pizza", "Tagliata prima e lasciata scolare.")],
+      [("Da sola", "A temperatura ambiente, senza sale."), ("Con i pomodori", "Con olio e basilico."), ("Sulla pizza", "Tagliata prima e lasciata scolare.")],
       "«Mozzarella con latte di bufala» non è la DOP. Tienila sempre nel suo liquido.", [("ONAF", ON + '16935_mozzarella-bufala-campana.pdf')]),
     S('colatura-di-alici', 'Colatura di alici di Cetara', 'Campania', "Cetara, Costa d'Amalfi", (40.65, 14.7), "Poche gocce color ambra, e il piatto è condito.",
       ["È il liquido che cola dalle alici sotto sale. È una DOP della provincia di Salerno, legata a Cetara.",
@@ -370,14 +375,14 @@ NUOVE = [
       ["È un pane DOP fatto ad Altamura con semola rimacinata di grano duro della Murgia, lievito madre, acqua e sale.",
        "La crosta è spessa almeno 3 millimetri, la mollica è gialla. Pesa almeno mezzo chilo. Le forme sono due: alta e accavallata, <strong>skuanète</strong>, o bassa, «a cappello di prete»."],
       [], "Si trova tutto l'anno.",
-      [("Con l'olio", "E il pomodoro strofinato."), ("Cialledda", "Il pane di ieri, bagnato, con pomodoro e cipolla."), ("Abbrustolito", "Sotto una zuppa di legumi.")],
+      [("Con l'olio", "E il pomodoro strofinato sopra."), ("Cialledda", "Il pane di ieri, bagnato, con pomodoro e cipolla."), ("Abbrustolito", "Sotto una zuppa di legumi.")],
       "La mollica è giallo paglierino. Dura giorni: tienilo in un sacchetto di tela o di carta.", [("Disciplinare della DOP", 'https://www.quattrocalici.it/wp-content/uploads/2021/05/pane_di_altamura_dop.pdf')]),
     S('capocollo-di-martina-franca', 'Capocollo di Martina Franca', 'Puglia', "Valle d'Itria", (40.7, 17.33), "Vincotto, fumo di quercia e almeno sei mesi di attesa.",
-      ["È un salume della Valle d'Itria: Martina Franca, Cisternino e Locorotondo. È un Presidio Slow Food.",
+      ["È un salume della Valle d'Itria: Martina Franca, Cisternino e Locorotondo. È un Presidio Slow Food e da ottobre 2026 è anche una IGP.",
        "La carne resta sotto sale 15-20 giorni, poi si lava con vincotto e spezie. Si affumica per due giorni con legno di <strong>fragno</strong>, una quercia del posto, e bucce di mandorla. Si mangia dopo almeno 6 mesi."],
       [], "Si produce da settembre a maggio e si trova tutto l'anno.",
       [("Da solo", "A fette sottili, con pane e olio."), ("Con la burrata", "Il grasso e il fresco insieme."), ("Con i fichi", "Freschi o secchi.")],
-      "Il profumo è di vino e di fumo leggero. La fetta è rossa, con il grasso rosato.", [("Fondazione Slow Food", SF + 'capocollo-di-martina-franca/')]),
+      "Il profumo è di vino e di fumo leggero. La fetta è rossa, con il grasso rosato.", [("Fondazione Slow Food", SF + 'capocollo-di-martina-franca/'), ('Regolamento (UE) 2026/2293, che registra la IGP', 'https://www.boe.es/doue/2026/2293/L00001-00002.pdf')]),
     S('lampascioni', 'Lampascioni', 'Puglia', 'Murgia', (40.95, 16.2), "Sembrano cipolline, ma sono bulbi selvatici e amari.",
       ["Sono i bulbi di una pianta selvatica della Puglia e della Basilicata. Crescono nei terreni asciutti e calcarei, come quelli dell'Alta Murgia.",
        "Il sapore è amaro: o piace molto o niente. Per toglierne un po' si lasciano a bagno anche 24 ore, cambiando l'acqua."],
