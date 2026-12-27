@@ -22,6 +22,8 @@ const AL_MESE = 60;            // risposte al mese con l'abbonamento
 const PRENOTA = 0.15;          // dollari tenuti da parte per ogni richiesta in corso
 
 header('X-Robots-Tag: noindex');
+header('Strict-Transport-Security: max-age=15552000');
+header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
 

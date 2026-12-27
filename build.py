@@ -22,6 +22,7 @@ RADICE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(RADICE / 'strumenti'))
 import qr  # noqa: E402
 import tipici  # noqa: E402
+import sicurezza  # noqa: E402
 import piante  # noqa: E402
 import semine  # noqa: E402
 import domande_verdi  # noqa: E402
@@ -649,6 +650,10 @@ def costruisci():
     sw.write_text(re.sub(r'style\.css\?v=\d+', f'style.css?v={CSS_V}', sw.read_text(encoding='utf-8')), encoding='utf-8')
     adesso = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     (RADICE / 'site/versione.txt').write_text(f'costruito {adesso}\n', encoding='utf-8')
+
+    # protezione delle pagine dell'app: sempre per ultima, perché tiene l'impronta degli script
+    sicurezza.proteggi_cartella(RADICE / 'site' / piante.CARTELLA)
+    sicurezza.proteggi_cartella(RADICE / 'site/filo-verde-pro')
 
     errori = controlla()
     print(f'Costruite {len(nuove)} guide nuove ({len(nuove) + len(STORICHE)} in indice), {len(zone)} territori, {len(piatti)} pagine per le cucine, {len(rete)} produttori ({datetime.date.today().isoformat()}).')

@@ -182,3 +182,10 @@ Regola di Val (26/12): l'app è tutta gratis, si paga solo l'assistente. Sostitu
 3. Sul server il file `../filocorto-dati/ia.php`, fuori dal sito: `<?php return ['chiave'=>'','tetto_mese'=>20,'stripe'=>'','link'=>['mese'=>'','anno'=>'','gestisci'=>''],'rete'=>[],'tetto_prove'=>8];`
 4. Prima: IVA, condizioni di vendita e recesso con il commercialista; privacy aggiornata (domande e foto vanno ad Anthropic, che le conserva fino a 30 giorni; i pagamenti li gestisce Stripe).
 5. Togliere «Non è ancora acceso» da `azienda_pagina.py`.
+
+## Protezioni di Filo Verde (27/12/2026)
+
+- `strumenti/sicurezza.py`, chiamato da `build.py`, scrive in ogni pagina di `site/filo-verde/` e `site/filo-verde-pro/` l'elenco di ciò che la pagina può eseguire e contattare (meta Content-Security-Policy). I codici in pagina sono riconosciuti dalla loro impronta: dopo ogni modifica va sempre rilanciato `build.py`, altrimenti il codice nuovo resta bloccato.
+- Servizi esterni ammessi: `api.met.no` (meteo) e l'archivio delle immagini Sentinel (satellite). Per aggiungerne uno va scritto lì a mano.
+- `site/conta-lib.php`: intestazioni di sicurezza e limite orario per indirizzo su copie nuove (8) e iscrizioni agli avvisi (12). Dell'indirizzo si tiene solo un'impronta, per un'ora.
+- «La mia azienda» non si apre dentro la pagina di un altro sito.
