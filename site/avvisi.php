@@ -159,6 +159,7 @@ if (basename((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'avvisi.php') {
             if ($prima !== '' && $prima !== $dove) unset($d['iscritti'][hash('sha256', $prima)]);
             $id = hash('sha256', $dove); $c = $d['iscritti'][$id] ?? null;
             if (!$c) {
+                if (troppe_nuove('avvisi', 12)) return 'pieno';
                 $d['nuovi'] = array_values(array_filter($d['nuovi'], function ($t) { return $t > time() - 3600; }));
                 if (count($d['iscritti']) >= AVVISI_TANTI || count($d['nuovi']) >= AVVISI_NUOVI) return 'pieno';
                 $d['nuovi'][] = time(); $c = ['dove' => $dove];

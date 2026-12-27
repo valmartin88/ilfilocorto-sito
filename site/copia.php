@@ -67,7 +67,7 @@ if (!$blocco || !flock($blocco, LOCK_EX)) copia_dice(['errore' => 'server'], 503
 $prima = is_file($file . '.txt') ? (string)@file_get_contents($file . '.txt') : '';
 if ($prima === '') {
     [$n, $peso, $nuove] = copie_conta($cartella);
-    if ($n >= COPIE_TANTE || $peso > COPIE_SPAZIO || $nuove >= COPIE_NUOVE) copia_dice(['errore' => 'pieno'], 503);
+    if ($n >= COPIE_TANTE || $peso > COPIE_SPAZIO || $nuove >= COPIE_NUOVE || troppe_nuove('copie', 8)) copia_dice(['errore' => 'pieno'], 503);
     @touch($file . '.nata');
 } elseif ($base !== 'comunque' && $base !== copia_versione($prima)) copia_dice(['errore' => 'altra', 'versione' => copia_versione($prima)], 409);
 // prima si scrive di fianco, poi si scambia: se la rete o il server cadono a metà resta buona la copia di prima
