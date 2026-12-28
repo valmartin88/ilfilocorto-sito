@@ -3,10 +3,12 @@
 const CONTI_F = (() => {
   const n = (x, d = 0) => Number(x).toLocaleString('it-IT', { maximumFractionDigits: d, useGrouping: 'always' });
   // pesi e volumi nella misura più comoda: 0,4 kg diventa 400 g
-  const kg = x => x >= 1 ? n(x, x < 100 ? 2 : 0) + ' kg' : n(x * 1000, x < .01 ? 1 : 0) + ' g', lt = x => x >= 1 ? n(x, x < 100 ? 2 : 0) + ' litri' : n(x * 1000, x < .01 ? 1 : 0) + ' ml';
+  const kg = x => x >= 1 ? n(x, x < 100 ? 2 : 0) + ' kg' : n(x * 1000, x < .01 ? 1 : 0) + ' g', lt = x => x >= 1 ? un(n(x, x < 100 ? 2 : 0), 'litro', 'litri') : n(x * 1000, x < .01 ? 1 : 0) + ' ml';
+  // una sola cosa al singolare: 1 litro, 2 litri
+  const un = (t, s, p) => t + ' ' + (t === '1' ? s : p);
   const eu = x => n(x) === n(x, 2) ? n(x) + ' €' : Number(x).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
-  const ore = h => { const m = Math.round(h * 60), a = Math.floor(m / 60), b = m % 60; return a ? `${a} ${a === 1 ? 'ora' : 'ore'}${b ? ` e ${b} minuti` : ''}` : `${b} minuti` };
-  const area = m => m >= 1e4 ? n(m / 1e4, 4) + ' ettari' : n(m) + ' m²', pos = (...x) => x.every(y => y > 0);
+  const ore = h => { const m = Math.round(h * 60), a = Math.floor(m / 60), b = m % 60; return a ? `${a} ${a === 1 ? 'ora' : 'ore'}${b ? ` e ${un(b + '', 'minuto', 'minuti')}` : ''}` : un(b + '', 'minuto', 'minuti') };
+  const area = m => m >= 1e4 ? un(n(m / 1e4, 4), 'ettaro', 'ettari') : n(m) + ' m²', pos = (...x) => x.every(y => y > 0);
   // tabella Laffort (gradi Brix, Oechsle, grammi di zucchero in un litro) e passaggio da Babo a Oechsle della Klosterneuburger Mostwaage
   const T = [[10, 40, 84.9], [12, 48.4, 106.8], [13, 52.6, 117.6], [14, 56.8, 129], [15, 61.1, 138.9], [16, 65.4, 150.5], [17, 69.8, 162.2], [18, 74.1, 172.2], [19, 78.5, 183.5], [20, 83, 195.3], [21, 87.5, 206.7], [22, 92, 217.6], [23, 96.5, 228.5], [24, 101.1, 240.1], [25, 105.7, 253], [26, 110.3, 263], [27, 115, 274.8], [28, 119.7, 287.3], [29, 124.4, 297.5], [30, 129.2, 310.1], [32, 138.9, 334.5]];
   const lin = (v, da, a) => { const i = T.findIndex(r => r[da] >= v); if (i < 1) return v === T[0][da] ? T[0][a] : NaN; const p = T[i - 1], q = T[i]; return p[a] + (q[a] - p[a]) * (v - p[da]) / (q[da] - p[da]) };
@@ -46,7 +48,7 @@ const CONTI_F = (() => {
     },
     resa(v) {
       if (!pos(v.kg, v.o)) return null; const k = v.u === 'l' ? v.o * .916 : v.o, L = k / .916, r = k / v.kg * 100; if (r > 40) return null;
-      return { g: n(r, 1) + '%', s: 'di resa', l: [['Olio', `${n(k, 1)} kg, circa ${n(L, 1)} litri`], ['Olive per un litro', n(v.kg / L, 1) + ' kg'], ...(v.f > 0 ? [['Ogni litro ti costa', eu(v.f / L)]] : [])] }
+      return { g: n(r, 1) + '%', s: 'di resa', l: [['Olio', `${n(k, 1)} kg, circa ${un(n(L, 1), 'litro', 'litri')}`], ['Olive per un litro', n(v.kg / L, 1) + ' kg'], ...(v.f > 0 ? [['Ogni litro ti costa', eu(v.f / L)]] : [])] }
     },
     cala(v) {
       if (!pos(v.a, v.b)) return null; const t = (v.c || 0) * v.a + (v.x || 0);
@@ -58,7 +60,7 @@ const CONTI_F = (() => {
     },
     salamoia(v) {
       if (!pos(v.l, v.p) || v.p >= 27) return v.p >= 27 ? { g: 'Troppo', s: 'L’acqua fredda non scioglie più di circa 26 grammi di sale ogni 100 di salamoia', l: [] } : null; const a = 1000 * v.p / (100 - v.p);
-      return { g: kg(a * v.l / 1000), s: `di sale in ${n(v.l, 1)} litri d’acqua`, l: [['In ogni litro', n(a) + ' grammi']] }
+      return { g: kg(a * v.l / 1000), s: `di sale in ${un(n(v.l, 1), 'litro', 'litri')} d’acqua`, l: [['In ogni litro', n(a) + ' grammi']] }
     },
     prezzo(v) {
       if (!pos(v.c) || !(v.r >= 0)) return null; const s = v.c * (1 + v.r / 100), i = parseFloat(v.i) || 0;
@@ -66,7 +68,7 @@ const CONTI_F = (() => {
     },
     fieno(v) {
       if (!pos(v.n, v.k, v.g, v.b) || v.s >= 100) return null; const t = v.n * v.k * v.g / (1 - (v.s || 0) / 100);
-      return { g: n(Math.ceil(t / v.b - 1e-9)), s: 'balle', l: [['Fieno in tutto', n(t / 100) + ' quintali'], ['Ogni giorno', n(v.n * v.k) + ' kg mangiati']] }
+      return { g: n(Math.ceil(t / v.b - 1e-9)), s: t / v.b <= 1 ? 'balla' : 'balle', l: [['Fieno in tutto', n(t / 100) + ' quintali'], ['Ogni giorno', n(v.n * v.k) + ' kg mangiati']] }
     },
     trattore(v) {
       if (!pos(v.g, v.e, v.o) || !(v.a >= 0)) return null; const c = v.g * v.e, f = v.a / v.o, m = v.m || 0;
@@ -74,7 +76,7 @@ const CONTI_F = (() => {
     },
     pioggia(v) {
       if (!pos(v.mm, v.ha)) return null; const m3 = v.mm * (v.u === 'mq' ? v.ha / 1e4 : v.ha) * 10;
-      return { g: m3 >= 1 ? n(m3) + ' metri cubi' : n(m3 * 1000) + ' litri', s: 'd’acqua su tutto il terreno', l: [['Per metro quadrato', n(v.mm, 1) + (v.mm === 1 ? ' litro' : ' litri')], ['In litri', n(m3 * 1000)]] }
+      return { g: m3 >= 1 ? un(n(m3), 'metro cubo', 'metri cubi') : un(n(m3 * 1000), 'litro', 'litri'), s: 'd’acqua su tutto il terreno', l: [['Per metro quadrato', n(v.mm, 1) + (v.mm === 1 ? ' litro' : ' litri')], ['In litri', n(m3 * 1000)]] }
     },
     lati(v) {
       const er = (a, b, c) => { const p = (a + b + c) / 2, x = p * (p - a) * (p - b) * (p - c); return x > 0 ? Math.sqrt(x) : NaN }; let m;

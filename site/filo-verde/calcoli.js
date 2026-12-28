@@ -19,6 +19,8 @@
     });
   };
   const fonte = (n = '') => `<p class="piccolo">Previsione di <a href="https://www.met.no/en" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, rielaborata.${n}</p>`;
+  // l'8, l'11 e l'80% vogliono l'apostrofo
+  const art = (p, s) => /^(8|11|8\d)\b/.test(s) ? p.replace(/l$/, 'll’').replace(/^ill’$/, 'l’') + s : p + ' ' + s, quanti = n => n + (n === 1 ? ' giorno' : ' giorni'), dalle = h => h === 1 ? 'dall’una' : 'dalle ' + h;
   const chiave = t => new Date(t).toDateString(), quale = t => { const n = Math.round((new Date(chiave(t)) - new Date(new Date().toDateString())) / 864e5); return ['oggi', 'domani', 'dopodomani'][n] || '' };
 
   const C = {
@@ -29,7 +31,7 @@
         const m1 = Math.round((q - o) / 864e5), nome = a.options[a.selectedIndex].text.toLowerCase(), f = x => x.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }), da = new Date(q), al = new Date(q), s = n < 60 ? 2 : 7;
         da.setDate(q.getDate() - s); al.setDate(q.getDate() + s);
         if (m1 < -60) return dire('<p>Con questa data il parto è già passato da tempo. Controlla il giorno della monta.</p>');
-        dire(`<p>Nasce verso</p><b class="sv-gr">${giorno(q)}</b><p>${m1 > 0 ? `Mancano ${m1} giorni. ` : m1 === 0 ? 'È oggi. ' : `Sono passati ${-m1} giorni. `}È una media: tieniti pronto tra il ${f(da)} e il ${f(al)}.</p>${m1 > 0 ? '<p><button class="btn" type="button" id="cp-i">Mettilo nel calendario</button></p>' : ''}`, 'si');
+        dire(`<p>Nasce verso</p><b class="sv-gr">${giorno(q)}</b><p>${m1 > 0 ? `${m1 === 1 ? 'Manca' : 'Mancano'} ${quanti(m1)}. ` : m1 === 0 ? 'È oggi. ' : `${m1 === -1 ? 'È passato' : 'Sono passati'} ${quanti(-m1)}. `}È una media: tieniti pronto tra ${art('il', f(da))} e ${art('il', f(al))}.</p>${m1 > 0 ? '<p><button class="btn" type="button" id="cp-i">Mettilo nel calendario</button></p>' : ''}`, 'si');
         const b = $('#cp-i'); if (b) b.onclick = () => {
           const k = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}`, l = document.createElement('a');
           l.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Filo Corto//Filo Verde//IT', 'BEGIN:VEVENT', `UID:parto-${k(q)}-${n}@ilfilocorto.it`, `DTSTAMP:${k(new Date())}T080000Z`, `DTSTART;VALUE=DATE:${k(q)}`, `SUMMARY:Parto previsto: ${nome}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Parto previsto', `TRIGGER:-P${s}D`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
@@ -62,7 +64,7 @@
       tasto.onclick = () => posizione(async (la, lo) => {
         const l = (await meteo(la, lo)).slice(0, 24).filter(x => x.u != null).map(x => ({ ...x, i: Math.round(thi(x.c, x.u)) })); if (!l.length) throw 0;
         const m = l.reduce((a, b) => b.i > a.i ? b : a), n = l.filter(x => x.i >= 72), [k, t] = T(m.i);
-        dire(`<p>THI più alto nelle prossime 24 ore</p><b class="sv-gr">${m.i}</b><p>${t}. ${n.length ? `Sarà sopra 72 per ${n.length} ${n.length > 1 ? 'ore' : 'ora'}, a partire dalle ${new Date(n[0].t).getHours()}. In stalla può fare più caldo che fuori.` : `Verso le ${new Date(m.t).getHours()}.`}</p>` + fonte(), k)
+        dire(`<p>THI più alto nelle prossime 24 ore</p><b class="sv-gr">${m.i}</b><p>${t}. ${n.length ? `Sarà sopra 72 per ${n.length} ${n.length > 1 ? 'ore' : 'ora'}, a partire ${dalle(new Date(n[0].t).getHours())}. In stalla può fare più caldo che fuori.` : `Verso le ${new Date(m.t).getHours()}.`}</p>` + fonte(), k)
       })
     },
     satellite() {
