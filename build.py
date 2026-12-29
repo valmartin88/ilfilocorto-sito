@@ -174,7 +174,7 @@ def copertina_home(rete):
             '<div class="btns"><a class="btn verde" href="produttori.html#candidati">Candida il tuo prodotto</a><a class="btn" href="cucine.html">Cerco produttori</a></div></div>'
             f'<div class="mw">{tipici.mappa_home([regione_di(d) for d in rete], [p for _, p in segnati])}{nomi}</div>'
             '<div class="tx"><p>Assaggiamo i loro prodotti uno per uno e li presentiamo a ristoranti, hotel e aziende del food. Ordini direttamente a chi produce.</p>'
-            '<p class="va"><span>Adesione gratuita</span><span>Campione gratis</span><span>Fattura diretta del produttore</span></p>'
+            '<p class="va"><span>Adesione gratuita</span><span>Già assaggiati da noi</span><span>Fattura diretta del produttore</span></p>'
             '<p class="lg"><span><i></i>Produttori della rete</span><span><i class="pt-h"></i>Prodotti tipici da scoprire</span></p></div></div></section>')
 
 

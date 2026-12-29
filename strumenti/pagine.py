@@ -259,7 +259,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
  + sez(tessere(('Quando arriva?', 'Giorni di consegna e orari d\'ordine, per iscritto.', False),
                ('Quanto costa?', 'Listino scritto del produttore, al kg o al pezzo.', True),
                ('Ci sarà sempre?', 'Quantità e giorni di consegna scritti nel listino di ogni produttore.', False), cls='tre')
-       + gettoni('Solo materie prime italiane', 'Campione gratis', 'Fattura diretta del produttore', 'Accanto al tuo distributore'),
+       + gettoni('Solo materie prime italiane', 'Già assaggiati da noi', 'Fattura diretta del produttore', 'Accanto al tuo distributore'),
        cls='bianca', occhiello='Le tue tre domande', h2='Tre risposte scritte')
  + '<!--RETE-->'
  + sez('<div class="loghi-rete"><a class="logo-rete" href="https://www.axyhotels.com/" target="_blank" rel="noopener">'
@@ -270,8 +270,8 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
        '<p class="grande">Una riga con nome e luogo del produttore. Per i produttori della rete, anche il QR della loro pagina.</p>'
        '<p style="margin-top:22px">' + btn('riga-menu.html', 'Scrivi la riga per il menu', '') + '</p></div>'
        '<div class="carta-menu"><b>Sul menu</b><p>Tonnarelli cacio e pepe</p><small>Pecorino: Azienda agricola Esempio, Pienza (SI)</small></div></div>')
- + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Assaggi', 'Il campione è gratis.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
-   '<div class="modulo ricco">' + testa_modulo('La tua richiesta', 'Il campione è gratis. Rispondiamo per email.') + '<form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
+ + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Provi, se vuoi', 'Sono già assaggiati da noi. Se vuoi provarli nella tua cucina, chiedi: ci accordiamo con il produttore.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
+   '<div class="modulo ricco">' + testa_modulo('La tua richiesta', 'Rispondiamo per email.') + '<form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
    + scelte('tipo', 'Vorrei', [('campione', 'Un campione'), ('ordine', 'Ordinare')], 'campione') +
    '<label class="full">Prodotti che cerchi<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. olio in latta, pecorino, legumi"></textarea></label>'
@@ -283,13 +283,13 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
    '<label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>'
    '<label class="full check"><input type="checkbox" name="consenso" value="si" required><span>Ho letto l\'<a href="privacy.html">informativa privacy</a>.</span></label>'
    '<button class="btn verde full" type="submit">Invia la richiesta →</button></form></div></div>' + DAL_PRODOTTO, cls='verde-b', occhiello='Richiesta', h2='Dicci cosa ti serve', ident='richiesta')
- + sez(faq(('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
+ + sez(faq(('Posso già ordinare?', 'Sì, dai produttori già in rete: ordini direttamente a loro. Se prima vuoi provare un prodotto nella tua cucina, chiedi: ci accordiamo con il produttore. Per gli altri prodotti ti scriviamo quando arrivano.'),
            ('Devo lasciare il mio distributore?', 'No. Ti diamo quello che lui non ha.'),
            ('Come si paga?', 'A fattura, al produttore.'),
            ('Vendete ai privati?', 'La vetrina dei produttori è aperta a tutti. Gli ordini sono per chi compra per mestiere: ristoranti, hotel, catering, bar e aziende del food.'))
        + '<div class="etichette"><a href="riga-menu.html">La riga per il menu →</a><!--CUCINE--></div>', occhiello='Domande', h2='In breve'))
 scrivi('cucine', 'Prodotti italiani per ristoranti, hotel e aziende | Filo Corto',
-       'Formaggi, olio, conserve, legumi e miele di piccoli produttori italiani per ristoranti, hotel e aziende. Campione gratis, prezzi e consegne per iscritto.', cuc, menu='cucine.html')
+       'Formaggi, olio, conserve, legumi e miele di piccoli produttori italiani per ristoranti, hotel e aziende. Già assaggiati da noi, prezzi e consegne per iscritto.', cuc, menu='cucine.html')
 
 # ---------------- CHECK-UP ----------------
 chk = (capo('Check-up', 'Sei pronto <em>per le cucine?</em>',
@@ -313,7 +313,7 @@ cf = (capo('Come funziona', 'Chi produce, chi compra. <em>Un filo solo.</em>',
            'Niente magazzino, niente rivendita. Mettiamo in contatto chi produce e chi compra per mestiere, con le stesse regole per tutti.')
  + fascia_foto('mercato', 'Il banco di un mercato rionale')
  + sez('<div class="due"><div class="riquadro"><h3>Se produci</h3>' + passi(('Ti candidi', '2 minuti.'), ('Mandi i campioni', 'Li assaggiamo uno per uno.'), ('Esce la tua pagina', 'In vetrina, con il tuo QR e i prodotti che ci hanno convinto.')) +
-       '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Tra i prodotti assaggiati.'), ('Assaggi', 'Campione gratis.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
+       '</div><div class="riquadro m"><h3>Se compri</h3>' + passi(('Scegli', 'Tra i prodotti assaggiati.'), ('Provi, se vuoi', 'Ci accordiamo con il produttore.'), ('Ordini', 'Fattura diretta.')) + '</div></div>' + PATTI
        + '<p class="piccolo" style="margin-top:18px">Consegne: le fa il produttore, nei giorni scritti nel suo listino. Non siamo un e-commerce per privati, né un grossista, né un ente di certificazione.</p>', cls='bianca')
  + sez(passi(('Prima di tutto, l\'assaggio.', 'Ogni prodotto, ogni volta, senza eccezioni.'),
              ('A giudicare sono chef veri.', 'Più palati, mai uno solo: gente che cucina ogni giorno.'),
@@ -366,7 +366,7 @@ FP = [('Aderire costa?', 'No. Gratis, senza impegno. Esci quando vuoi.'),
       ('Cos\'è la pagina con il QR?', 'Ogni produttore della rete può avere una pagina sul sito e un QR che porta lì: si mette su etichette, cassette e menu. Esce solo se la approvi; i prodotti compaiono man mano che li assaggiamo.'),
       ('Materie prime estere?', 'No. Solo materie prime coltivate o allevate in Italia, niente importazioni, né dall\'Europa né da fuori. Lo guardiamo sull\'etichetta del campione e, per il filo d\'oro, nella visita in azienda.'),
       ('Quali prodotti cercate?', 'Per iniziare, quelli che si conservano: formaggi stagionati, olio, conserve, legumi, miele, vino e birra, farine, pasta, salumi.')]
-FC = [('Posso già ordinare?', 'Sì, dai produttori già in rete: chiedi un campione, poi ordini direttamente a loro. Per gli altri prodotti ti scriviamo quando arrivano.'),
+FC = [('Posso già ordinare?', 'Sì, dai produttori già in rete: ordini direttamente a loro. Se prima vuoi provare un prodotto nella tua cucina, chiedi: ci accordiamo con il produttore. Per gli altri prodotti ti scriviamo quando arrivano.'),
       ('Da dove vengono i prodotti?', 'Da piccoli produttori, con materie prime italiane. Su ogni prodotto: chi e dove.'),
       ('Devo lasciare il distributore?', 'No. Ti diamo quello che lui non ha.'),
       ('Come si paga?', 'A fattura, al produttore.'),

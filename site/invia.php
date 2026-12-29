@@ -179,7 +179,7 @@ if ($ok) {
         }
         $oggettoConferma = 'Filo Corto – scheda di adesione ricevuta';
     } else {
-        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua richiesta.\n\nTi rispondiamo con i produttori della rete che hanno quello che cerchi: il campione è gratis, e poi ordini direttamente a loro. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.\n\nIntanto, se vuoi scrivere il nome dei tuoi fornitori nel menu, c'è uno strumento gratuito: https://ilfilocorto.it/riga-menu.html";
+        $conferma = "Buongiorno,\n\ngrazie: abbiamo ricevuto la tua richiesta.\n\nTi rispondiamo con i produttori della rete che hanno quello che cerchi. I prodotti li abbiamo già assaggiati noi; se vuoi provarli nella tua cucina, ci accordiamo con il produttore. Poi ordini direttamente a loro. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.\n\nIntanto, se vuoi scrivere il nome dei tuoi fornitori nel menu, c'è uno strumento gratuito: https://ilfilocorto.it/riga-menu.html";
         $oggettoConferma = 'Filo Corto – richiesta ricevuta';
     }
     spedisci($email, $oggettoConferma, $conferma . $firma, DESTINATARIO);
