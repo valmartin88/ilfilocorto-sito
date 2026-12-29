@@ -5,7 +5,8 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
 
 ## I tre lavori
 
-1. **Una pagina nuova** – ogni martedì. **Tre schede della mappa rinforzate** – ogni venerdì (dal 23/12/2026, vedi `mappa-da-rinforzare.md`).
+1. **Una pagina nuova** – ogni martedì. **Una guida già online, migliorata** – ogni giovedì (dal 31/12/2026, vedi `guide-da-rinforzare.md`). **Tre schede della mappa rinforzate** – ogni venerdì (dal 23/12/2026, vedi `mappa-da-rinforzare.md`).
+   Queste uscite programmate vanno online da sole (scelta di Val del 29/12/2026): tutto il resto aspetta il suo sì.
    Prende la prima riga `da fare` di `scaletta.md`, controlla i fatti sulle fonti, scrive la pagina, costruisce il sito,
    aggiorna scaletta e registro, pubblica. In coda fa il controllo di salute (sotto).
 2. **Contatti da proporre** – ogni mercoledì. Cerca nuovi produttori e «moltiplicatori» (consorzi, GAL, biodistretti,
@@ -49,7 +50,7 @@ Il sito di Filo Corto cresce con tre lavori pianificati. Ognuno parte da zero: l
   «Lazio» si usa solo quando è l'argomento della pagina (territori e prodotti del Lazio).
 - I primi produttori sono in rete: non si scrive più «nessun prodotto è ancora in vendita». Si ordina direttamente al produttore.
 - Frase del sito: «Produttori italiani, scelti da esperti del gusto». Filo Corto li assaggia, li visita e li presenta a chi compra per mestiere.
-- Nessuna vendita promessa. Il margine di Filo Corto è «sempre dichiarato», senza percentuali.
+- Nessuna vendita promessa. Del margine si dice solo: «un eventuale margine sugli ordini, solo con un accordo scritto», senza percentuali.
 - Check-up gratuito solo «per i primi produttori». Non è una certificazione.
 - Solo materie prime italiane: è una regola della rete, non una certificazione.
 - Mai la parola «verificato». Nessun numero di telefono. Nei testi nessun riferimento ad altri progetti

@@ -2,7 +2,7 @@
 
 È la memoria del lavoro automatico sui contenuti: ogni giro parte da zero e legge questo file.
 
-**Ritmo (dal 23/12/2026, scelta affidata da Val).** Un articolo a settimana, il martedì. Il venerdì si rinforzano 3 schede della mappa (`docs/mappa-da-rinforzare.md`).
+**Ritmo (scelto da Val il 29/12/2026).** Un articolo nuovo a settimana, il martedì. Il giovedì si migliora una guida già online (`docs/guide-da-rinforzare.md`). Il venerdì si rinforzano 3 schede della mappa (`docs/mappa-da-rinforzare.md`).
 Le date nella colonna «uscita prevista» valgono solo come ordine: si prende sempre la prima riga `da fare`.
 
 **Regola.** Prendi la PRIMA riga con stato `da fare`, scrivi e pubblica quella pagina, poi cambia lo stato in `fatta AAAA-MM-GG`.
