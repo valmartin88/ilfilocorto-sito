@@ -31,7 +31,7 @@ import conti_pagine  # noqa: E402
 import azienda_pagina  # noqa: E402
 
 URL = 'https://ilfilocorto.it/'
-CSS_V = '42'
+CSS_V = '43'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 AUTORE = {'@type': 'Person', 'name': 'Valerio Semeraro', 'jobTitle': 'Food Specialist e consulente HACCP'}
 EDITORE = {'@type': 'Organization', 'name': 'Filo Corto', 'logo': {'@type': 'ImageObject', 'url': URL + 'icona.png'}}
@@ -517,6 +517,9 @@ def filo_verde():
         if nome == 'index.html':   # si installa da qui; chi ha già la sua azienda ci torna dritto quando apre l'icona
             testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n<script>if(location.search==="?app")try{var a=JSON.parse(localStorage.getItem("filocorto-campo-1"));if(localStorage.getItem("fv-parte")==="azienda"||a&&!a.es&&(a.campi.length||(a.all||[]).length))location.replace("azienda/")}catch(e){}</script>\n</head>', 1).replace('../icona.png"', 'icona-192.png?v=2"', 1).replace('<body>', '<body>\n' + piante.apertura(), 1)
             testo = testo.replace('<link rel="manifest"', '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Filo Verde">\n<link rel="manifest"', 1)
+        else:
+            testo = piante.porta_su(testo)
+            testo = testo.replace('</head>', '<link rel="manifest" href="app.json">\n</head>', 1)
         (cartella / nome).write_text(testo, encoding='utf-8')
 
     def corta(inizio, lunga, breve):   # Google taglia le descrizioni oltre i 160 caratteri circa

@@ -688,6 +688,7 @@ details.gruppo-t .nomi-t{padding-bottom:20px}.gruppo-t summary:focus-visible{out
 .sv-tel{background:var(--alba);padding:clamp(44px,6vw,84px) 0;scroll-margin-top:70px}.sv-tel .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:32px 64px}.sv-tel img{border-radius:20px}.sv-tel h2{margin:18px 0 12px;font-size:clamp(32px,4.4vw,58px)}.sv-tel p{max-width:26em;margin:0;font-size:18px}.sv-tel #sv-metti{margin-top:20px}#sv-installa .btn,#sv-metti .btn{background:var(--arancio);border-color:var(--arancio);color:var(--ink)}
 .sv-passi{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;align-content:end}.sv-passi>div{border-top:2px solid var(--ink);padding-top:16px}.sv-passi h3{margin:0 0 10px;font-size:23px}.sv-passi ol{margin:0;padding-left:1.25em}.sv-passi li{margin:0 0 9px;padding-left:4px;font-size:17px;line-height:1.4}
 .sv-porta{display:flex;align-items:center;gap:16px;padding:20px max(24px,calc((100vw - 1160px)/2 + 24px));background:var(--alba);color:var(--ink);text-decoration:none}.sv-porta img{border-radius:13px;flex:none}.sv-porta b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.02em}.sv-porta:hover b{text-decoration:underline;text-underline-offset:3px}
+.sv-c .sv-porta{padding:16px 20px;border-radius:14px;margin-top:clamp(28px,4vw,44px)}
 @media(display-mode:standalone){.sv-porta{display:none}}
 @media(max-width:760px){.sv-tel .wrap,.sv-passi{grid-template-columns:1fr}.sv-porta{padding:18px 20px}}
 .sv-piante{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:#fff}
