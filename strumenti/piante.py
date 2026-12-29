@@ -192,12 +192,23 @@ def ponte(k):
     return PONTI.get(k, '') + INVITO
 
 
-# in fondo a ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono
+# dopo la prima risposta di ogni pagina: chi arriva da Google scopre che può tenere Filo Verde sul telefono (lo mette al suo posto build.py)
 PORTALA = '<a class="sv-porta" href="./#sv-telefono"><img src="icona-192.png?v=2" alt="" width="56" height="56" loading="lazy"><span><b>Metti Filo Verde sul telefono</b>È gratis e senza registrazione</span></a>'
+# si contano pagine aperte, installazioni e aperture dell'app: solo un numero al mese per voce (conta.php). iPhone non dice quando si installa: lì contano le aperture
+CONTA = ('<script>(function(){function c(v){try{navigator.sendBeacon("../conta.php?p="+v)}catch(e){}}var i,p=document.querySelector(".sv-porta");c("salva-%s");'
+         'try{if((matchMedia("(display-mode:standalone)").matches||navigator.standalone)&&!sessionStorage.fva){sessionStorage.fva=1;c("app-aperta")}}catch(e){}'
+         'addEventListener("appinstalled",function(){c("app-installata")});'
+         'if(p){addEventListener("beforeinstallprompt",function(e){e.preventDefault();i=e});p.addEventListener("click",function(e){if(i){e.preventDefault();i.prompt();i=null}})}})()</script>')
 
 
 def conta(voce):
-    return (PORTALA if voce != 'index' else '') + f'<script>try{{navigator.sendBeacon("../conta.php?p=salva-{voce}")}}catch(e){{}}</script>'
+    return CONTA % voce
+
+
+def porta_su(testo):
+    """La fascia «Metti Filo Verde sul telefono» subito dopo la prima parte della pagina, dove c'è già una risposta."""
+    i = testo.index('</section>', testo.index('<main id="contenuto">')) + len('</section>')
+    return testo[:i] + PORTALA + testo[i:]
 
 
 def strisce(salta=''):
