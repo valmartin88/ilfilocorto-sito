@@ -475,7 +475,7 @@ def scadenze():
                 ('Hai preso il patentino', 'Vale 5 anni', 'Il rinnovo si prepara qualche mese prima. <a href="../guide/patentino-fitosanitario.html">Come si prende e come si rinnova</a>.'),
                 ('Hai fatto controllare l’irroratrice', 'Vale 3 anni', 'Conserva l’attestato con il registro dei trattamenti.'))) + '</section>'
             + app('Non tenerle a mente', 'In Filo Verde scegli cosa produci e vedi solo le scadenze che ti riguardano, insieme a patentino, assicurazione e revisione. Ti avvisa prima, sul telefono. Gratis.', '#scadenze', 'Apri le scadenze')
-            + prosa(('Prima di fidarti di una data', f'Le abbiamo controllate il {CONTROLLO}. Proroghe e regole regionali possono cambiarle: chiedi conferma al CAA o al consulente. Le scadenze fiscali non sono qui: le segue il commercialista.')), ['ven', 'agr', 'ina', 'ino', 'pac', 'uma', 'gia', 'pro', 'alv', 'rev', 'bdn', 'oli'])
+            + prosa(('Prima di fidarti di una data', f'Le abbiamo controllate il {CONTROLLO}. Proroghe e regole regionali possono cambiarle: chiedi conferma al CAA o al consulente. Le scadenze fiscali non sono qui: le segue il commercialista. Filo Verde è un progetto privato di Filo Corto: non rappresenta nessun ente pubblico.')), ['ven', 'agr', 'ina', 'ino', 'pac', 'uma', 'gia', 'pro', 'alv', 'rev', 'bdn', 'oli'])
 
 
 # ---------- Tutti gli strumenti ----------
