@@ -12,6 +12,11 @@ che escono nella scheda sotto «Se lo compri per la cucina». Modello: `monte-ve
 
 | scheda | regione | stato |
 |---|---|---|
+| riso-del-vercellese | Piemonte | fatta 2026-12-31 |
+| pomodoro-san-marzano | Campania | fatta 2026-12-31 |
+| fico-bianco-del-cilento | Campania | fatta 2026-12-31 |
+| cece-di-cicerale | Campania | fatta 2026-12-31 |
+| olio-della-tuscia | Lazio | fatta 2026-12-31 |
 | monte-veronese | Veneto | fatta 2026-12-22 |
 | farina-di-neccio | Toscana | fatta 2026-12-25 |
 | pisello-centogiorni | Campania | poche fonti |
