@@ -1,5 +1,7 @@
 # Mappa: le schede da rinforzare (il venerdì)
 
+**VENERDÌ 1/1/2027 NON SI FA NIENTE**: le 3 schede di quel giorno sono uscite in anticipo il 31/12/2026, chieste da Val. Niente schede, niente commit; a Val basta una riga. Dall'8/1/2027 si riprende come sempre.
+
 Ogni venerdì: le prime 3 schede `da fare`. In `strumenti/tipici_schede.py` si aggiunge il campo `'chiedi'`: da 3 a 5 coppie (domanda, risposta breve),
 che escono nella scheda sotto «Se lo compri per la cucina». Modello: `monte-veronese`.
 
@@ -15,9 +17,9 @@ che escono nella scheda sotto «Se lo compri per la cucina». Modello: `monte-ve
 | pisello-centogiorni | Campania | poche fonti |
 | peperone-crusco | Basilicata | fatta 2026-12-25 |
 | castelmagno | Piemonte | fatta 2026-12-25 |
-| nocciola-del-piemonte | Piemonte | da fare |
-| peperone-di-carmagnola | Piemonte | da fare |
-| fontina | Valle d'Aosta | da fare |
+| nocciola-del-piemonte | Piemonte | fatta 2026-12-31 |
+| peperone-di-carmagnola | Piemonte | fatta 2026-12-31 |
+| fontina | Valle d'Aosta | fatta 2026-12-31 |
 | lard-d-arnad | Valle d'Aosta | da fare |
 | mocetta | Valle d'Aosta | da fare |
 | basilico-genovese | Liguria | da fare |
