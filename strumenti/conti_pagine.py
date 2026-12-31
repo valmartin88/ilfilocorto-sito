@@ -72,6 +72,13 @@ F = {
     'bdn': ('ASL Cagliari, obblighi in Banca dati nazionale', 'https://www.asl8cagliari.it/vademecum-sugli-obblighi-degli-operatori-relativamente-alla-gestione-della-bdn/'),
     'epp': ('EPPO, banca dati delle piante e delle avversità', 'https://gd.eppo.int/'),
     'epu': ('EPPO, le colture nell’uso dei prodotti fitosanitari', 'https://gd.eppo.int/PPPUse/3CRGK'),
+    'r25': ('Regolamento UE 2025/2203, il rinvio del registro elettronico al 2027', 'https://eur-lex.europa.eu/eli/reg_impl/2025/2203/oj'),
+    'uvi': ('Regione Calabria, decreto del Ministero', 'https://www.regione.calabria.it/ocm-vino-dichiarazioni-vitivinicole-proroga-dei-termini-per-la-campagna-2026-2027/'),
+    'ugi': ('Regione Emilia-Romagna, decreto 25 luglio 2018', 'https://agricoltura.regione.emilia-romagna.it/ocm/vitivinicolo/normativa-vitivinicolo/normativa-nazionale/decreto-25-luglio-2018'),
+    'upa': ('Provincia di Trento, domanda unica 2026', 'https://www.provincia.tn.it/Servizi/Domanda-Unica-Campagna-2026'),
+    'uin': ('INPS, contributi agricoli 2026', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.06.lavoratori-agricoli-i-contributi-obbligatori-per-il-2026.html'),
+    'uol': ('Gazzetta Ufficiale, decreto 28 ottobre 2026', 'https://www.gazzettaufficiale.it/eli/id/2026/11/26/26A06142/sg'),
+    'ual': ('Gazzetta Ufficiale, anagrafe delle api', 'https://www.izs.it/bollettino_segn_legislative/bollettini_2014/dicembre_14/2_g.u._291_api.pdf'),
     'r23': ('Regolamento UE 2023/564, cosa deve contenere il registro', 'https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32023R0564'),
     'oli': ('CIA Savona, registro dell’olio', 'https://ciasavona.it/blog/post/327007/olio-extravergine-scattano-le-nuove-regole-per-olivicoltori-e-frantoi-arriva-il-dao-e-il-registro-sian-passa-a-tre-giorni'),
 }
@@ -475,7 +482,7 @@ def scadenze():
                 ('Hai preso il patentino', 'Vale 5 anni', 'Il rinnovo si prepara qualche mese prima. <a href="../guide/patentino-fitosanitario.html">Come si prende e come si rinnova</a>.'),
                 ('Hai fatto controllare l’irroratrice', 'Vale 3 anni', 'Conserva l’attestato con il registro dei trattamenti.'))) + '</section>'
             + app('Non tenerle a mente', 'In Filo Verde scegli cosa produci e vedi solo le scadenze che ti riguardano, insieme a patentino, assicurazione e revisione. Ti avvisa prima, sul telefono. Gratis.', '#scadenze', 'Apri le scadenze')
-            + prosa(('Prima di fidarti di una data', f'Le abbiamo controllate il {CONTROLLO}. Proroghe e regole regionali possono cambiarle: chiedi conferma al CAA o al consulente. Le scadenze fiscali non sono qui: le segue il commercialista. Filo Verde è un progetto privato di Filo Corto: non rappresenta nessun ente pubblico.')), ['ven', 'agr', 'ina', 'ino', 'pac', 'uma', 'gia', 'pro', 'alv', 'rev', 'bdn', 'oli'])
+            + prosa(('Prima di fidarti di una data', f'Le abbiamo controllate il {CONTROLLO}. Proroghe e regole regionali possono cambiarle: chiedi conferma al CAA o al consulente. Le scadenze fiscali non sono qui: le segue il commercialista. Filo Verde è un progetto privato di Filo Corto: non rappresenta nessun ente pubblico.')), ['r23', 'r25', 'uvi', 'ugi', 'upa', 'uin', 'ual', 'uol', 'ven', 'agr', 'ina', 'ino', 'pac', 'uma', 'gia', 'pro', 'alv', 'rev', 'bdn', 'oli'])
 
 
 # ---------- Tutti gli strumenti ----------
