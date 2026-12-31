@@ -395,7 +395,7 @@ NUOVE = [
       "Il pelato DOP ha in etichetta il nome intero, il simbolo europeo e il logo con il pomodoro e il Vesuvio. Sulla passata la scritta «DOP» non ci può essere. Di più in <a href='../per-le-cucine/pomodoro-per-ristoranti-e-pizzerie.html'>pomodoro per ristoranti e pizzerie</a>.",
       [("Ministero delle politiche agricole, disciplinare della DOP (decreto 4.9.2019)", 'https://www.unionalimentari.com/wp-content/uploads/2024/09/MIPAAFT-decreto-4.9.2019-mod-discipl-Pomodoro-San-MarzanoCOMPL.pdf')],
       chi='le-logge', alias=["Pomodoro S. Marzano dell'Agro Sarnese-Nocerino"], zona=('produttori-vesuvio', 'I produttori del Vesuvio'),
-      foto=('../produttori/foto/le-logge-sanmarzano-grande.jpg', 'Passata di pomodori San Marzano in vaso di vetro', 'Le Logge del Vesuvio', '', ''),
+      foto=('pomodoro-san-marzano.jpg', 'Passata di pomodori San Marzano in vaso di vetro', 'Le Logge del Vesuvio', '', ''),
       chiedi=[("Pelato o passata?", "Solo il pelato, intero o a filetti, può essere DOP."), ("Quanto pomodoro c'è?", "Nel pelato DOP il peso sgocciolato è almeno il 60% del netto."), ("Di che raccolto è?", "Sul pelato DOP la campagna di raccolta è scritta in etichetta."), ("Cosa c'è dentro?", "Nel pelato DOP sono ammessi succo di pomodoro, basilico, sale e acido citrico. La lista corta è un buon segno.")]),
     S('fico-bianco-del-cilento', 'Fico Bianco del Cilento', 'Campania', 'Cilento, Salerno', (40.27, 15.08), "Seccato al sole, chiaro fuori e color ambra dentro.",
       ["È un fico secco DOP della varietà <strong>Dottato</strong>. Si produce in 68 comuni del Cilento, in tutto o in parte.",
