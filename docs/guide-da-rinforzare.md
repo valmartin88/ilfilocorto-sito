@@ -19,7 +19,7 @@ Quando le righe finiscono, il giovedì non si fa nulla: le prossime si scelgono 
 | guida | stato |
 |---|---|
 | partita-iva-agricola | da fare |
-| documenti-per-vendere-ai-ristoranti | da fare |
+| documenti-per-vendere-ai-ristoranti | fatta 2026-12-31 |
 | cerchiamo-produttori-di-miele | da fare |
 | quaderno-di-campagna-digitale | da fare |
 | filiera-corta-km-0 | da fare |
