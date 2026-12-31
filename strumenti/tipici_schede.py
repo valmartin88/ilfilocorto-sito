@@ -78,7 +78,7 @@ def punto(lat, lon):
     return round((lon - 6.6) * k * s), round((47.12 - lat) * s)
 
 
-PLURALI = {'pizzoccheri', 'arrosticini', 'lampascioni'}   # «cosa sono», «si trovano»: il nome è al plurale
+PLURALI = {'pizzoccheri', 'arrosticini', 'lampascioni', 'maccheroncini-di-campofilone'}   # «cosa sono», «si trovano»: il nome è al plurale
 
 
 def S(slug, nome, regione, luogo, dove, breve, cose, mesi, quando, cucina, riconosci, fonti, **altro):
@@ -263,6 +263,16 @@ NUOVE = [
       [], "Si trova tutto l'anno.",
       [("Con il pane sciocco", "Il pane toscano senza sale: insieme si bilanciano."), ("Con i fichi", "Quando è stagione."), ("Nella schiacciata", "Con un pecorino giovane.")],
       "Il finocchio si sente subito, l'aglio meno. Non deve mai essere acida.", [("Agraria.org, con il disciplinare", AGR + 'finocchiona.htm')]),
+    S('farro-della-garfagnana', 'Farro della Garfagnana', 'Toscana', 'Garfagnana, Lucca', (44.13, 10.4), "Il farro delle zuppe lucchesi, coltivato in montagna.",
+      ["È un farro IGP della specie <strong>dicocco</strong>. Si coltiva in 16 comuni della Garfagnana, tra i 300 e i 1.000 metri.",
+       "Si semina in autunno, di solito dopo un prato, senza concimi chimici né diserbanti. Dopo la raccolta si toglie la buccia: è la <strong>brillatura</strong>. Di 10 chili ne restano 6 o 7."],
+      [7], "Si raccoglie in estate, intorno a metà luglio. Secco si trova tutto l'anno.",
+      [("In zuppa", "Con i fagioli borlotti, rosmarino e salvia."), ("Nella torta salata", "Con ricotta, uova e formaggio."), ("Freddo", "D'estate, con pomodoro, basilico e olio.")],
+      "Il chicco ha striature bianche ed è farinoso. In etichetta c'è scritto «Farro della Garfagnana» con la dicitura IGP.",
+      [("Scheda della IGP, Commissione europea", 'https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/61385'), ("Visit Tuscany", 'https://www.visittuscany.com/it/sapori/il-farro-della-garfagnana-igp/'), ("La Nazione, i 25 anni della IGP", 'https://www.lanazione.it/lucca/cronaca/farro-loro-della-garfagnana-grande-festa-per-i-25-anni-di-igp-1.6713371')],
+      zona=('produttori-garfagnana', 'I produttori della Garfagnana'),
+      foto=('farro-della-garfagnana.jpg', 'Chicchi di farro dicocco, la stessa specie della Garfagnana', 'Forest & Kim Starr', 'CC BY 3.0 US', 'Emmer_wheat_berries.jpg'),
+      chiedi=[("Va messo a bagno?", "Se è perlato no, cuoce in 25-30 minuti. Se è decorticato sì, per una notte."), ("Di che raccolto è?", "Si raccoglie una volta l'anno, in estate."), ("Da quale comune arriva?", "I comuni della IGP sono 16, tutti in provincia di Lucca."), ("C'è anche la farina?", "Il farro si macina anche per pane, pasta e biscotti.")]),
     # ---------- Umbria
     S('lenticchia-di-castelluccio', 'Lenticchia di Castelluccio', 'Umbria', 'Castelluccio di Norcia, Perugia', (42.83, 13.2), "Piccolissima, colorata, cresciuta a 1.400 metri.",
       ["È una lenticchia IGP dell'altopiano di Castelluccio, sui Monti Sibillini, a circa 1.400 metri.",
@@ -301,6 +311,15 @@ NUOVE = [
       [3, 4, 5], "Si trova tutto l'anno. In primavera si sente l'erba fresca.",
       [("Con le fave", "Crude, a maggio."), ("A tavola", "Con pane rustico e ciauscolo."), ("Fusa", "In una salsa o in una torta salata.")],
       "Si scrive proprio così: «casciotta», non «caciotta». La pasta è morbida e bianca.", [("ONAF", ON + '15482_casciotta-di-urbino.pdf')]),
+    S('maccheroncini-di-campofilone', 'Maccheroncini di Campofilone', 'Marche', 'Campofilone, Fermo', (43.08, 13.82), "Pasta all'uovo sottilissima, cotta in un paio di minuti.",
+      ["Sono una pasta all'uovo IGP, fatta solo nel comune di Campofilone. Nell'impasto ci sono da 7 a 10 uova per ogni chilo di semola o farina, e niente acqua.",
+       "La sfoglia è spessa meno di un millimetro e si taglia in fili larghi circa uno. I fili si stendono su <strong>foglietti di carta</strong> bianca e si lasciano asciugare piano."],
+      [], "Si trovano tutto l'anno.",
+      [("Con il ragù", "È il piatto della festa: carni miste e pomodoro, a fuoco basso."), ("Con il pesce", "Un sugo bianco, morbido."), ("In brodo", "Spezzati, per pochi istanti.")],
+      "I fili sono gialli, sottili e lunghi, stesi sul loro foglietto di carta. In etichetta c'è la dicitura IGP. Di più in <a href='../per-le-cucine/pasta-di-grano-duro-per-ristoranti.html'>pasta per ristoranti</a>.",
+      [("CSQA, l'ente che controlla la IGP", 'https://csqa.it/en-us/press/maccheroncini-di-campofilone-igp'), ("Gambero Rosso", 'https://www.gamberorosso.it/notizie/classifiche/maccheroncini-di-campofilone-igp-i-migliori-sul-mercato/'), ("Tesi dell'Università Politecnica delle Marche", 'https://tesi.univpm.it/retrieve/b378b81b-f3f5-413b-a88c-3c3ec847a777/Tesi%20Valentina%20COGNIGNI.pdf')],
+      foto=('maccheroncini-di-campofilone.jpg', 'Maccheroncini di Campofilone stesi ad asciugare sulla carta', 'Chicafratta', 'CC BY-SA 4.0', 'Maccheroncini_di_Campofilone4.jpg'),
+      chiedi=[("Quante uova ci sono?", "Almeno il 33%, cioè da 7 a 10 uova per chilo."), ("Quanto cuociono?", "Uno o due minuti. Il sugo deve essere già pronto."), ("Quanto condimento serve?", "Tanto e morbido: la pasta ne assorbe molto."), ("Quante porzioni?", "Con 250 grammi se ne fanno circa 4. Allergeni: uova e glutine.")]),
     # ---------- Lazio
     S('guanciale', 'Guanciale', 'Lazio', 'Lazio', (42.5, 13.2), "La guancia del maiale: senza, l'amatriciana non è amatriciana.",
       ["È la guancia del maiale, tagliata a triangolo, salata e insaporita con pepe o peperoncino, aglio e vino.",
@@ -415,8 +434,18 @@ NUOVE = [
       "È più piccolo e più scuro del cece comune. Chiedi il comune: quello del Presidio viene da Cicerale.",
       [("Fondazione Slow Food", SF + 'cece-di-cicerale/'), ("Regione Campania, prodotti tradizionali", 'https://agricoltura.regione.campania.it/Tipici/tradizionali/cece-cicerale.html')],
       zona=('produttori-cilento-vallo-di-diano', 'I produttori del Cilento'),
-      foto=('../foto/articoli/cilento-cicerale.jpg', 'Cicerale, il paese dei ceci, tra le colline del Cilento', 'BreilD', 'CC BY-SA 3.0', 'Cicerale.JPG'),
+      foto=('cece-di-cicerale.jpg', 'Ceci secchi', 'Judgefloro', 'CC0', 'Cicer_arietinum_(seeds).jpg'),
       chiedi=[("Di che raccolto è?", "Si raccoglie a fine luglio. Si conserva a lungo, ma chiedi l'annata."), ("Come è coltivato?", "Per il Presidio senza irrigazione e senza prodotti chimici."), ("Quanto rende?", "In cottura si gonfia molto: prova una piccola dose prima di decidere le porzioni.")]),
+    S('pomodorino-del-piennolo', 'Pomodorino del Piennolo del Vesuvio', 'Campania', 'Vesuvio, Napoli', (40.8, 14.45), "Si raccoglie d'estate e si appende per l'inverno.",
+      ["È un pomodorino DOP coltivato ai piedi del Vesuvio. È ovale, spesso con la punta, e fresco pesa al massimo 25 grammi.",
+       "I grappoli si legano a un filo e formano il <strong>piennolo</strong>, che pesa da 1 a 5 chili. Si appende in un posto asciutto e ventilato, senza trattamenti: così dura nei mesi freddi."],
+      [6, 7, 8], "Si raccoglie a mano dal 20 giugno al 31 agosto. Appeso si trova anche in inverno.",
+      [("Con gli spaghetti", "Aglio, olio e pomodorini appena schiacciati."), ("Con le vongole", "Pochi, aperti in padella."), ("Sulla pizza", "Spaccati a mano, prima del forno.")],
+      "La buccia è spessa, il sapore intenso e dolce-acidulo. In etichetta c'è il nome per intero, con la dicitura DOP. Di più in <a href='../per-le-cucine/pomodoro-per-ristoranti-e-pizzerie.html'>pomodoro per ristoranti e pizzerie</a>.",
+      [("Disciplinare della DOP", 'https://www.italiaatavola.net/images/contenutiarticoli/DISCIPLINARE_Pomodorino_del_Piennolo_del_Vesuvio(1).pdf')],
+      alias=['Pomodorino del Piennolo del Vesuvio'], zona=('produttori-vesuvio', 'I produttori del Vesuvio'),
+      foto=('pomodorino-del-piennolo.jpg', 'Grappoli di pomodorini vesuviani appesi', 'justpositano', 'CC BY 2.0', 'Pomodorini.jpg'),
+      chiedi=[("Fresco o appeso?", "Fresco va usato entro 4 giorni dalla raccolta. Appeso dura molto di più."), ("Come si vende?", "Sciolto in confezioni chiuse, oppure a piennoli fino a 5 chili."), ("È DOP?", "Deve arrivare dai comuni intorno al Vesuvio. Il nome da solo non basta: guarda la dicitura."), ("Di che varietà è?", "Le più note sono Lampadina, Patanara, Fiaschella, Principe Borghese e Re Umberto.")]),
     # ---------- Puglia
     S('burrata-di-andria', 'Burrata di Andria', 'Puglia', 'Andria e tutta la Puglia', (41.23, 16.3), "Fuori pasta filata, dentro stracciatella e panna.",
       ["È una IGP di latte di vacca, fatta in Puglia. Un sacchetto di pasta filata chiude la <strong>stracciatella</strong>: fili di pasta sfilacciati a mano, nella panna.",

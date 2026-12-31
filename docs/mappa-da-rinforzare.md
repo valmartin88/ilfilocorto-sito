@@ -12,6 +12,9 @@ che escono nella scheda sotto «Se lo compri per la cucina». Modello: `monte-ve
 
 | scheda | regione | stato |
 |---|---|---|
+| farro-della-garfagnana | Toscana | fatta 2026-12-31 |
+| pomodorino-del-piennolo | Campania | fatta 2026-12-31 |
+| maccheroncini-di-campofilone | Marche | fatta 2026-12-31 |
 | riso-del-vercellese | Piemonte | fatta 2026-12-31 |
 | pomodoro-san-marzano | Campania | fatta 2026-12-31 |
 | fico-bianco-del-cilento | Campania | fatta 2026-12-31 |
