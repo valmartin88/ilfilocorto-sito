@@ -96,7 +96,7 @@ def cta(r):
 
 def cta_cucine(r):
     return ('<section class="sez miele-b"><div class="wrap fascia"><h2>Lo vuoi nella tua cucina?</h2>'
-            f'<a class="btn" href="{r}cucine.html#richiesta">Chiedi un campione →</a></div></section>')
+            f'<a class="btn" href="{r}cucine.html#richiesta">Scrivi cosa cerchi →</a></div></section>')
 
 
 def foto_presenti():
@@ -425,7 +425,7 @@ def produttori(elenco):
                  f'<section class="sez bianca" style="border-top:0"><div class="wrap due"><div><article class="prosa">{d["corpo"]}</article>{riquadro_assaggi(d)}{galleria}</div>'
                  f'<aside><dl class="scheda-p">{scheda}</dl>'
                  '<p class="piccolo">I prezzi per la ristorazione si chiedono con il modulo: rispondiamo per email con listino, ordine minimo e giorni di consegna.</p>'
-                 f'<a class="btn verde" href="../cucine.html#richiesta">Chiedi un campione →</a>{codice}</aside></div>'
+                 f'<a class="btn verde" href="../cucine.html#richiesta">Scrivi cosa cerchi →</a>{codice}</aside></div>'
                  '<div class="wrap"><div class="nota"><p><strong>Nota.</strong> Le informazioni su questa pagina sono fornite dal produttore e pubblicate con il suo consenso. '
                  'Filo Corto non vende al posto del produttore: mette in contatto, e il produttore fattura direttamente alla cucina.</p></div></div></section>' + consigli_chef(d) + cta('../'))
         (cartella / (d['slug'] + '.html')).write_text(pagina('produttori/' + d['slug'] + '.html', d.get('titolo') or f'{d["nome"]} – {d.get("categoria", "")} per ristoranti | Filo Corto', d['desc'], corpo, r='../', schemi=schemi,

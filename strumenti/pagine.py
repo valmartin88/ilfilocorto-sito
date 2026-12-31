@@ -254,7 +254,7 @@ scrivi('produttori', 'Vendere ai ristoranti: rete di piccoli produttori | Filo C
 cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
             'Per chef, F&amp;B manager, direttori e buyer di ristoranti, hotel, catering e aziende del food. Piccoli produttori, materie prime italiane, regole chiare.'
             '<br><br>Soprattutto prodotti di dispensa: olio, riso, pasta, conserve, legumi. Si ordinano una volta e durano. Il fresco di ogni mattina resta al tuo fornitore.',
-            '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Chiedi un campione') + '</div>')
+            '<div class="btns" style="margin-top:8px">' + btn('#richiesta', 'Scrivi cosa cerchi') + '</div>')
  + fascia_foto('chef', 'Uno chef che impiatta')
  + sez(tessere(('Quando arriva?', 'Giorni di consegna e orari d\'ordine, per iscritto.', False),
                ('Quanto costa?', 'Listino scritto del produttore, al kg o al pezzo.', True),
@@ -273,7 +273,7 @@ cuc = (capo('Per chi compra', 'Prodotti veri, <em>già assaggiati da noi.</em>',
  + sez('<div class="due"><div>' + passi(('Scrivi cosa cerchi', 'Con il modulo qui accanto.'), ('Provi, se vuoi', 'Sono già assaggiati da noi. Se vuoi provarli nella tua cucina, chiedi: ci accordiamo con il produttore.'), ('Ordini', 'Il produttore consegna e fattura.')) + '<p class="piccolo" style="margin-top:18px">Si ordina direttamente al produttore. Se quello che cerchi non è ancora in rete, ti scriviamo quando arriva.</p></div>'
    '<div class="modulo ricco">' + testa_modulo('La tua richiesta', 'Rispondiamo per email.') + '<form class="form" action="invia.php" method="post"><input type="hidden" name="arrivo" value="">'
    '<div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
-   + scelte('tipo', 'Vorrei', [('campione', 'Un campione'), ('ordine', 'Ordinare')], 'campione') +
+   + scelte('tipo', 'Vorrei', [('campione', 'Un campione'), ('ordine', 'Ordinare')]) +
    '<label class="full">Prodotti che cerchi<textarea name="prodotti" rows="3" required maxlength="2000" placeholder="Es. olio in latta, pecorino, legumi"></textarea></label>'
    '<label class="full">Zona di consegna<input type="text" name="zona" required maxlength="160" placeholder="Es. Roma, Trastevere"></label>'
    '<div class="full riga-m"></div>'
@@ -452,7 +452,7 @@ riga = (capo('<a href="cucine.html">Per chi compra</a> / La riga per il menu', '
    '</div></section>' + riga_js
  + sez(tessere(('Solo cose vere', 'Scrivi ciò che il produttore conferma.', False), ('DOP, IGP, bio', 'Solo per il prodotto certificato.', True), ('Tienila aggiornata', 'Cambi fornitore? Cambia la riga.', False), cls='tre'),
        occhiello='Tre regole', h2='Il menu è un\'informazione al cliente')
- + '<section class="sez verde-b"><div class="wrap fascia"><h2>Cerchi produttori da raccontare?</h2>' + btn('cucine.html#richiesta', 'Chiedi un campione', 'miele') + '</div></section>')
+ + '<section class="sez verde-b"><div class="wrap fascia"><h2>Cerchi produttori da raccontare?</h2>' + btn('cucine.html#richiesta', 'Scrivi cosa cerchi', 'miele') + '</div></section>')
 scrivi('riga-menu', 'La riga per il menu: scrivi il nome del produttore | Filo Corto',
        'Strumento gratuito per ristoranti, bar e hotel: scrivi prodotto, produttore e luogo e copia la riga pronta per il menu.', riga, menu='cucine.html')
 
