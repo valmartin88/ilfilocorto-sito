@@ -359,7 +359,8 @@ def app_json():
     # id fisso: chi l'ha già installata resta con la stessa app anche se cambia la pagina di partenza
     return json.dumps({'id': '/filo-verde/', 'name': 'Filo Verde', 'short_name': 'Filo Verde', 'lang': 'it', 'start_url': './?app', 'scope': './', 'display': 'standalone', 'background_color': VERDE, 'theme_color': VERDE,
                        'description': 'Cura le piante di casa e dell’orto, e tieni sul telefono campi e animali della tua azienda.',
-                       'shortcuts': [{'name': 'La mia azienda', 'url': 'azienda/'}, {'name': 'Cerca una pianta', 'url': './#sv-cerca'}],
+                       # Android mostra le scorciatoie solo se hanno un'icona
+                       'shortcuts': [{'name': n, 'url': u, 'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}]} for n, u in (('La mia azienda', 'azienda/'), ('Cerca una pianta', './#sv-cerca'))],
                        'icons': [{'src': 'icona-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icona-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'},
                                  {'src': 'icona-piena-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
                        # le vede chi tocca «Installa» su Android, come nella scheda di un negozio di app
