@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.ilfilocorto.filoverde",
+      "sha256_cert_fingerprints": [
+        "18:26:0E:DE:EA:64:9D:18:1D:29:AC:2B:10:66:42:EF:EF:00:EB:31:52:F3:DF:B3:09:59:2A:E3:6D:C7:68:EF",
+        "C5:D7:66:C1:CF:C8:C9:3F:55:B5:13:2A:A9:4F:B5:78:FB:C4:AE:02:DC:99:1C:C2:AC:20:E6:8A:3E:DA:16:9E",
+        "02:89:75:A8:C1:EE:D7:4C:D9:3B:A3:8F:93:3B:67:75:E3:3C:FA:DF:58:5B:18:37:B0:ED:0D:4F:1C:15:43:01",
+        "BC:4F:27:CC:79:DA:25:87:FC:AC:4B:45:CD:9F:47:9C:39:E8:0D:15:31:4F:87:58:4F:17:C1:A0:84:D6:74:A1"
+      ]
+    }
+  }
+]
